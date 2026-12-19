@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Copy } from "lucide-react";
+import { cleanText } from "@/tools/text-cleaner/logic";
 type Locale = "en" | "tr";
 const labels = {
   en: {
@@ -42,14 +43,15 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
     [duplicates, setDuplicates] = useState(false),
     [invisible, setInvisible] = useState(true);
   const clean = () => {
-    let lines = input.replace(/\r\n?/g, "\n").split("\n");
-    if (invisible)
-      lines = lines.map((x) => x.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ""));
-    if (trim) lines = lines.map((x) => x.trim());
-    if (spaces) lines = lines.map((x) => x.replace(/[\t ]{2,}/g, " "));
-    if (blank) lines = lines.filter((x) => x.trim());
-    if (duplicates) lines = lines.filter((x, i) => lines.indexOf(x) === i);
-    setOutput(lines.join("\n"));
+    setOutput(
+      cleanText(input, {
+        trim,
+        collapseSpaces: spaces,
+        removeBlankLines: blank,
+        removeDuplicateLines: duplicates,
+        removeInvisibleControlCharacters: invisible,
+      }),
+    );
   };
   return (
     <div className="workspace-card gen-workspace">
