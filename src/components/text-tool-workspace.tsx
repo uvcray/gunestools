@@ -128,7 +128,7 @@ export function TextToolWorkspace({ slug, locale }: Props) {
       return Array.from(value).reverse().join("");
     }
     return value;
-  }, [slug, value, mode, locale, language, findText, replaceText, descending, reverseMode]);
+  }, [slug, value, mode, locale, findText, replaceText, descending, reverseMode]);
   const diff = useMemo(() => diffLines(value, second), [value, second]);
   const handleCopy = async () => {
     const text =
