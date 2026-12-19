@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { csvToJson, encodeCsv, jsonToCsv, parseCsv } from "./csv.ts";
+import { csvToJson, encodeCsv, jsonToCsv, parseCsv } from "./logic.ts";
 
 test("detects semicolon delimiters and strips a UTF-8 BOM", () => {
   assert.deepEqual(csvToJson("\uFEFFname;city\r\nAda;Istanbul"), [
