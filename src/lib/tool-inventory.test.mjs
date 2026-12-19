@@ -24,7 +24,7 @@ test("every tool slug is unique and has English and Turkish metadata", () => {
   assert.equal(new Set(slugs).size, slugs.length);
   for (const tool of toolRegistry) {
     assert.match(tool.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    for (const locale of ["en", "tr"] as const) {
+    for (const locale of ["en", "tr"]) {
       assert.ok(tool.title[locale], `${tool.slug} is missing ${locale} title`);
       assert.ok(tool.description[locale], `${tool.slug} is missing ${locale} description`);
     }

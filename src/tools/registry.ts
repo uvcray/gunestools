@@ -1,9 +1,9 @@
 import { createElement, lazy, type ComponentType, type LazyExoticComponent } from "react";
-import { pdfTools } from "@/config/pdf-tools";
-import { imageTools } from "@/config/image-tools";
-import { textTools } from "@/config/text-tools";
-import { calculatorTools } from "@/config/calculator-tools";
-import { developerTools } from "@/config/developer-tools";
+import { pdfTools } from "../config/pdf-tools.ts";
+import { imageTools } from "../config/image-tools.ts";
+import { textTools } from "../config/text-tools.ts";
+import { calculatorTools } from "../config/calculator-tools.ts";
+import { developerTools } from "../config/developer-tools.ts";
 
 export type ToolLocale = "en" | "tr";
 type WorkspaceProps = { locale: ToolLocale };
