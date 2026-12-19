@@ -14,9 +14,9 @@ function lazyWorkspace(loader: () => Promise<ComponentType<WorkspaceProps>>): To
   return lazy(async () => ({ default: await loader() }));
 }
 
-function lazySlugWorkspace(
-  loader: () => Promise<ComponentType<SlugWorkspaceProps>>,
-  slug: string,
+function lazySlugWorkspace<Slug extends string>(
+  loader: () => Promise<ComponentType<SlugWorkspaceProps<Slug>>>,
+  slug: Slug,
 ): ToolWorkspace {
   return lazy(async () => {
     const Workspace = await loader();
