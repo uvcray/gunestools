@@ -21,8 +21,7 @@ function lazySlugWorkspace<Props extends SlugWorkspaceProps>(
   return lazy(async () => {
     const Workspace = await loader();
     return {
-      default: ({ locale }: WorkspaceProps) =>
-        createElement(Workspace, { locale, slug } as Props),
+      default: ({ locale }: WorkspaceProps) => createElement(Workspace, { locale, slug } as Props),
     };
   });
 }
