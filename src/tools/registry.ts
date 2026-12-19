@@ -235,9 +235,8 @@ const textWorkspaces = {
     () => import("@/components/text-tool-workspace").then((module) => module.TextToolWorkspace),
     "case-converter",
   ),
-  "text-diff": lazySlugWorkspace(
-    () => import("@/components/text-tool-workspace").then((module) => module.TextToolWorkspace),
-    "text-diff",
+  "text-diff": lazy(() =>
+    import("@/tools/text-diff/workspace").then((module) => module.TextDiffWorkspace),
   ),
   "text-cleaner": lazyWorkspace(() =>
     import("@/components/text-cleaner-workspace").then((module) => module.TextCleanerWorkspace),

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Copy, RotateCcw } from "lucide-react";
-import { diffLines } from "@/lib/text-diff";
+import { diffLines } from "@/tools/text-diff/logic";
 
 type Props = { slug: string; locale: "en" | "tr" };
 const copy = {
