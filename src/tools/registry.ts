@@ -10,9 +10,7 @@ type WorkspaceProps = { locale: ToolLocale };
 type SlugWorkspaceProps<Slug extends string = string> = WorkspaceProps & { slug: Slug };
 type ToolWorkspace = LazyExoticComponent<ComponentType<WorkspaceProps>>;
 
-function lazyWorkspace(
-  loader: () => Promise<ComponentType<WorkspaceProps>>,
-): ToolWorkspace {
+function lazyWorkspace(loader: () => Promise<ComponentType<WorkspaceProps>>): ToolWorkspace {
   return lazy(async () => ({ default: await loader() }));
 }
 
@@ -100,14 +98,16 @@ const imageWorkspaces = {
     import("@/components/qr-scanner-workspace").then((module) => module.QrScannerWorkspace),
   ),
   "image-metadata-cleaner": lazy(async () => {
-    const Workspace = (await import("@/components/image-metadata-workspace")).ImageMetadataWorkspace;
+    const Workspace = (await import("@/components/image-metadata-workspace"))
+      .ImageMetadataWorkspace;
     return {
       default: ({ locale }: WorkspaceProps) =>
         createElement(Workspace, { locale, slug: "image-metadata-cleaner" }),
     };
   }),
   "heic-to-jpg": lazy(async () => {
-    const Workspace = (await import("@/components/image-metadata-workspace")).ImageMetadataWorkspace;
+    const Workspace = (await import("@/components/image-metadata-workspace"))
+      .ImageMetadataWorkspace;
     return {
       default: ({ locale }: WorkspaceProps) =>
         createElement(Workspace, { locale, slug: "heic-to-jpg" }),
@@ -122,36 +122,30 @@ const calculatorWorkspaces = {
     ),
   ),
   "date-difference-calculator": lazySlugWorkspace(
-    () =>
-      import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
+    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
     "date-difference-calculator",
   ),
   "compound-interest-calculator": lazySlugWorkspace(
-    () =>
-      import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
+    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
     "compound-interest-calculator",
   ),
   "unit-converter": lazyWorkspace(() =>
     import("@/components/unit-converter-workspace").then((module) => module.UnitConverterWorkspace),
   ),
   "age-calculator": lazySlugWorkspace(
-    () =>
-      import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
+    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
     "age-calculator",
   ),
   "loan-calculator": lazySlugWorkspace(
-    () =>
-      import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
+    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
     "loan-calculator",
   ),
   "business-days-calculator": lazySlugWorkspace(
-    () =>
-      import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
+    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
     "business-days-calculator",
   ),
   "time-duration-calculator": lazySlugWorkspace(
-    () =>
-      import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
+    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
     "time-duration-calculator",
   ),
 } satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>;
@@ -339,9 +333,7 @@ export const toolRegistry = [
 ];
 
 export function getToolByRoute(routePrefix: string, slug: string) {
-  return toolRegistry.find(
-    (tool) => tool.routePrefix === routePrefix && tool.slug === slug,
-  );
+  return toolRegistry.find((tool) => tool.routePrefix === routePrefix && tool.slug === slug);
 }
 
 export function getToolCategory(routePrefix: string) {

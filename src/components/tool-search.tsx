@@ -22,12 +22,29 @@ const searchAliases: Record<
   { tr: string[]; en: string[]; output: { tr: string; en: string } }
 > = {
   "pdf-editor": {
-    tr: ["imza", "imzala", "pdf imzala", "filigran", "sayfa ekle", "sayfa sil", "pdf duzenle", "belge imzala"],
+    tr: [
+      "imza",
+      "imzala",
+      "pdf imzala",
+      "filigran",
+      "sayfa ekle",
+      "sayfa sil",
+      "pdf duzenle",
+      "belge imzala",
+    ],
     en: ["sign", "signature", "sign pdf", "watermark", "edit pdf", "add page", "delete page"],
     output: { tr: "Düzenlenmiş PDF dosyası", en: "Edited PDF file" },
   },
   "image-compressor": {
-    tr: ["sikistir", "sıkıştır", "fotoğraf küçült", "fotograf kucult", "görsel küçült", "boyut küçült", "resim boyutu"],
+    tr: [
+      "sikistir",
+      "sıkıştır",
+      "fotoğraf küçült",
+      "fotograf kucult",
+      "görsel küçült",
+      "boyut küçült",
+      "resim boyutu",
+    ],
     en: ["compress", "compress image", "resize image", "reduce image size", "smaller photo"],
     output: { tr: "Daha küçük boyutlu görsel", en: "Smaller image file" },
   },
@@ -37,7 +54,19 @@ const searchAliases: Record<
     output: { tr: "Dönüştürülmüş veri dosyası", en: "Converted data" },
   },
   "financial-calculators": {
-    tr: ["kdv", "vergi", "indirim", "yüzde", "faiz", "kar marji", "kar marjı", "zam", "iskonto", "taksit", "hesapla"],
+    tr: [
+      "kdv",
+      "vergi",
+      "indirim",
+      "yüzde",
+      "faiz",
+      "kar marji",
+      "kar marjı",
+      "zam",
+      "iskonto",
+      "taksit",
+      "hesapla",
+    ],
     en: ["vat", "tax", "discount", "percentage", "interest", "margin", "installment", "calculate"],
     output: { tr: "Hesaplanmış finansal sonuç", en: "Calculated financial result" },
   },
@@ -166,7 +195,12 @@ export function ToolSearch() {
       </div>
       <p className="search-hint">{t("searchHint")}</p>
       {open && query.trim() ? (
-        <div className="search-results" id={listId} role="listbox" aria-label={t("searchPlaceholder")}>
+        <div
+          className="search-results"
+          id={listId}
+          role="listbox"
+          aria-label={t("searchPlaceholder")}
+        >
           {results.length ? (
             results.map((tool, index) => (
               <Link

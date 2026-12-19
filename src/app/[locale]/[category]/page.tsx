@@ -28,12 +28,7 @@ export async function generateMetadata({
   const category = getToolCategory(routePrefix);
   if (!category) return {};
   const t = await getTranslations({ locale, namespace: category.namespace });
-  return pageMetadata(
-    locale,
-    "/" + routePrefix,
-    t(category.titleKey),
-    t(category.descriptionKey),
-  );
+  return pageMetadata(locale, "/" + routePrefix, t(category.titleKey), t(category.descriptionKey));
 }
 
 export default async function ToolCategoryPage({

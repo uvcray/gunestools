@@ -4,9 +4,13 @@ import { toolCategories, toolRegistry } from "@/tools/registry";
 
 const locales = ["en", "tr"] as const;
 const translatedPaths = ["", "/about", "/privacy", "/terms"];
-const toolListingPaths = ["/tools", "/tools/text", ...toolCategories
-  .filter((category) => category.routePrefix !== "tools")
-  .map((category) => "/" + category.routePrefix)];
+const toolListingPaths = [
+  "/tools",
+  "/tools/text",
+  ...toolCategories
+    .filter((category) => category.routePrefix !== "tools")
+    .map((category) => "/" + category.routePrefix),
+];
 
 export const dynamic = "force-static";
 
