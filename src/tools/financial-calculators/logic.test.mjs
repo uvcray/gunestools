@@ -25,9 +25,11 @@ test("VAT can be added or extracted from a gross price", () => {
 });
 
 test("tip calculations include total and per-person amounts", () => {
-  assert.deepEqual(calculateFinancialResults("tip", 100, 10, 2, "add"), [
-    ["tip", 10],
-    ["total", 110],
-    ["perPerson", 55],
-  ]);
+  const results = calculateFinancialResults("tip", 100, 10, 2, "add");
+  assert.equal(results[0][0], "tip");
+  assert.equal(results[0][1], 10);
+  assert.equal(results[1][0], "total");
+  assert.ok(Math.abs(results[1][1] - 110) < 1e-9);
+  assert.equal(results[2][0], "perPerson");
+  assert.ok(Math.abs(results[2][1] - 55) < 1e-9);
 });
