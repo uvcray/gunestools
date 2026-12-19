@@ -3,21 +3,17 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
-import { textTools } from "@/config/text-tools";
-import { calculatorTools } from "@/config/calculator-tools";
-import { imageTools } from "@/config/image-tools";
-import { pdfTools } from "@/config/pdf-tools";
-import { developerTools } from "@/config/developer-tools";
+import { toolRegistry } from "@/tools/registry";
 
 function normalizeSearch(value: string, locale: "en" | "tr") {
   const language = locale === "tr" ? "tr-TR" : "en-US";
   return value
     .normalize("NFD")
-    .replace(/\p{M}/gu, "")
+    .replace(/\\p{M}/gu, "")
     .toLocaleLowerCase(language)
     .replace(/ı/g, "i")
-    .replace(/[^\p{L}\p{N}\s-]/gu, " ")
-    .replace(/\s+/g, " ")
+    .replace(/[^\\p{L}\\p{N}\\s-]/gu, " ")
+    .replace(/\\s+/g, " ")
     .trim();
 }
 
@@ -26,29 +22,12 @@ const searchAliases: Record<
   { tr: string[]; en: string[]; output: { tr: string; en: string } }
 > = {
   "pdf-editor": {
-    tr: [
-      "imza",
-      "imzala",
-      "pdf imzala",
-      "filigran",
-      "sayfa ekle",
-      "sayfa sil",
-      "pdf duzenle",
-      "belge imzala",
-    ],
+    tr: ["imza", "imzala", "pdf imzala", "filigran", "sayfa ekle", "sayfa sil", "pdf duzenle", "belge imzala"],
     en: ["sign", "signature", "sign pdf", "watermark", "edit pdf", "add page", "delete page"],
     output: { tr: "Düzenlenmiş PDF dosyası", en: "Edited PDF file" },
   },
   "image-compressor": {
-    tr: [
-      "sikistir",
-      "sıkıştır",
-      "fotoğraf küçült",
-      "fotograf kucult",
-      "görsel küçült",
-      "boyut küçült",
-      "resim boyutu",
-    ],
+    tr: ["sikistir", "sıkıştır", "fotoğraf küçült", "fotograf kucult", "görsel küçült", "boyut küçült", "resim boyutu"],
     en: ["compress", "compress image", "resize image", "reduce image size", "smaller photo"],
     output: { tr: "Daha küçük boyutlu görsel", en: "Smaller image file" },
   },
@@ -58,19 +37,7 @@ const searchAliases: Record<
     output: { tr: "Dönüştürülmüş veri dosyası", en: "Converted data" },
   },
   "financial-calculators": {
-    tr: [
-      "kdv",
-      "vergi",
-      "indirim",
-      "yüzde",
-      "faiz",
-      "kar marji",
-      "kar marjı",
-      "zam",
-      "iskonto",
-      "taksit",
-      "hesapla",
-    ],
+    tr: ["kdv", "vergi", "indirim", "yüzde", "faiz", "kar marji", "kar marjı", "zam", "iskonto", "taksit", "hesapla"],
     en: ["vat", "tax", "discount", "percentage", "interest", "margin", "installment", "calculate"],
     output: { tr: "Hesaplanmış finansal sonuç", en: "Calculated financial result" },
   },
@@ -89,13 +56,7 @@ export function ToolSearch() {
   const listId = "tool-search-results";
 
   const tools = useMemo(
-    () => [
-      ...textTools.map((tool) => ({ ...tool, href: `/tools/${tool.slug}` })),
-      ...calculatorTools.map((tool) => ({ ...tool, href: `/calculators/${tool.slug}` })),
-      ...imageTools.map((tool) => ({ ...tool, href: `/images/${tool.slug}` })),
-      ...pdfTools.map((tool) => ({ ...tool, href: `/pdf/${tool.slug}` })),
-      ...developerTools.map((tool) => ({ ...tool, href: `/developer/${tool.slug}` })),
-    ],
+    () => toolRegistry.map((tool) => ({ ...tool, href: `/${tool.routePrefix}/${tool.slug}` })),
     [],
   );
 
@@ -205,12 +166,7 @@ export function ToolSearch() {
       </div>
       <p className="search-hint">{t("searchHint")}</p>
       {open && query.trim() ? (
-        <div
-          className="search-results"
-          id={listId}
-          role="listbox"
-          aria-label={t("searchPlaceholder")}
-        >
+        <div className="search-results" id={listId} role="listbox" aria-label={t("searchPlaceholder")}>
           {results.length ? (
             results.map((tool, index) => (
               <Link

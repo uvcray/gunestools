@@ -23,7 +23,7 @@ const categoryAccent: Record<string, string> = {
 function normalizeSearch(value: string, locale: "en" | "tr") {
   return value
     .normalize("NFD")
-    .replace(/\p{M}/gu, "")
+    .replace(/\\p{M}/gu, "")
     .toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US")
     .replace(/ı/g, "i");
 }
@@ -65,7 +65,7 @@ export function ToolDirectory({ items, labels, locale }: Props) {
         <Search size={18} />
         <input
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(event) => setQuery(event.target.value)}
           placeholder={labels.search}
           aria-label={labels.search}
         />
