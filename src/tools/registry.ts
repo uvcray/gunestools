@@ -14,14 +14,15 @@ function lazyWorkspace(loader: () => Promise<ComponentType<WorkspaceProps>>): To
   return lazy(async () => ({ default: await loader() }));
 }
 
-function lazySlugWorkspace<Slug extends string>(
-  loader: () => Promise<ComponentType<SlugWorkspaceProps<Slug>>>,
-  slug: Slug,
+function lazySlugWorkspace<Props extends SlugWorkspaceProps>(
+  loader: () => Promise<ComponentType<Props>>,
+  slug: Props["slug"],
 ): ToolWorkspace {
   return lazy(async () => {
     const Workspace = await loader();
     return {
-      default: ({ locale }: WorkspaceProps) => createElement(Workspace, { locale, slug }),
+      default: ({ locale }: WorkspaceProps) =>
+        createElement(Workspace, { locale, slug } as Props),
     };
   });
 }
