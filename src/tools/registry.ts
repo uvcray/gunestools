@@ -13,12 +13,12 @@ type ToolWorkspace = LazyExoticComponent<ComponentType<WorkspaceProps>>;
 function lazyWorkspace(
   loader: () => Promise<ComponentType<WorkspaceProps>>,
 ): ToolWorkspace {
-  return lazy(loader);
+  return lazy(async () => ({ default: await loader() }));
 }
 
-function lazySlugWorkspace<Slug extends string>(
-  loader: () => Promise<ComponentType<SlugWorkspaceProps<Slug>>>,
-  slug: Slug,
+function lazySlugWorkspace(
+  loader: () => Promise<ComponentType<SlugWorkspaceProps>>,
+  slug: string,
 ): ToolWorkspace {
   return lazy(async () => {
     const Workspace = await loader();
@@ -43,14 +43,20 @@ const pdfWorkspaces = {
   "pdf-editor": lazyWorkspace(() =>
     import("@/components/pdf-advanced-workspace").then((module) => module.PdfAdvancedWorkspace),
   ),
-  "pdf-text-extractor": lazySlugWorkspace(
-    () => import("@/components/pdf-utility-workspace").then((module) => module.PdfUtilityWorkspace),
-    "pdf-text-extractor",
-  ),
-  "text-to-pdf": lazySlugWorkspace(
-    () => import("@/components/pdf-utility-workspace").then((module) => module.PdfUtilityWorkspace),
-    "text-to-pdf",
-  ),
+  "pdf-text-extractor": lazy(async () => {
+    const Workspace = (await import("@/components/pdf-utility-workspace")).PdfUtilityWorkspace;
+    return {
+      default: ({ locale }: WorkspaceProps) =>
+        createElement(Workspace, { locale, slug: "pdf-text-extractor" }),
+    };
+  }),
+  "text-to-pdf": lazy(async () => {
+    const Workspace = (await import("@/components/pdf-utility-workspace")).PdfUtilityWorkspace;
+    return {
+      default: ({ locale }: WorkspaceProps) =>
+        createElement(Workspace, { locale, slug: "text-to-pdf" }),
+    };
+  }),
   "pdf-rotate": lazySlugWorkspace(
     () => import("@/components/pdf-tool-workspace").then((module) => module.PdfToolWorkspace),
     "pdf-rotate",
@@ -93,20 +99,20 @@ const imageWorkspaces = {
   "qr-code-scanner": lazyWorkspace(() =>
     import("@/components/qr-scanner-workspace").then((module) => module.QrScannerWorkspace),
   ),
-  "image-metadata-cleaner": lazySlugWorkspace(
-    () =>
-      import("@/components/image-metadata-workspace").then(
-        (module) => module.ImageMetadataWorkspace,
-      ),
-    "image-metadata-cleaner",
-  ),
-  "heic-to-jpg": lazySlugWorkspace(
-    () =>
-      import("@/components/image-metadata-workspace").then(
-        (module) => module.ImageMetadataWorkspace,
-      ),
-    "heic-to-jpg",
-  ),
+  "image-metadata-cleaner": lazy(async () => {
+    const Workspace = (await import("@/components/image-metadata-workspace")).ImageMetadataWorkspace;
+    return {
+      default: ({ locale }: WorkspaceProps) =>
+        createElement(Workspace, { locale, slug: "image-metadata-cleaner" }),
+    };
+  }),
+  "heic-to-jpg": lazy(async () => {
+    const Workspace = (await import("@/components/image-metadata-workspace")).ImageMetadataWorkspace;
+    return {
+      default: ({ locale }: WorkspaceProps) =>
+        createElement(Workspace, { locale, slug: "heic-to-jpg" }),
+    };
+  }),
 } satisfies Record<(typeof imageTools)[number]["slug"], ToolWorkspace>;
 
 const calculatorWorkspaces = {

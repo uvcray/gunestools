@@ -9,10 +9,10 @@ function normalizeSearch(value: string, locale: "en" | "tr") {
   const language = locale === "tr" ? "tr-TR" : "en-US";
   return value
     .normalize("NFD")
-    .replace(/\\p{M}/gu, "")
+    .replace(/\p{M}/gu, "")
     .toLocaleLowerCase(language)
     .replace(/ı/g, "i")
-    .replace(/[^\\p{L}\\p{N}\\s-]/gu, " ")
+    .replace(/[^\p{L}\p{N}\s-]/gu, " ")
     .replace(/\\s+/g, " ")
     .trim();
 }

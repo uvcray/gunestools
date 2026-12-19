@@ -23,7 +23,7 @@ const categoryAccent: Record<string, string> = {
 function normalizeSearch(value: string, locale: "en" | "tr") {
   return value
     .normalize("NFD")
-    .replace(/\\p{M}/gu, "")
+    .replace(/\p{M}/gu, "")
     .toLocaleLowerCase(locale === "tr" ? "tr-TR" : "en-US")
     .replace(/ı/g, "i");
 }
