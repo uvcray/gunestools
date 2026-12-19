@@ -15,8 +15,9 @@ export const calculatorTools = [
   AgeCalculatorMeta,
   LoanCalculatorMeta,
   BusinessDaysCalculatorMeta,
-  TimeDurationCalculatorMeta
+  TimeDurationCalculatorMeta,
 ] as const;
+
 export function getCalculatorTool(slug: string) {
   return calculatorTools.find((tool) => tool.slug === slug);
 }

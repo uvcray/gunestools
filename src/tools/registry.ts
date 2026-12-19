@@ -41,7 +41,7 @@ const pdfWorkspaces = {
   "image-to-pdf": lazyWorkspace(() =>
     import("@/tools/image-to-pdf/workspace").then((module) => module.ImageToPdfWorkspace),
   ),
-} satisfies Record<(typeof pdfTools)[number]["slug"], ToolWorkspace>
+} satisfies Record<(typeof pdfTools)[number]["slug"], ToolWorkspace>;
 
 const imageWorkspaces = {
   "image-compressor": lazyWorkspace(() =>
@@ -71,7 +71,7 @@ const imageWorkspaces = {
   "heic-to-jpg": lazyWorkspace(() =>
     import("@/tools/heic-to-jpg/workspace").then((module) => module.HeicToJpgWorkspace),
   ),
-} satisfies Record<(typeof imageTools)[number]["slug"], ToolWorkspace>
+} satisfies Record<(typeof imageTools)[number]["slug"], ToolWorkspace>;
 
 const calculatorWorkspaces = {
   "financial-calculators": lazyWorkspace(() =>
@@ -98,7 +98,7 @@ const calculatorWorkspaces = {
   "time-duration-calculator": lazyWorkspace(() =>
     import("@/tools/time-duration-calculator/workspace").then((module) => module.TimeDurationCalculatorWorkspace),
   ),
-} satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>
+} satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>;
 
 const developerWorkspaces = {
   "json-formatter": lazyWorkspace(() =>
@@ -134,7 +134,7 @@ const developerWorkspaces = {
   "regex-tester": lazyWorkspace(() =>
     import("@/tools/regex-tester/workspace").then((module) => module.RegexTesterWorkspace),
   ),
-} satisfies Record<(typeof developerTools)[number]["slug"], ToolWorkspace>
+} satisfies Record<(typeof developerTools)[number]["slug"], ToolWorkspace>;
 
 const textWorkspaces = {
   "word-counter": lazyWorkspace(() =>
@@ -149,7 +149,7 @@ const textWorkspaces = {
   "text-cleaner": lazyWorkspace(() =>
     import("@/tools/text-cleaner/workspace").then((module) => module.TextCleanerWorkspace),
   ),
-} satisfies Record<(typeof textTools)[number]["slug"], ToolWorkspace>
+} satisfies Record<(typeof textTools)[number]["slug"], ToolWorkspace>;
 
 export const toolCategories = [
   {

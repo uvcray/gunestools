@@ -21,8 +21,9 @@ export const developerTools = [
   Sha256HashMeta,
   JwtDecoderMeta,
   TimestampConverterMeta,
-  RegexTesterMeta
+  RegexTesterMeta,
 ] as const;
+
 export function getDeveloperTool(slug: string) {
   return developerTools.find((tool) => tool.slug === slug);
 }

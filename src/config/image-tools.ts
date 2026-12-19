@@ -17,8 +17,9 @@ export const imageTools = [
   ColorPickerMeta,
   QrCodeScannerMeta,
   ImageMetadataCleanerMeta,
-  HeicToJpgMeta
+  HeicToJpgMeta,
 ] as const;
+
 export function getImageTool(slug: string) {
   return imageTools.find((tool) => tool.slug === slug);
 }

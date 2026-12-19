@@ -17,8 +17,9 @@ export const pdfTools = [
   TextToPdfMeta,
   PdfRotateMeta,
   PdfToImageMeta,
-  ImageToPdfMeta
+  ImageToPdfMeta,
 ] as const;
+
 export function getPdfTool(slug: string) {
   return pdfTools.find((tool) => tool.slug === slug);
 }
