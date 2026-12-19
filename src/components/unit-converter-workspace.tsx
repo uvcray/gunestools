@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { convertByFactor, convertTemperature } from "@/lib/calculations";
+import { convertByFactor, convertTemperature } from "@/tools/unit-converter/logic";
 type Props = { locale: "en" | "tr" };
 const groups = {
   length: [
