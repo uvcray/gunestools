@@ -27,7 +27,9 @@ const pdfWorkspaces = {
     import("@/tools/pdf-editor/workspace").then((module) => module.PdfEditorWorkspace),
   ),
   "pdf-text-extractor": lazyWorkspace(() =>
-    import("@/tools/pdf-text-extractor/workspace").then((module) => module.PdfTextExtractorWorkspace),
+    import("@/tools/pdf-text-extractor/workspace").then(
+      (module) => module.PdfTextExtractorWorkspace,
+    ),
   ),
   "text-to-pdf": lazyWorkspace(() =>
     import("@/tools/text-to-pdf/workspace").then((module) => module.TextToPdfWorkspace),
@@ -66,7 +68,9 @@ const imageWorkspaces = {
     import("@/tools/qr-code-scanner/workspace").then((module) => module.QrCodeScannerWorkspace),
   ),
   "image-metadata-cleaner": lazyWorkspace(() =>
-    import("@/tools/image-metadata-cleaner/workspace").then((module) => module.ImageMetadataCleanerWorkspace),
+    import("@/tools/image-metadata-cleaner/workspace").then(
+      (module) => module.ImageMetadataCleanerWorkspace,
+    ),
   ),
   "heic-to-jpg": lazyWorkspace(() =>
     import("@/tools/heic-to-jpg/workspace").then((module) => module.HeicToJpgWorkspace),
@@ -75,13 +79,19 @@ const imageWorkspaces = {
 
 const calculatorWorkspaces = {
   "financial-calculators": lazyWorkspace(() =>
-    import("@/tools/financial-calculators/workspace").then((module) => module.FinancialCalculatorsWorkspace),
+    import("@/tools/financial-calculators/workspace").then(
+      (module) => module.FinancialCalculatorsWorkspace,
+    ),
   ),
   "date-difference-calculator": lazyWorkspace(() =>
-    import("@/tools/date-difference-calculator/workspace").then((module) => module.DateDifferenceCalculatorWorkspace),
+    import("@/tools/date-difference-calculator/workspace").then(
+      (module) => module.DateDifferenceCalculatorWorkspace,
+    ),
   ),
   "compound-interest-calculator": lazyWorkspace(() =>
-    import("@/tools/compound-interest-calculator/workspace").then((module) => module.CompoundInterestCalculatorWorkspace),
+    import("@/tools/compound-interest-calculator/workspace").then(
+      (module) => module.CompoundInterestCalculatorWorkspace,
+    ),
   ),
   "unit-converter": lazyWorkspace(() =>
     import("@/tools/unit-converter/workspace").then((module) => module.UnitConverterWorkspace),
@@ -93,10 +103,14 @@ const calculatorWorkspaces = {
     import("@/tools/loan-calculator/workspace").then((module) => module.LoanCalculatorWorkspace),
   ),
   "business-days-calculator": lazyWorkspace(() =>
-    import("@/tools/business-days-calculator/workspace").then((module) => module.BusinessDaysCalculatorWorkspace),
+    import("@/tools/business-days-calculator/workspace").then(
+      (module) => module.BusinessDaysCalculatorWorkspace,
+    ),
   ),
   "time-duration-calculator": lazyWorkspace(() =>
-    import("@/tools/time-duration-calculator/workspace").then((module) => module.TimeDurationCalculatorWorkspace),
+    import("@/tools/time-duration-calculator/workspace").then(
+      (module) => module.TimeDurationCalculatorWorkspace,
+    ),
   ),
 } satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>;
 
@@ -105,19 +119,27 @@ const developerWorkspaces = {
     import("@/tools/json-formatter/workspace").then((module) => module.JsonFormatterWorkspace),
   ),
   "base64-encoder-decoder": lazyWorkspace(() =>
-    import("@/tools/base64-encoder-decoder/workspace").then((module) => module.Base64EncoderDecoderWorkspace),
+    import("@/tools/base64-encoder-decoder/workspace").then(
+      (module) => module.Base64EncoderDecoderWorkspace,
+    ),
   ),
   "url-encoder-decoder": lazyWorkspace(() =>
-    import("@/tools/url-encoder-decoder/workspace").then((module) => module.UrlEncoderDecoderWorkspace),
+    import("@/tools/url-encoder-decoder/workspace").then(
+      (module) => module.UrlEncoderDecoderWorkspace,
+    ),
   ),
   "csv-json-converter": lazyWorkspace(() =>
-    import("@/tools/csv-json-converter/workspace").then((module) => module.CsvJsonConverterWorkspace),
+    import("@/tools/csv-json-converter/workspace").then(
+      (module) => module.CsvJsonConverterWorkspace,
+    ),
   ),
   "qr-code-generator": lazyWorkspace(() =>
     import("@/tools/qr-code-generator/workspace").then((module) => module.QrCodeGeneratorWorkspace),
   ),
   "password-generator": lazyWorkspace(() =>
-    import("@/tools/password-generator/workspace").then((module) => module.PasswordGeneratorWorkspace),
+    import("@/tools/password-generator/workspace").then(
+      (module) => module.PasswordGeneratorWorkspace,
+    ),
   ),
   "uuid-generator": lazyWorkspace(() =>
     import("@/tools/uuid-generator/workspace").then((module) => module.UuidGeneratorWorkspace),
@@ -129,7 +151,9 @@ const developerWorkspaces = {
     import("@/tools/jwt-decoder/workspace").then((module) => module.JwtDecoderWorkspace),
   ),
   "timestamp-converter": lazyWorkspace(() =>
-    import("@/tools/timestamp-converter/workspace").then((module) => module.TimestampConverterWorkspace),
+    import("@/tools/timestamp-converter/workspace").then(
+      (module) => module.TimestampConverterWorkspace,
+    ),
   ),
   "regex-tester": lazyWorkspace(() =>
     import("@/tools/regex-tester/workspace").then((module) => module.RegexTesterWorkspace),
