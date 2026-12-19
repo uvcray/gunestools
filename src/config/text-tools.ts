@@ -1,4 +1,4 @@
-import { textTools } from "../tools/catalog";
+import { textTools } from "../tools/catalog.ts";
 
 export { textTools };
 export type TextToolSlug = (typeof textTools)[number]["slug"];

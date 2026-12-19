@@ -1,4 +1,4 @@
-import { imageTools } from "../tools/catalog";
+import { imageTools } from "../tools/catalog.ts";
 
 export { imageTools };
 export function getImageTool(slug: string) {

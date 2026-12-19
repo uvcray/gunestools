@@ -1,5 +1,5 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
-import { calculatorTools, developerTools, imageTools, pdfTools, textTools } from "./catalog";
+import { calculatorTools, developerTools, imageTools, pdfTools, textTools } from "./catalog.ts";
 
 export type ToolLocale = "en" | "tr";
 type WorkspaceProps = { locale: ToolLocale };

@@ -1,4 +1,4 @@
-import { calculatorTools } from "../tools/catalog";
+import { calculatorTools } from "../tools/catalog.ts";
 
 export { calculatorTools };
 export function getCalculatorTool(slug: string) {

@@ -1,4 +1,4 @@
-import { pdfTools } from "../tools/catalog";
+import { pdfTools } from "../tools/catalog.ts";
 
 export { pdfTools };
 export function getPdfTool(slug: string) {
