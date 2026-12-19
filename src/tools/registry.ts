@@ -1,4 +1,4 @@
-import { createElement, lazy, type ComponentType, type LazyExoticComponent } from "react";
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import { pdfTools } from "../config/pdf-tools.ts";
 import { imageTools } from "../config/image-tools.ts";
 import { textTools } from "../config/text-tools.ts";
@@ -7,233 +7,149 @@ import { developerTools } from "../config/developer-tools.ts";
 
 export type ToolLocale = "en" | "tr";
 type WorkspaceProps = { locale: ToolLocale };
-type SlugWorkspaceProps<Slug extends string = string> = WorkspaceProps & { slug: Slug };
 type ToolWorkspace = LazyExoticComponent<ComponentType<WorkspaceProps>>;
 
 function lazyWorkspace(loader: () => Promise<ComponentType<WorkspaceProps>>): ToolWorkspace {
   return lazy(async () => ({ default: await loader() }));
 }
 
-function lazySlugWorkspace<Props extends SlugWorkspaceProps>(
-  loader: () => Promise<ComponentType<Props>>,
-  slug: Props["slug"],
-): ToolWorkspace {
-  return lazy(async () => {
-    const Workspace = await loader();
-    return {
-      default: ({ locale }: WorkspaceProps) => createElement(Workspace, { locale, slug } as Props),
-    };
-  });
-}
-
 const pdfWorkspaces = {
-  "pdf-merger": lazySlugWorkspace(
-    () => import("@/components/pdf-tool-workspace").then((module) => module.PdfToolWorkspace),
-    "pdf-merger",
+  "pdf-merger": lazyWorkspace(() =>
+    import("@/tools/pdf-merger/workspace").then((module) => module.PdfMergerWorkspace),
   ),
-  "pdf-splitter": lazySlugWorkspace(
-    () => import("@/components/pdf-tool-workspace").then((module) => module.PdfToolWorkspace),
-    "pdf-splitter",
+  "pdf-splitter": lazyWorkspace(() =>
+    import("@/tools/pdf-splitter/workspace").then((module) => module.PdfSplitterWorkspace),
   ),
   "pdf-compressor": lazyWorkspace(() =>
-    import("@/components/pdf-compressor-workspace").then((module) => module.PdfCompressorWorkspace),
+    import("@/tools/pdf-compressor/workspace").then((module) => module.PdfCompressorWorkspace),
   ),
   "pdf-editor": lazyWorkspace(() =>
-    import("@/components/pdf-advanced-workspace").then((module) => module.PdfAdvancedWorkspace),
+    import("@/tools/pdf-editor/workspace").then((module) => module.PdfEditorWorkspace),
   ),
-  "pdf-text-extractor": lazySlugWorkspace(
-    () => import("@/components/pdf-utility-workspace").then((module) => module.PdfUtilityWorkspace),
-    "pdf-text-extractor",
+  "pdf-text-extractor": lazyWorkspace(() =>
+    import("@/tools/pdf-text-extractor/workspace").then((module) => module.PdfTextExtractorWorkspace),
   ),
-  "text-to-pdf": lazySlugWorkspace(
-    () => import("@/components/pdf-utility-workspace").then((module) => module.PdfUtilityWorkspace),
-    "text-to-pdf",
+  "text-to-pdf": lazyWorkspace(() =>
+    import("@/tools/text-to-pdf/workspace").then((module) => module.TextToPdfWorkspace),
   ),
-  "pdf-rotate": lazySlugWorkspace(
-    () => import("@/components/pdf-tool-workspace").then((module) => module.PdfToolWorkspace),
-    "pdf-rotate",
+  "pdf-rotate": lazyWorkspace(() =>
+    import("@/tools/pdf-rotate/workspace").then((module) => module.PdfRotateWorkspace),
   ),
-  "pdf-to-image": lazySlugWorkspace(
-    () => import("@/components/pdf-tool-workspace").then((module) => module.PdfToolWorkspace),
-    "pdf-to-image",
+  "pdf-to-image": lazyWorkspace(() =>
+    import("@/tools/pdf-to-image/workspace").then((module) => module.PdfToImageWorkspace),
   ),
-  "image-to-pdf": lazySlugWorkspace(
-    () => import("@/components/pdf-tool-workspace").then((module) => module.PdfToolWorkspace),
-    "image-to-pdf",
+  "image-to-pdf": lazyWorkspace(() =>
+    import("@/tools/image-to-pdf/workspace").then((module) => module.ImageToPdfWorkspace),
   ),
-} satisfies Record<(typeof pdfTools)[number]["slug"], ToolWorkspace>;
+} satisfies Record<(typeof pdfTools)[number]["slug"], ToolWorkspace>; satisfies Record<(typeof pdfTools)[number]["slug"], ToolWorkspace>;
 
 const imageWorkspaces = {
   "image-compressor": lazyWorkspace(() =>
-    import("@/components/image-compressor-workspace").then(
-      (module) => module.ImageCompressorWorkspace,
-    ),
+    import("@/tools/image-compressor/workspace").then((module) => module.ImageCompressorWorkspace),
   ),
-  "image-resizer": lazySlugWorkspace(
-    () => import("@/components/image-tool-workspace").then((module) => module.ImageToolWorkspace),
-    "image-resizer",
+  "image-resizer": lazyWorkspace(() =>
+    import("@/tools/image-resizer/workspace").then((module) => module.ImageResizerWorkspace),
   ),
-  "image-converter": lazySlugWorkspace(
-    () => import("@/components/image-tool-workspace").then((module) => module.ImageToolWorkspace),
-    "image-converter",
+  "image-converter": lazyWorkspace(() =>
+    import("@/tools/image-converter/workspace").then((module) => module.ImageConverterWorkspace),
   ),
-  "image-cropper": lazySlugWorkspace(
-    () => import("@/components/image-tool-workspace").then((module) => module.ImageToolWorkspace),
-    "image-cropper",
+  "image-cropper": lazyWorkspace(() =>
+    import("@/tools/image-cropper/workspace").then((module) => module.ImageCropperWorkspace),
   ),
   "psd-editor": lazyWorkspace(() =>
-    import("@/components/psd-editor-workspace").then((module) => module.PsdEditorWorkspace),
+    import("@/tools/psd-editor/workspace").then((module) => module.PsdEditorWorkspace),
   ),
-  "color-picker": lazySlugWorkspace(
-    () => import("@/components/image-tool-workspace").then((module) => module.ImageToolWorkspace),
-    "color-picker",
+  "color-picker": lazyWorkspace(() =>
+    import("@/tools/color-picker/workspace").then((module) => module.ColorPickerWorkspace),
   ),
   "qr-code-scanner": lazyWorkspace(() =>
-    import("@/components/qr-scanner-workspace").then((module) => module.QrScannerWorkspace),
+    import("@/tools/qr-code-scanner/workspace").then((module) => module.QrCodeScannerWorkspace),
   ),
-  "image-metadata-cleaner": lazySlugWorkspace(
-    () =>
-      import("@/components/image-metadata-workspace").then(
-        (module) => module.ImageMetadataWorkspace,
-      ),
-    "image-metadata-cleaner",
+  "image-metadata-cleaner": lazyWorkspace(() =>
+    import("@/tools/image-metadata-cleaner/workspace").then((module) => module.ImageMetadataCleanerWorkspace),
   ),
-  "heic-to-jpg": lazySlugWorkspace(
-    () =>
-      import("@/components/image-metadata-workspace").then(
-        (module) => module.ImageMetadataWorkspace,
-      ),
-    "heic-to-jpg",
+  "heic-to-jpg": lazyWorkspace(() =>
+    import("@/tools/heic-to-jpg/workspace").then((module) => module.HeicToJpgWorkspace),
   ),
-} satisfies Record<(typeof imageTools)[number]["slug"], ToolWorkspace>;
+} satisfies Record<(typeof imageTools)[number]["slug"], ToolWorkspace>; satisfies Record<(typeof imageTools)[number]["slug"], ToolWorkspace>;
 
 const calculatorWorkspaces = {
   "financial-calculators": lazyWorkspace(() =>
-    import("@/components/financial-calculators-workspace").then(
-      (module) => module.FinancialCalculatorsWorkspace,
-    ),
+    import("@/tools/financial-calculators/workspace").then((module) => module.FinancialCalculatorsWorkspace),
   ),
-  "date-difference-calculator": lazySlugWorkspace(
-    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
-    "date-difference-calculator",
+  "date-difference-calculator": lazyWorkspace(() =>
+    import("@/tools/date-difference-calculator/workspace").then((module) => module.DateDifferenceCalculatorWorkspace),
   ),
-  "compound-interest-calculator": lazySlugWorkspace(
-    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
-    "compound-interest-calculator",
+  "compound-interest-calculator": lazyWorkspace(() =>
+    import("@/tools/compound-interest-calculator/workspace").then((module) => module.CompoundInterestCalculatorWorkspace),
   ),
   "unit-converter": lazyWorkspace(() =>
-    import("@/components/unit-converter-workspace").then((module) => module.UnitConverterWorkspace),
+    import("@/tools/unit-converter/workspace").then((module) => module.UnitConverterWorkspace),
   ),
-  "age-calculator": lazySlugWorkspace(
-    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
-    "age-calculator",
+  "age-calculator": lazyWorkspace(() =>
+    import("@/tools/age-calculator/workspace").then((module) => module.AgeCalculatorWorkspace),
   ),
-  "loan-calculator": lazySlugWorkspace(
-    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
-    "loan-calculator",
+  "loan-calculator": lazyWorkspace(() =>
+    import("@/tools/loan-calculator/workspace").then((module) => module.LoanCalculatorWorkspace),
   ),
-  "business-days-calculator": lazySlugWorkspace(
-    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
-    "business-days-calculator",
+  "business-days-calculator": lazyWorkspace(() =>
+    import("@/tools/business-days-calculator/workspace").then((module) => module.BusinessDaysCalculatorWorkspace),
   ),
-  "time-duration-calculator": lazySlugWorkspace(
-    () => import("@/components/calculator-workspace").then((module) => module.CalculatorWorkspace),
-    "time-duration-calculator",
+  "time-duration-calculator": lazyWorkspace(() =>
+    import("@/tools/time-duration-calculator/workspace").then((module) => module.TimeDurationCalculatorWorkspace),
   ),
-} satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>;
+} satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>; satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>;
 
 const developerWorkspaces = {
-  "json-formatter": lazySlugWorkspace(
-    () =>
-      import("@/components/generator-developer-workspace").then(
-        (module) => module.GeneratorDeveloperWorkspace,
-      ),
-    "json-formatter",
+  "json-formatter": lazyWorkspace(() =>
+    import("@/tools/json-formatter/workspace").then((module) => module.JsonFormatterWorkspace),
   ),
-  "base64-encoder-decoder": lazySlugWorkspace(
-    () =>
-      import("@/components/generator-developer-workspace").then(
-        (module) => module.GeneratorDeveloperWorkspace,
-      ),
-    "base64-encoder-decoder",
+  "base64-encoder-decoder": lazyWorkspace(() =>
+    import("@/tools/base64-encoder-decoder/workspace").then((module) => module.Base64EncoderDecoderWorkspace),
   ),
-  "url-encoder-decoder": lazySlugWorkspace(
-    () =>
-      import("@/components/generator-developer-workspace").then(
-        (module) => module.GeneratorDeveloperWorkspace,
-      ),
-    "url-encoder-decoder",
+  "url-encoder-decoder": lazyWorkspace(() =>
+    import("@/tools/url-encoder-decoder/workspace").then((module) => module.UrlEncoderDecoderWorkspace),
   ),
   "csv-json-converter": lazyWorkspace(() =>
-    import("@/components/csv-converter-workspace").then((module) => module.CsvConverterWorkspace),
+    import("@/tools/csv-json-converter/workspace").then((module) => module.CsvJsonConverterWorkspace),
   ),
-  "qr-code-generator": lazySlugWorkspace(
-    () =>
-      import("@/components/generator-developer-workspace").then(
-        (module) => module.GeneratorDeveloperWorkspace,
-      ),
-    "qr-code-generator",
+  "qr-code-generator": lazyWorkspace(() =>
+    import("@/tools/qr-code-generator/workspace").then((module) => module.QrCodeGeneratorWorkspace),
   ),
-  "password-generator": lazySlugWorkspace(
-    () =>
-      import("@/components/generator-developer-workspace").then(
-        (module) => module.GeneratorDeveloperWorkspace,
-      ),
-    "password-generator",
+  "password-generator": lazyWorkspace(() =>
+    import("@/tools/password-generator/workspace").then((module) => module.PasswordGeneratorWorkspace),
   ),
-  "uuid-generator": lazySlugWorkspace(
-    () =>
-      import("@/components/generator-developer-workspace").then(
-        (module) => module.GeneratorDeveloperWorkspace,
-      ),
-    "uuid-generator",
+  "uuid-generator": lazyWorkspace(() =>
+    import("@/tools/uuid-generator/workspace").then((module) => module.UuidGeneratorWorkspace),
   ),
-  "sha256-hash": lazySlugWorkspace(
-    () =>
-      import("@/components/developer-utility-workspace").then(
-        (module) => module.DeveloperUtilityWorkspace,
-      ),
-    "sha256-hash",
+  "sha256-hash": lazyWorkspace(() =>
+    import("@/tools/sha256-hash/workspace").then((module) => module.Sha256HashWorkspace),
   ),
-  "jwt-decoder": lazySlugWorkspace(
-    () =>
-      import("@/components/developer-utility-workspace").then(
-        (module) => module.DeveloperUtilityWorkspace,
-      ),
-    "jwt-decoder",
+  "jwt-decoder": lazyWorkspace(() =>
+    import("@/tools/jwt-decoder/workspace").then((module) => module.JwtDecoderWorkspace),
   ),
-  "timestamp-converter": lazySlugWorkspace(
-    () =>
-      import("@/components/developer-utility-workspace").then(
-        (module) => module.DeveloperUtilityWorkspace,
-      ),
-    "timestamp-converter",
+  "timestamp-converter": lazyWorkspace(() =>
+    import("@/tools/timestamp-converter/workspace").then((module) => module.TimestampConverterWorkspace),
   ),
-  "regex-tester": lazySlugWorkspace(
-    () =>
-      import("@/components/developer-utility-workspace").then(
-        (module) => module.DeveloperUtilityWorkspace,
-      ),
-    "regex-tester",
+  "regex-tester": lazyWorkspace(() =>
+    import("@/tools/regex-tester/workspace").then((module) => module.RegexTesterWorkspace),
   ),
-} satisfies Record<(typeof developerTools)[number]["slug"], ToolWorkspace>;
+} satisfies Record<(typeof developerTools)[number]["slug"], ToolWorkspace>; satisfies Record<(typeof developerTools)[number]["slug"], ToolWorkspace>;
 
 const textWorkspaces = {
-  "word-counter": lazySlugWorkspace(
-    () => import("@/components/text-tool-workspace").then((module) => module.TextToolWorkspace),
-    "word-counter",
+  "word-counter": lazyWorkspace(() =>
+    import("@/tools/word-counter/workspace").then((module) => module.WordCounterWorkspace),
   ),
-  "case-converter": lazySlugWorkspace(
-    () => import("@/components/text-tool-workspace").then((module) => module.TextToolWorkspace),
-    "case-converter",
+  "case-converter": lazyWorkspace(() =>
+    import("@/tools/case-converter/workspace").then((module) => module.CaseConverterWorkspace),
   ),
   "text-diff": lazyWorkspace(() =>
     import("@/tools/text-diff/workspace").then((module) => module.TextDiffWorkspace),
   ),
   "text-cleaner": lazyWorkspace(() =>
-    import("@/components/text-cleaner-workspace").then((module) => module.TextCleanerWorkspace),
+    import("@/tools/text-cleaner/workspace").then((module) => module.TextCleanerWorkspace),
   ),
-} satisfies Record<(typeof textTools)[number]["slug"], ToolWorkspace>;
+} satisfies Record<(typeof textTools)[number]["slug"], ToolWorkspace>; satisfies Record<(typeof textTools)[number]["slug"], ToolWorkspace>;
 
 export const toolCategories = [
   {
