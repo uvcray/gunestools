@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { Copy, RotateCcw } from "lucide-react";
-import { diffLines } from "@/lib/text-diff";
+import { diffLines } from "@/tools/text-diff/logic";
+import { convertCase, type CaseMode } from "@/tools/case-converter/logic";
+import { countTextStats } from "@/tools/word-counter/logic";
 
 type Props = { slug: string; locale: "en" | "tr" };
 const copy = {
@@ -81,46 +83,20 @@ function makeSlug(value: string, locale: "en" | "tr") {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
-function titleCase(value: string, locale: "en" | "tr") {
-  const language = locale === "tr" ? "tr-TR" : "en-US";
-  return value
-    .toLocaleLowerCase(language)
-    .replace(/(^|[\s-])([\p{L}\p{N}])/gu, (match) => match.toLocaleUpperCase(language));
-}
 export function TextToolWorkspace({ slug, locale }: Props) {
   const t = copy[locale];
   const language = locale === "tr" ? "tr-TR" : "en-US";
   const [value, setValue] = useState("");
   const [second, setSecond] = useState("");
-  const [mode, setMode] = useState<"upper" | "lower" | "title" | "sentence">("upper");
+  const [mode, setMode] = useState<CaseMode>("upper");
   const [copied, setCopied] = useState(false);
   const [findText, setFindText] = useState("");
   const [replaceText, setReplaceText] = useState("");
   const [descending, setDescending] = useState(false);
   const [reverseMode, setReverseMode] = useState<"characters" | "words" | "lines">("characters");
-  const stats = useMemo(() => {
-    const trimmed = value.trim();
-    return {
-      words: (value.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []).length,
-      chars: Array.from(value).length,
-      noSpaces: Array.from(value.replace(/\s/gu, "")).length,
-      sentences: (value.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/gu) || []).filter((sentence) =>
-        sentence.trim(),
-      ).length,
-      paragraphs: trimmed
-        ? trimmed.split(/\n\s*\n/).filter((paragraph) => paragraph.trim()).length
-        : 0,
-    };
-  }, [value]);
+  const stats = useMemo(() => countTextStats(value), [value]);
   const result = useMemo(() => {
-    if (slug === "case-converter") {
-      if (mode === "upper") return value.toLocaleUpperCase(language);
-      if (mode === "lower") return value.toLocaleLowerCase(language);
-      if (mode === "title") return titleCase(value, locale);
-      return value
-        .toLocaleLowerCase(language)
-        .replace(/(^\s*\p{L}|[.!?…]\s+\p{L})/gu, (match) => match.toLocaleUpperCase(language));
-    }
+    if (slug === "case-converter") return convertCase(value, mode, locale);
     if (slug === "remove-extra-spaces")
       return value
         .split("\n")
@@ -152,7 +128,7 @@ export function TextToolWorkspace({ slug, locale }: Props) {
       return Array.from(value).reverse().join("");
     }
     return value;
-  }, [slug, value, mode, locale, language, findText, replaceText, descending, reverseMode]);
+  }, [slug, value, mode, locale, findText, replaceText, descending, reverseMode]);
   const diff = useMemo(() => diffLines(value, second), [value, second]);
   const handleCopy = async () => {
     const text =

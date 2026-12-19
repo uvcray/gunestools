@@ -3,9 +3,17 @@
 import { useState } from "react";
 import { Calculator } from "lucide-react";
 
+import {
+  calculateFinancialResults,
+  type FinancialResultKey,
+  type FinancialTab,
+  type VatMode,
+} from "@/tools/financial-calculators/logic";
+
 type Locale = "en" | "tr";
-type Tab = "percentage" | "discount" | "vat" | "tip";
-type Result = [string, number];
+
+type Tab = FinancialTab;
+type Result = [FinancialResultKey, number];
 
 const copy = {
   en: {
@@ -58,7 +66,7 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
   const [amount, setAmount] = useState("100");
   const [rate, setRate] = useState("10");
   const [people, setPeople] = useState("2");
-  const [vatMode, setVatMode] = useState<"add" | "extract">("add");
+  const [vatMode, setVatMode] = useState<VatMode>("add");
 
   const a = Number(amount);
   const r = Number(rate);
@@ -78,37 +86,7 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
       maximumFractionDigits: 2,
     }).format(value);
 
-  let results: Result[] = [];
-  if (validInputs) {
-    if (tab === "percentage")
-      results = [
-        [t.part, (a * r) / 100],
-        [t.share, r],
-      ];
-    if (tab === "discount")
-      results = [
-        [t.savings, (a * r) / 100],
-        [t.final, a * (1 - r / 100)],
-      ];
-    if (tab === "vat") {
-      results =
-        vatMode === "add"
-          ? [
-              [t.vat, (a * r) / 100],
-              [t.total, a * (1 + r / 100)],
-            ]
-          : [
-              [t.vat, (a * r) / (100 + r)],
-              [t.net, a / (1 + r / 100)],
-            ];
-    }
-    if (tab === "tip")
-      results = [
-        [t.tip, (a * r) / 100],
-        [t.total, a * (1 + r / 100)],
-        [t.perPerson, (a * (1 + r / 100)) / p],
-      ];
-  }
+  const results: Result[] = validInputs ? calculateFinancialResults(tab, a, r, p, vatMode) : [];
   const valid = validInputs && results.every(([, value]) => Number.isFinite(value));
 
   return (
@@ -183,14 +161,14 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
           <span>{t.result}</span>
         </div>
         {valid ? (
-          results.map(([label, value], index) => (
+          results.map(([key, value], index) => (
             <div
               className={
                 index === results.length - 1 ? "calc-result calc-result-primary" : "calc-result"
               }
-              key={label}
+              key={key}
             >
-              <span>{label}</span>
+              <span>{t[key]}</span>
               <strong>{format(value)}</strong>
             </div>
           ))

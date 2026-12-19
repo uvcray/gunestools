@@ -1,15 +1,12 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Calculator, Info } from "lucide-react";
-import {
-  ageAt,
-  businessDaysBetween,
-  compoundInterest,
-  dateDifference,
-  loanResult,
-  timeDuration,
-  type Frequency,
-} from "@/lib/calculations";
+import { ageAt } from "@/tools/age-calculator/logic";
+import { businessDaysBetween } from "@/tools/business-days-calculator/logic";
+import { compoundInterest, type Frequency } from "@/tools/compound-interest-calculator/logic";
+import { dateDifference } from "@/tools/date-difference-calculator/logic";
+import { loanResult } from "@/tools/loan-calculator/logic";
+import { timeDuration } from "@/tools/time-duration-calculator/logic";
 type Props = { slug: string; locale: "en" | "tr" };
 const labels = {
   en: {

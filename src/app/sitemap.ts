@@ -1,20 +1,15 @@
 import type { MetadataRoute } from "next";
-import { textTools } from "@/config/text-tools";
-import { calculatorTools } from "@/config/calculator-tools";
-import { imageTools } from "@/config/image-tools";
-import { pdfTools } from "@/config/pdf-tools";
-import { developerTools } from "@/config/developer-tools";
 import { absoluteSiteUrl } from "@/config/site";
+import { toolCategories, toolRegistry } from "@/tools/registry";
 
 const locales = ["en", "tr"] as const;
 const translatedPaths = ["", "/about", "/privacy", "/terms"];
-const toolListingPaths = ["/tools", "/tools/text", "/calculators", "/images", "/pdf", "/developer"];
-const toolPaths = [
-  ...textTools.map((tool) => "/tools/" + tool.slug),
-  ...calculatorTools.map((tool) => "/calculators/" + tool.slug),
-  ...imageTools.map((tool) => "/images/" + tool.slug),
-  ...pdfTools.map((tool) => "/pdf/" + tool.slug),
-  ...developerTools.map((tool) => "/developer/" + tool.slug),
+const toolListingPaths = [
+  "/tools",
+  "/tools/text",
+  ...toolCategories
+    .filter((category) => category.routePrefix !== "tools")
+    .map((category) => "/" + category.routePrefix),
 ];
 
 export const dynamic = "force-static";
@@ -34,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     }));
 
+  const toolPaths = toolRegistry.map((tool) => "/" + tool.routePrefix + "/" + tool.slug);
   return [
     ...translatedPaths.flatMap((path) => make(path, path === "" ? 1 : 0.8)),
     ...toolListingPaths.flatMap((path) => make(path, 0.8)),

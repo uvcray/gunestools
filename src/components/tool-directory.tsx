@@ -65,7 +65,7 @@ export function ToolDirectory({ items, labels, locale }: Props) {
         <Search size={18} />
         <input
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(event) => setQuery(event.target.value)}
           placeholder={labels.search}
           aria-label={labels.search}
         />

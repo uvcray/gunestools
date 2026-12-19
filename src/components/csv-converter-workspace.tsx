@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowLeftRight, Copy, Download } from "lucide-react";
-import { csvToJson, jsonToCsv } from "@/lib/csv";
+import { csvToJson, jsonToCsv } from "@/tools/csv-json-converter/logic";
 
 type Locale = "en" | "tr";
 type Direction = "csv" | "json";

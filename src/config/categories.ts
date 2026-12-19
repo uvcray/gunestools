@@ -1,21 +1,34 @@
 import { FileText, Image as ImageIcon, Calculator, Code2, type LucideIcon } from "lucide-react";
-import { pdfTools } from "./pdf-tools";
-import { imageTools } from "./image-tools";
-import { textTools } from "./text-tools";
-import { calculatorTools } from "./calculator-tools";
-import { developerTools } from "./developer-tools";
+import { getToolsByCategory, toolCategories, type ToolCategoryId } from "@/tools/registry";
 
 export type Category = {
-  id: "pdf" | "image" | "text" | "calculators" | "developer";
+  id: ToolCategoryId;
   count: number;
   icon: LucideIcon;
   accent: string;
 };
-export const categories: Category[] = [
-  { id: "pdf", count: pdfTools.length, icon: FileText, accent: "red" },
-  { id: "image", count: imageTools.length, icon: ImageIcon, accent: "violet" },
-  { id: "text", count: textTools.length, icon: FileText, accent: "cyan" },
-  { id: "calculators", count: calculatorTools.length, icon: Calculator, accent: "amber" },
-  { id: "developer", count: developerTools.length, icon: Code2, accent: "green" },
-];
+
+const icons: Record<ToolCategoryId, LucideIcon> = {
+  pdf: FileText,
+  image: ImageIcon,
+  text: FileText,
+  calculators: Calculator,
+  developer: Code2,
+};
+
+const accents: Record<ToolCategoryId, string> = {
+  pdf: "red",
+  image: "violet",
+  text: "cyan",
+  calculators: "amber",
+  developer: "green",
+};
+
+export const categories: Category[] = toolCategories.map((category) => ({
+  id: category.id,
+  count: getToolsByCategory(category.id).length,
+  icon: icons[category.id],
+  accent: accents[category.id],
+}));
+
 export const totalToolCount = categories.reduce((sum, category) => sum + category.count, 0);

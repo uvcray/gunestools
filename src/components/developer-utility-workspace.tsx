@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import { sha256Hex } from "@/tools/sha256-hash/logic";
+import { decodeJwt } from "@/tools/jwt-decoder/logic";
+import { parseUnixTimestamp } from "@/tools/timestamp-converter/logic";
 type Locale = "en" | "tr";
 type Props = { slug: string; locale: Locale };
 const copy = {
@@ -118,39 +121,18 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
     try {
       if (slug === "sha256-hash") {
         const data = file ? await file.arrayBuffer() : new TextEncoder().encode(input);
-        const digest = await crypto.subtle.digest("SHA-256", data);
-        setOutput([...new Uint8Array(digest)].map((x) => x.toString(16).padStart(2, "0")).join(""));
+        setOutput(await sha256Hex(data));
       } else if (slug === "jwt-decoder") {
-        const parts = input.trim().split(".");
-        if (parts.length !== 3) throw Error();
-        const decode = (s: string) =>
-          JSON.parse(
-            new TextDecoder().decode(
-              Uint8Array.from(
-                atob(
-                  s
-                    .replace(/-/g, "+")
-                    .replace(/_/g, "/")
-                    .padEnd(Math.ceil(s.length / 4) * 4, "="),
-                ),
-                (c) => c.charCodeAt(0),
-              ),
-            ),
-          );
-        setOutput(JSON.stringify({ header: decode(parts[0]), payload: decode(parts[1]) }, null, 2));
+        setOutput(JSON.stringify(decodeJwt(input), null, 2));
       } else if (slug === "timestamp-converter") {
-        const n = Number(input.trim());
-        if (!Number.isFinite(n)) throw Error();
-        const ms = Math.abs(n) < 1e11 ? n * 1000 : n;
-        const d = new Date(ms);
-        if (Number.isNaN(d.getTime())) throw Error();
+        const timestamp = parseUnixTimestamp(input);
         setOutput(
           JSON.stringify(
             {
-              milliseconds: ms,
-              seconds: ms / 1000,
-              iso: d.toISOString(),
-              local: d.toLocaleString(locale === "tr" ? "tr-TR" : "en-US"),
+              ...timestamp,
+              local: new Date(timestamp.milliseconds).toLocaleString(
+                locale === "tr" ? "tr-TR" : "en-US",
+              ),
             },
             null,
             2,

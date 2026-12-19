@@ -2,55 +2,13 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Copy, Download } from "lucide-react";
+import { generatePasswords } from "@/tools/password-generator/logic";
+import { generateUuids } from "@/tools/uuid-generator/logic";
+import { formatJson } from "@/tools/json-formatter/logic";
+import { convertBase64 } from "@/tools/base64-encoder-decoder/logic";
+import { convertUrl } from "@/tools/url-encoder-decoder/logic";
 
 type Props = { slug: string; locale: "en" | "tr" };
-const symbols = "!@#$%^&*()-_=+[]{};:,.?";
-const ambiguous = new Set("0O1lI");
-function randomInt(max: number) {
-  if (max <= 0) throw new Error("range");
-  const range = 0x100000000;
-  const limit = Math.floor(range / max) * max;
-  const data = new Uint32Array(1);
-  let n: number;
-  do {
-    crypto.getRandomValues(data);
-    n = data[0];
-  } while (n >= limit);
-  return n % max;
-}
-function secureShuffle<T>(items: T[]) {
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = randomInt(i + 1);
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  return items;
-}
-function makePassword(length: number, groups: string[]) {
-  const chars = groups.join("");
-  const result = groups.map((group) => group[randomInt(group.length)]);
-  while (result.length < length) result.push(chars[randomInt(chars.length)]);
-  return secureShuffle(result).join("");
-}
-function makeUuid() {
-  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
-  const b = new Uint8Array(16);
-  crypto.getRandomValues(b);
-  b[6] = (b[6] & 15) | 64;
-  b[8] = (b[8] & 63) | 128;
-  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
-  return (
-    h.slice(0, 8) +
-    "-" +
-    h.slice(8, 12) +
-    "-" +
-    h.slice(12, 16) +
-    "-" +
-    h.slice(16, 20) +
-    "-" +
-    h.slice(20)
-  );
-}
-
 async function createQrSvg(text: string, size: number): Promise<string> {
   if (typeof Worker !== "undefined") {
     try {
@@ -154,49 +112,30 @@ export function GeneratorDeveloperWorkspace({ slug, locale }: Props) {
     setStatus("");
     try {
       if (slug === "password-generator") {
-        let groups = [
+        const groups = [
           upper ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "",
           lower ? "abcdefghijklmnopqrstuvwxyz" : "",
           numbers ? "0123456789" : "",
-          useSymbols ? symbols : "",
+          useSymbols ? "!@#$%^&*()-_=+[]{};:,.?" : "",
         ].filter(Boolean);
-        if (exclude) groups = groups.map((g) => [...g].filter((c) => !ambiguous.has(c)).join(""));
-        if (!groups.length || groups.some((g) => !g.length)) throw new Error("groups");
-        const n = Math.max(1, Math.min(100, count));
-        const out = Array.from({ length: n }, () =>
-          makePassword(Math.max(groups.length, Math.min(128, length)), groups),
-        );
-        setOutput(out.join("\n"));
+        setOutput(generatePasswords(length, count, groups, exclude).join("\n"));
         return;
       }
       if (slug === "uuid-generator") {
-        setOutput(Array.from({ length: Math.max(1, Math.min(100, count)) }, makeUuid).join("\n"));
+        setOutput(generateUuids(count).join("\n"));
         return;
       }
       if (slug === "json-formatter") {
-        if (!input.trim()) throw new Error("empty");
-        const parsed = JSON.parse(input);
-        setOutput(JSON.stringify(parsed, null, mode === "encode" ? 2 : undefined));
+        setOutput(formatJson(input, mode === "encode"));
         setStatus(t.valid);
         return;
       }
       if (slug === "base64-encoder-decoder") {
-        if (!input) throw new Error("empty");
-        if (mode === "encode") {
-          const bytes = new TextEncoder().encode(input);
-          let binary = "";
-          bytes.forEach((b) => (binary += String.fromCharCode(b)));
-          setOutput(btoa(binary));
-        } else {
-          const binary = atob(input.trim());
-          const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-          setOutput(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
-        }
+        setOutput(convertBase64(input, mode));
         return;
       }
       if (slug === "url-encoder-decoder") {
-        if (!input) throw new Error("empty");
-        setOutput(mode === "encode" ? encodeURIComponent(input) : decodeURIComponent(input));
+        setOutput(convertUrl(input, mode));
         return;
       }
       if (slug === "qr-code-generator") {

@@ -3,11 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
-import { textTools } from "@/config/text-tools";
-import { calculatorTools } from "@/config/calculator-tools";
-import { imageTools } from "@/config/image-tools";
-import { pdfTools } from "@/config/pdf-tools";
-import { developerTools } from "@/config/developer-tools";
+import { toolRegistry } from "@/tools/registry";
 
 function normalizeSearch(value: string, locale: "en" | "tr") {
   const language = locale === "tr" ? "tr-TR" : "en-US";
@@ -17,7 +13,7 @@ function normalizeSearch(value: string, locale: "en" | "tr") {
     .toLocaleLowerCase(language)
     .replace(/ı/g, "i")
     .replace(/[^\p{L}\p{N}\s-]/gu, " ")
-    .replace(/\s+/g, " ")
+    .replace(/\\s+/g, " ")
     .trim();
 }
 
@@ -89,13 +85,7 @@ export function ToolSearch() {
   const listId = "tool-search-results";
 
   const tools = useMemo(
-    () => [
-      ...textTools.map((tool) => ({ ...tool, href: `/tools/${tool.slug}` })),
-      ...calculatorTools.map((tool) => ({ ...tool, href: `/calculators/${tool.slug}` })),
-      ...imageTools.map((tool) => ({ ...tool, href: `/images/${tool.slug}` })),
-      ...pdfTools.map((tool) => ({ ...tool, href: `/pdf/${tool.slug}` })),
-      ...developerTools.map((tool) => ({ ...tool, href: `/developer/${tool.slug}` })),
-    ],
+    () => toolRegistry.map((tool) => ({ ...tool, href: `/${tool.routePrefix}/${tool.slug}` })),
     [],
   );
 

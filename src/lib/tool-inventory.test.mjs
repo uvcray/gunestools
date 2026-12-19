@@ -1,42 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pdfTools } from "../config/pdf-tools.ts";
-import { imageTools } from "../config/image-tools.ts";
-import { textTools } from "../config/text-tools.ts";
-import { calculatorTools } from "../config/calculator-tools.ts";
-import { developerTools } from "../config/developer-tools.ts";
-const groups = [
-  ["PDF", pdfTools, 9],
-  ["Images", imageTools, 9],
-  ["Text", textTools, 4],
-  ["Calculators", calculatorTools, 8],
-  ["Developer", developerTools, 11],
-];
-test("the revised inventory contains 41 tools in the approved category mix", () => {
+import { toolRegistry, toolCategories } from "../tools/registry.ts";
+
+test("the registry contains the approved 41-tool category mix", () => {
+  assert.equal(toolRegistry.length, 41);
   assert.deepEqual(
-    groups.map(([name, tools]) => [name, tools.length]),
+    toolCategories.map((category) => [
+      category.id,
+      toolRegistry.filter((tool) => tool.category === category.id).length,
+    ]),
     [
-      ["PDF", 9],
-      ["Images", 9],
-      ["Text", 4],
-      ["Calculators", 8],
-      ["Developer", 11],
+      ["pdf", 9],
+      ["image", 9],
+      ["text", 4],
+      ["calculators", 8],
+      ["developer", 11],
     ],
   );
-  assert.equal(
-    groups.reduce((sum, [, tools]) => sum + tools.length, 0),
-    41,
-  );
 });
+
 test("every tool slug is unique and has English and Turkish metadata", () => {
-  const all = groups.flatMap(([, tools]) => tools),
-    slugs = all.map((tool) => tool.slug);
+  const slugs = toolRegistry.map((tool) => tool.slug);
   assert.equal(new Set(slugs).size, slugs.length);
-  for (const tool of all) {
+  for (const tool of toolRegistry) {
     assert.match(tool.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     for (const locale of ["en", "tr"]) {
       assert.ok(tool.title[locale], `${tool.slug} is missing ${locale} title`);
       assert.ok(tool.description[locale], `${tool.slug} is missing ${locale} description`);
     }
+    assert.ok(tool.workspace, `${tool.slug} has no workspace loader`);
   }
 });
