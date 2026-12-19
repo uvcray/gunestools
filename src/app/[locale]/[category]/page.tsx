@@ -12,7 +12,7 @@ const locales = ["en", "tr"] as const;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
-    ["pdf", "images", "tools", "calculators", "developer"].map((category) => ({
+    ["pdf", "images", "calculators", "developer"].map((category) => ({
       locale,
       category,
     })),

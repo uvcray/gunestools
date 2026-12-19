@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { getToolsByCategory } from "@/tools/registry";
+import { textTools } from "@/config/text-tools";
 
 export async function generateMetadata({
   params,
@@ -19,7 +19,6 @@ export default async function TextToolsPage({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const t = await getTranslations("ToolPage");
   const lang = locale === "tr" ? "tr" : "en";
-  const textTools = getToolsByCategory("text");
   return (
     <section className="tool-page section-wrap">
       <Link href="/" className="back-link">

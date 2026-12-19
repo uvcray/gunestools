@@ -15,7 +15,10 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ToolSearch } from "@/components/tool-search";
-import { getToolByRoute } from "@/tools/registry";
+import { pdfTools } from "@/config/pdf-tools";
+import { imageTools } from "@/config/image-tools";
+import { developerTools } from "@/config/developer-tools";
+import { calculatorTools } from "@/config/calculator-tools";
 
 export async function generateMetadata({
   params,
@@ -37,22 +40,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const lang = locale === "tr" ? "tr" : "en";
   const featured = [
     {
-      tool: getToolByRoute("pdf", "pdf-editor")!,
+      tool: pdfTools.find((x) => x.slug === "pdf-editor")!,
       href: "/pdf/pdf-editor",
       category: "pdf",
     },
     {
-      tool: getToolByRoute("images", "image-compressor")!,
+      tool: imageTools.find((x) => x.slug === "image-compressor")!,
       href: "/images/image-compressor",
       category: "image",
     },
     {
-      tool: getToolByRoute("developer", "csv-json-converter")!,
+      tool: developerTools.find((x) => x.slug === "csv-json-converter")!,
       href: "/developer/csv-json-converter",
       category: "developer",
     },
     {
-      tool: getToolByRoute("calculators", "financial-calculators")!,
+      tool: calculatorTools.find((x) => x.slug === "financial-calculators")!,
       href: "/calculators/financial-calculators",
       category: "calculators",
     },
