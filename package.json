@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/lib/*.test.mjs",
+    "test": "node --experimental-strip-types --test src/lib/*.test.mjs src/tools/**/*.test.mjs",
     "smoke:static": "node --experimental-strip-types scripts/smoke-static-export.mjs",
     "test:e2e": "playwright test",
     "security:audit": "node scripts/security-audit.mjs",
