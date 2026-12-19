@@ -3,7 +3,12 @@ import assert from "node:assert/strict";
 import { generatePasswords } from "./logic.ts";
 
 test("generates passwords with required character groups and requested length", () => {
-  const groups = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "0123456789", "!@#$%^&*"];
+  const groups = [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "abcdefghijklmnopqrstuvwxyz",
+    "0123456789",
+    "!@#$%^&*",
+  ];
   const [password] = generatePasswords(32, 1, groups, true);
   assert.equal(password.length, 32);
   assert.match(password, /[A-Z]/);
