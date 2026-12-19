@@ -1,7 +1,7 @@
 "use client";
 
-import { UnitConverterWorkspace } from "@/components/unit-converter-workspace";
+import { UnitConverterWorkspace as BaseWorkspace } from "@/components/unit-converter-workspace";
 
 export function UnitConverterWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <UnitConverterWorkspace locale={locale} />;
+  return <BaseWorkspace locale={locale} />;
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { ImageMetadataWorkspace } from "@/components/image-metadata-workspace";
+import { ImageMetadataWorkspace as BaseWorkspace } from "@/components/image-metadata-workspace";
 
 export function ImageMetadataCleanerWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <ImageMetadataWorkspace locale={locale} slug="image-metadata-cleaner" />;
+  return <BaseWorkspace locale={locale} slug="image-metadata-cleaner" />;
 }

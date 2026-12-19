@@ -1,7 +1,7 @@
 "use client";
 
-import { FinancialCalculatorsWorkspace } from "@/components/financial-calculators-workspace";
+import { FinancialCalculatorsWorkspace as BaseWorkspace } from "@/components/financial-calculators-workspace";
 
 export function FinancialCalculatorsWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <FinancialCalculatorsWorkspace locale={locale} />;
+  return <BaseWorkspace locale={locale} />;
 }

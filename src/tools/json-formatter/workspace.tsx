@@ -1,7 +1,7 @@
 "use client";
 
-import { GeneratorDeveloperWorkspace } from "@/components/generator-developer-workspace";
+import { GeneratorDeveloperWorkspace as BaseWorkspace } from "@/components/generator-developer-workspace";
 
 export function JsonFormatterWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <GeneratorDeveloperWorkspace locale={locale} slug="json-formatter" />;
+  return <BaseWorkspace locale={locale} slug="json-formatter" />;
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { TextToolWorkspace } from "@/components/text-tool-workspace";
+import { TextToolWorkspace as BaseWorkspace } from "@/components/text-tool-workspace";
 
 export function WordCounterWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <TextToolWorkspace locale={locale} slug="word-counter" />;
+  return <BaseWorkspace locale={locale} slug="word-counter" />;
 }

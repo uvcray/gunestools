@@ -1,7 +1,7 @@
 "use client";
 
-import { PdfAdvancedWorkspace } from "@/components/pdf-advanced-workspace";
+import { PdfAdvancedWorkspace as BaseWorkspace } from "@/components/pdf-advanced-workspace";
 
 export function PdfEditorWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <PdfAdvancedWorkspace locale={locale} />;
+  return <BaseWorkspace locale={locale} />;
 }

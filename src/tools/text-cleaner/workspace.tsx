@@ -1,7 +1,7 @@
 "use client";
 
-import { TextCleanerWorkspace } from "@/components/text-cleaner-workspace";
+import { TextCleanerWorkspace as BaseWorkspace } from "@/components/text-cleaner-workspace";
 
 export function TextCleanerWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <TextCleanerWorkspace locale={locale} />;
+  return <BaseWorkspace locale={locale} />;
 }
