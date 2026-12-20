@@ -7,17 +7,17 @@ type EncodeRequest = {
   mime: string;
 };
 type CloseRequest = { id: number; type: "close" };
-type Request = InitRequest | EncodeRequest | CloseRequest;
+type WorkerRequest = InitRequest | EncodeRequest | CloseRequest;
 
-type Response =
+type WorkerResponse =
   | { id: number; type: "ready" }
   | { id: number; type: "encoded"; blob: Blob }
   | { id: number; type: "closed" }
   | { id: number; type: "error"; message: string };
 
 const scope = self as unknown as {
-  onmessage: ((event: MessageEvent<Request>) => void) | null;
-  postMessage: (message: Response) => void;
+  onmessage: ((event: MessageEvent<WorkerRequest>) => void) | null;
+  postMessage: (message: WorkerResponse) => void;
 };
 
 let bitmap: ImageBitmap | null = null;
