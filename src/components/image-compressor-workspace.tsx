@@ -140,7 +140,7 @@ type ImageWorkerResponse =
   | { id: number; type: "error"; message: string };
 
 type ImageWorkerRequest =
-  | { id: number; type: "init"; file: Blob }
+  | { id: number; type: "init"; bitmap: ImageBitmap }
   | { id: number; type: "encode"; scale: number; quality: number; mime: string }
   | { id: number; type: "close" };
 
@@ -149,7 +149,7 @@ type OffscreenEncoder = {
   close: () => void;
 };
 
-async function createOffscreenEncoder(file: Blob): Promise<OffscreenEncoder | null> {
+async function createOffscreenEncoder(bitmap: ImageBitmap): Promise<OffscreenEncoder | null> {
   if (typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined") return null;
 
   let worker: Worker;
@@ -183,7 +183,7 @@ async function createOffscreenEncoder(file: Blob): Promise<OffscreenEncoder | nu
     worker.terminate();
   };
 
-  const send = (message: Omit<ImageWorkerRequest, "id">) =>
+  const send = (message: Omit<ImageWorkerRequest, "id">, transfer: Transferable[] = []) =>
     new Promise<ImageWorkerResponse>((resolve, reject) => {
       if (failed) {
         reject(new Error("image-worker-failed"));
@@ -191,11 +191,11 @@ async function createOffscreenEncoder(file: Blob): Promise<OffscreenEncoder | nu
       }
       const id = ++requestId;
       pending.set(id, { resolve, reject });
-      worker.postMessage({ ...message, id } as ImageWorkerRequest);
+      worker.postMessage({ ...message, id } as ImageWorkerRequest, transfer);
     });
 
   try {
-    const ready = await send({ type: "init", file });
+    const ready = await send({ type: "init", bitmap }, [bitmap]);
     if (ready.type !== "ready") throw new Error("image-worker-init-failed");
   } catch {
     worker.terminate();
@@ -208,6 +208,9 @@ async function createOffscreenEncoder(file: Blob): Promise<OffscreenEncoder | nu
         const response = await send({ type: "encode", scale, quality, mime });
         return response.type === "encoded" ? response.blob : null;
       } catch {
+        failed = true;
+        worker.terminate();
+        pending.clear();
         return null;
       }
     },
@@ -362,7 +365,9 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             continue;
           }
           bitmap = await decode(item.file);
-          offscreenEncoder = await createOffscreenEncoder(item.file);
+          offscreenEncoder = await createOffscreenEncoder(bitmap);
+          if (offscreenEncoder) bitmap = null;
+          else bitmap = await decode(item.file);
           let scale = 1;
           let best: Blob | null = null;
           const isPng = outputMime === "image/png";
