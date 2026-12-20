@@ -4025,7 +4025,7 @@ textarea {
 }
 .accent-red,
 .visual-card-link.accent-red {
-  --category-accent: #a85b64;
+  --category-accent: #873e48;
   --category-tint: #f7eaec;
 }
 .dark .accent-red,
@@ -4041,18 +4041,18 @@ textarea {
 }
 .pdf-tools-page .tool-list-icon {
   background: var(--pdf-tint, #f7eaec);
-  color: var(--pdf-accent, #a85b64);
+  color: var(--pdf-accent, #873e48);
 }
 .dark .pdf-tools-page .tool-list-icon {
   --pdf-tint: #38262b;
   --pdf-accent: #c77d86;
 }
 .pdf-tools-page .pdf-tool-card > svg {
-  color: var(--pdf-accent, #a85b64);
+  color: var(--pdf-accent, #873e48);
 }
 .pdf-tools-page .pdf-tool-card:hover {
-  border-color: color-mix(in srgb, var(--pdf-accent, #a85b64) 58%, var(--line));
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--pdf-accent, #a85b64) 12%, transparent);
+  border-color: color-mix(in srgb, var(--pdf-accent, #873e48) 58%, var(--line));
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--pdf-accent, #873e48) 12%, transparent);
 }
 .tools-accent-pdf h2 svg,
 .tools-accent-pdf .text-tool-card > svg {
@@ -5016,7 +5016,7 @@ textarea {
   color: var(--tool-accent, var(--blue));
 }
 .tools-accent-pdf {
-  --tool-accent: #a85b64;
+  --tool-accent: #873e48;
 }
 .tools-accent-image {
   --tool-accent: #59428d;
@@ -5124,16 +5124,16 @@ textarea {
   font-weight: 750;
 }
 .featured-tool-card.accent-red {
-  --tool-accent: #a85b64;
+  --tool-accent: #873e48;
 }
 .featured-tool-card.accent-violet {
-  --tool-accent: #8065c9;
+  --tool-accent: #59428d;
 }
 .featured-tool-card.accent-green {
-  --tool-accent: #26815c;
+  --tool-accent: #176845;
 }
 .featured-tool-card.accent-amber {
-  --tool-accent: #b47a2d;
+  --tool-accent: #805018;
 }
 .dark .featured-tool-card.accent-red {
   --tool-accent: #c77d86;
@@ -5360,7 +5360,7 @@ textarea {
 }
 .showcase-sidebar-label {
   padding: 0 7px 8px;
-  color: #777a83;
+  color: #9ca3af;
   font-size: 7px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -5474,7 +5474,7 @@ textarea {
   letter-spacing: 0.13em;
 }
 .showcase-document-brand span {
-  color: #777a80;
+  color: #5b6068;
   font-size: 6px;
 }
 .showcase-document-title {
