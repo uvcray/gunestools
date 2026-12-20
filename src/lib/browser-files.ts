@@ -27,7 +27,7 @@ export function downloadBlob(blob: Blob, filename: string, revokeDelayMs = 1000)
 export function downloadText(
   value: string,
   filename: string,
-  mimeType: string,
+  mimeType = "text/plain",
   revokeDelayMs = 1000,
 ): void {
   downloadBlob(new Blob([value], { type: mimeType }), filename, revokeDelayMs);
