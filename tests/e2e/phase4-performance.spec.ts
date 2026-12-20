@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { PDFDocument } from "pdf-lib";
+import { writePsd } from "ag-psd";
 
 test("[perf] Text Diff large-input responsiveness", async ({ page }, testInfo) => {
   test.skip(
@@ -213,6 +214,88 @@ test("[perf] PDF Compressor large embedded image processing", async ({ page }, t
       imageWidth: 2400,
       imageHeight: 2400,
       inputBytes: pdf.length,
+      elapsedMs,
+      heartbeatTicks,
+      mainHeapDeltaBytes:
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
+    }),
+  );
+  expect(heartbeatTicks).toBeGreaterThan(0);
+});
+
+
+test("[perf] PSD Editor layered document parsing and preview", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Performance benchmark runs on desktop Chromium only",
+  );
+
+  const width = 1000;
+  const height = 1000;
+  const createPixels = (seed: number) => {
+    const data = new Uint8ClampedArray(width * height * 4);
+    for (let pixel = 0; pixel < width * height; pixel++) {
+      const offset = pixel * 4;
+      data[offset] = (pixel * 17 + seed * 31) % 256;
+      data[offset + 1] = (pixel * 29 + seed * 47) % 256;
+      data[offset + 2] = (pixel * 43 + seed * 61) % 256;
+      data[offset + 3] = 255;
+    }
+    return { data, width, height };
+  };
+  const psd = writePsd({
+    width,
+    height,
+    children: Array.from({ length: 4 }, (_, index) => ({
+      name: `Benchmark Layer ${index + 1}`,
+      top: 0,
+      left: 0,
+      bottom: height,
+      right: width,
+      imageData: createPixels(index + 1),
+    })),
+  });
+  const input = Buffer.from(psd);
+
+  await page.goto("/tr/images/psd-editor");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "layered-benchmark.psd",
+    mimeType: "image/vnd.adobe.photoshop",
+    buffer: input,
+  });
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  await page.evaluate(() => {
+    const state = window as Window & { __ticks?: number; __timer?: number };
+    state.__ticks = 0;
+    state.__timer = window.setInterval(() => state.__ticks!++, 10);
+  });
+  const started = Date.now();
+  await expect(page.locator(".psd-editor-stage")).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator(".psd-layer-row")).toHaveCount(4, { timeout: 60_000 });
+  const elapsedMs = Date.now() - started;
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const heartbeatTicks = await page.evaluate(() => {
+    const state = window as Window & { __ticks?: number; __timer?: number };
+    clearInterval(state.__timer);
+    return state.__ticks ?? 0;
+  });
+
+  console.log(
+    JSON.stringify({
+      benchmark: "psd-editor",
+      width,
+      height,
+      layers: 4,
+      inputBytes: input.length,
       elapsedMs,
       heartbeatTicks,
       mainHeapDeltaBytes:
