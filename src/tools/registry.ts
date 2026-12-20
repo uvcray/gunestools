@@ -56,9 +56,6 @@ const imageWorkspaces = {
       (module) => module.ImageMetadataCleanerWorkspace,
     ),
   ),
-  "heic-to-jpg": lazyWorkspace(() =>
-    import("@/tools/heic-to-jpg/workspace").then((module) => module.HeicToJpgWorkspace),
-  ),
 } satisfies Record<(typeof imageTools)[number]["slug"], ToolWorkspace>;
 
 const calculatorWorkspaces = {
