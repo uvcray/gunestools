@@ -225,7 +225,7 @@
   },
   "ImageToolWorkspace": {
     "upload": "Choose an image",
-    "uploadHint": "PNG, JPEG, WebP, GIF or BMP. GIF and BMP can be converted to JPEG. Animated GIFs use the first frame. Maximum file size 20 MB.",
+    "uploadHint": "PNG, JPEG, WebP, GIF, BMP, HEIC or HEIF. HEIC/HEIF photos are decoded locally. GIF and BMP can be converted to JPEG. Animated GIFs use the first frame. Maximum file size 20 MB.",
     "input": "Image",
     "output": "Processed image",
     "dimensions": "Dimensions",
@@ -250,7 +250,6 @@
   "ImageMetadataWorkspace": {
     "choose": "Choose an image",
     "hint": "Images are decoded and re-encoded locally. EXIF, GPS and embedded metadata are not copied to the output.",
-    "heicHint": "HEIC/HEIF decoding depends on native browser support. Safari generally provides broader native support.",
     "run": "Convert and clean",
     "working": "Processing…",
     "download": "Download JPG",
