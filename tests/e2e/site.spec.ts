@@ -11,7 +11,7 @@ test("[core] localized home pages render with the correct document language", as
 });
 
 test("[text] text diff runs asynchronously and enforces input limits", async ({ page }) => {
-  await page.goto("/tr/text/text-diff");
+  await page.goto("/tr/tools/text-diff");
   const inputs = page.locator("textarea.tool-textarea");
   await expect(inputs).toHaveCount(2);
   await inputs.nth(0).fill("one\ntwo");
