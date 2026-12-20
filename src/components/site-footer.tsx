@@ -6,11 +6,10 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <div className="brand footer-brand raykit-brand" aria-label="Raykit">
+        <div className="brand footer-brand raykit-brand">
           <Image
             src="/raykit-logo.svg"
-            alt=""
-            aria-hidden="true"
+            alt="Raykit"
             width={56}
             height={35}
             className="brand-logo-image"
