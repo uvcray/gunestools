@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Download, FileArchive, FilePlus2, LoaderCircle, Trash2, XCircle } from "lucide-react";
+import { downloadBlob, formatFileSize } from "@/lib/browser-files";
 import {
   FILE_LIMITS,
   hasCommonImageSignature,
   validateImageDimensions,
   validateZipMetadata,
+  validateFileSize,
 } from "@/lib/file-validation";
 
 type Entry = {
@@ -64,8 +66,6 @@ const words = {
     error: "Dosya veya ZIP arşivi okunamadı. Formatını ve boyutunu kontrol et.",
   },
 };
-const fmt = (n: number) =>
-  n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(2) + " MB";
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp"]);
 const imageMimeByExtension: Record<string, string> = {
   jpg: "image/jpeg",
@@ -132,17 +132,6 @@ async function encode(bitmap: ImageBitmap, scale: number, quality: number, mime:
     canvas.height = 0;
   }
 }
-function downloadBlob(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.style.display = "none";
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 15000);
-}
 
 export function ImageCompressorWorkspace({ locale }: Props) {
   const t = words[locale];
@@ -174,7 +163,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           file.name.toLowerCase().endsWith(".zip") ||
           ["application/zip", "application/x-zip-compressed"].includes(file.type);
         if (isZip) {
-          if (file.size <= 0 || file.size > FILE_LIMITS.zipBytes) throw new Error("zip-size");
+          if (!validateFileSize(file, FILE_LIMITS.zipBytes).ok) throw new Error("zip-size");
           const JSZip = (await import("jszip")).default;
           const archive = await JSZip.loadAsync(await file.arrayBuffer());
           // Match the simpler V5 import behavior: unrelated archive contents must not
@@ -201,8 +190,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           for (const entry of images) {
             const blob = await entry.async("blob");
             if (
-              blob.size <= 0 ||
-              blob.size > FILE_LIMITS.imageBytes ||
+              !validateFileSize(blob, FILE_LIMITS.imageBytes).ok ||
               !(await hasCommonImageSignature(blob))
             )
               throw new Error("image-signature");
@@ -224,7 +212,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           }
         } else {
           const resolvedType = imageMime(file);
-          if (!resolvedType || file.size <= 0 || file.size > FILE_LIMITS.imageBytes)
+          if (!resolvedType || !validateFileSize(file, FILE_LIMITS.imageBytes).ok)
             throw new Error("image-type-or-size");
           if (!(await hasCommonImageSignature(file))) throw new Error("image-signature");
           const bitmap = await decode(file);
@@ -359,7 +347,11 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           item.blob!,
         ),
       );
-      downloadBlob(await archive.generateAsync({ type: "blob" }), "raykit-compressed-images.zip");
+      downloadBlob(
+        await archive.generateAsync({ type: "blob" }),
+        "raykit-compressed-images.zip",
+        15000,
+      );
     } catch {
       setError(t.error);
     } finally {
@@ -473,8 +465,8 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           <span className="image-compressor-file-info">
             {item.file.name}
             <small style={{ display: "block" }}>
-              {fmt(item.file.size)}
-              {item.blob ? " → " + fmt(item.blob.size) : ""}
+              {formatFileSize(item.file.size, { kilobyteDecimals: 0 })}
+              {item.blob ? " → " + formatFileSize(item.blob.size, { kilobyteDecimals: 0 }) : ""}
             </small>
             <span className="image-compressor-progress" aria-label={`${item.progress}%`}>
               <span style={{ width: `${item.progress}%` }} />
@@ -484,7 +476,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           {item.blob ? (
             <button
               type="button"
-              onClick={() => downloadBlob(item.blob!, item.outName || "image")}
+              onClick={() => downloadBlob(item.blob!, item.outName || "image", 15000)}
               aria-label={t.download}
             >
               <Download size={15} />

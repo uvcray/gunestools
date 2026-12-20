@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { ArrowLeftRight, Copy, Download } from "lucide-react";
 import { csvToJson, jsonToCsv } from "@/tools/csv-json-converter/logic";
+import { downloadText } from "@/lib/browser-files";
+import { validateFileSize } from "@/lib/file-validation";
 
 type Locale = "en" | "tr";
 type Direction = "csv" | "json";
@@ -53,17 +55,6 @@ const labels = {
   },
 };
 
-function downloadText(value: string, filename: string, mime: string) {
-  const url = URL.createObjectURL(new Blob([value], { type: mime }));
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 15000);
-}
-
 export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
   const t = labels[locale];
   const [direction, setDirection] = useState<Direction>("csv");
@@ -108,7 +99,7 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
     setError("");
     setStatus("");
     setOutput("");
-    if (!file.size || file.size > MAX_FILE_BYTES) {
+    if (!validateFileSize(file, MAX_FILE_BYTES).ok) {
       setError(t.fileError);
       return;
     }
@@ -140,6 +131,7 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
       value,
       toJson ? "converted.json" : "converted.csv",
       toJson ? "application/json;charset=utf-8" : "text/csv;charset=utf-8",
+      15000,
     );
   };
 

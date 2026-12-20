@@ -7,6 +7,7 @@ import {
   validatePdfPageCount,
 } from "@/lib/file-validation";
 import { Download, FilePlus2, LoaderCircle, Trash2, ArrowUp, ArrowDown } from "lucide-react";
+import { downloadBlob as save } from "@/lib/browser-files";
 import notoSansLatinExt from "@fontsource/noto-sans/files/noto-sans-latin-ext-400-normal.woff2";
 type Props = { locale: "en" | "tr" };
 const copy = {
@@ -77,14 +78,6 @@ const copy = {
     options: "Sayfa işaretlemeleri",
   },
 };
-function save(blob: Blob, name: string) {
-  const u = URL.createObjectURL(blob),
-    a = document.createElement("a");
-  a.href = u;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(u), 1000);
-}
 export function PdfAdvancedWorkspace({ locale }: Props) {
   const t = copy[locale];
   const cancelRef = useRef(false);

@@ -5,8 +5,10 @@ import {
   FILE_LIMITS,
   hasCommonImageSignature,
   validateImageDimensions,
+  validateFileSize,
 } from "@/lib/file-validation";
 import { Download, ImagePlus, Copy, Check } from "lucide-react";
+import { formatFileSize } from "@/lib/browser-files";
 
 type Props = { slug: string; locale: "en" | "tr" };
 const text = {
@@ -257,7 +259,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
     setColor(null);
     setCopied("");
     if (!file) return;
-    if (!allowed.has(file.type) || file.size <= 0 || file.size > FILE_LIMITS.imageBytes) {
+    if (!allowed.has(file.type) || !validateFileSize(file, FILE_LIMITS.imageBytes).ok) {
       setError(file.size > FILE_LIMITS.imageBytes ? t.errorSize : t.errorType);
       return;
     }
@@ -403,10 +405,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
     link.download = `${name}-explore.${ext}`;
     link.click();
   };
-  const fileSize = (bytes: number) =>
-    bytes < 1024 * 1024
-      ? `${(bytes / 1024).toFixed(1)} KB`
-      : `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+  const fileSize = formatFileSize;
   return (
     <div className="workspace-card image-workspace">
       {!src ? (

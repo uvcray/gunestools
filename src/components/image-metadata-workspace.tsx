@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Download, FilePlus2, LoaderCircle } from "lucide-react";
-import { FILE_LIMITS, validateImageDimensions } from "@/lib/file-validation";
+import { FILE_LIMITS, validateFileSize, validateImageDimensions } from "@/lib/file-validation";
+import { downloadBlob as save } from "@/lib/browser-files";
 type Locale = "en" | "tr";
 type Props = { slug: "image-metadata-cleaner" | "heic-to-jpg"; locale: Locale };
 const copy = {
@@ -32,14 +33,6 @@ const copy = {
     limit: "Maksimum girdi: 20 MB ve 40 megapiksel.",
   },
 };
-function save(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob),
-    a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 export function ImageMetadataWorkspace({ slug, locale }: Props) {
   const t = copy[locale];
   const [file, setFile] = useState<File | null>(null);
@@ -61,7 +54,7 @@ export function ImageMetadataWorkspace({ slug, locale }: Props) {
     setStatus("");
     setResult(null);
     try {
-      if (file.size <= 0 || file.size > FILE_LIMITS.imageBytes) throw Error("size");
+      if (!validateFileSize(file, FILE_LIMITS.imageBytes).ok) throw Error("size");
       const extension = file.name.toLowerCase().split(".").pop() ?? "";
       if (
         slug === "heic-to-jpg" &&

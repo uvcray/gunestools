@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { Download, Eye, EyeOff, FilePlus2, Save, ZoomIn, ZoomOut } from "lucide-react";
 import { readPsd, writePsd } from "ag-psd";
+import { downloadBlob as download } from "@/lib/browser-files";
+import { validateFileSize } from "@/lib/file-validation";
 
 type Locale = "en" | "tr";
 type PsdLayer = {
@@ -133,15 +135,6 @@ async function validatePsdHeader(file: File) {
   );
 }
 
-function download(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   const t = words[locale];
   const [psd, setPsd] = useState<PsdDocument | null>(null);
@@ -159,8 +152,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
     setError("");
     if (
       !file.name.toLowerCase().endsWith(".psd") ||
-      file.size <= 0 ||
-      file.size > 100 * 1024 * 1024
+      !validateFileSize(file, 100 * 1024 * 1024).ok
     ) {
       setError(t.invalid);
       return;
