@@ -16,12 +16,20 @@ test("[perf] Text Diff large-input responsiveness", async ({ page }, testInfo) =
     state.__ticks = 0;
     state.__timer = window.setInterval(() => state.__ticks!++, 10);
   });
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
   const started = Date.now();
   const inputs = page.locator("textarea.tool-textarea");
   await inputs.nth(0).fill(left);
   await inputs.nth(1).fill(right);
   await expect(page.locator(".diff-result")).toContainText("updated", { timeout: 30_000 });
   const elapsedMs = Date.now() - started;
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
   const ticks = await page.evaluate(() => {
     const state = window as Window & { __ticks?: number; __timer?: number };
     clearInterval(state.__timer);
@@ -33,6 +41,7 @@ test("[perf] Text Diff large-input responsiveness", async ({ page }, testInfo) =
       chars: left.length + right.length,
       elapsedMs,
       heartbeatTicks: ticks,
+      mainHeapDeltaBytes: heapBeforeBytes !== null && heapAfterBytes !== null ? heapAfterBytes - heapBeforeBytes : null,
     }),
   );
   expect(ticks).toBeGreaterThan(0);
@@ -64,10 +73,18 @@ test("[perf] Image Compressor large-image worker processing", async ({ page }, t
     .locator('input[type="file"]')
     .setInputFiles({ name: "large-gradient.png", mimeType: "image/png", buffer: Buffer.from(png) });
   await page.getByRole("checkbox").check();
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
   const started = Date.now();
   await page.getByRole("button", { name: "Sıkıştırmayı başlat" }).click();
   await expect(page.locator(".pdf-file-row").filter({ hasText: "Tamamlandı" })).toHaveCount(1, {
     timeout: 60_000,
+  });
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
   });
   console.log(
     JSON.stringify({
@@ -76,6 +93,7 @@ test("[perf] Image Compressor large-image worker processing", async ({ page }, t
       height: 2400,
       inputBytes: png.length,
       elapsedMs: Date.now() - started,
+      mainHeapDeltaBytes: heapBeforeBytes !== null && heapAfterBytes !== null ? heapAfterBytes - heapBeforeBytes : null,
     }),
   );
 });
@@ -97,15 +115,24 @@ test("[perf] PDF worker merges two 40-page documents", async ({ page }, testInfo
     { name: "large-a.pdf", mimeType: "application/pdf", buffer: first },
     { name: "large-b.pdf", mimeType: "application/pdf", buffer: second },
   ]);
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
   const started = Date.now();
   await page.getByRole("button", { name: "Dosyaları işle" }).click();
   await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 60_000 });
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
   console.log(
     JSON.stringify({
       benchmark: "pdf-merge",
       pages: 80,
       inputBytes: first.length + second.length,
       elapsedMs: Date.now() - started,
+      mainHeapDeltaBytes: heapBeforeBytes !== null && heapAfterBytes !== null ? heapAfterBytes - heapBeforeBytes : null,
     }),
   );
 });
