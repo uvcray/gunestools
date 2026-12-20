@@ -30,10 +30,12 @@ for (const route of accessibilityPages) {
 
 test("[compat] keyboard search", async ({ page }) => {
   await page.goto("/tr/");
+  await page.waitForLoadState("networkidle");
   const search = page.getByRole("combobox");
   await expect(search).toBeVisible();
-  await search.focus();
-  await search.fill("PDF");
+  await search.click();
+  await search.pressSequentially("PDF");
+  await expect(search).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("listbox")).toBeVisible();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
