@@ -6,6 +6,7 @@ import { Download, Eye, EyeOff, FilePlus2, Save, ZoomIn, ZoomOut } from "lucide-
 import { readPsd, writePsd, type Psd } from "ag-psd";
 import { flattenLayers, patchLayerTree, type PsdLayer } from "@/tools/psd-editor/logic";
 import { downloadBlob as download } from "@/lib/browser-files";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { validateFileSize } from "@/lib/file-validation";
 
 type Locale = "en" | "tr";
@@ -148,6 +149,10 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       setBusy(false);
     }
   };
+
+  useGlobalFileDrop((files) => {
+    if (files[0]) void chooseFile(files[0]);
+  }, !busy);
 
   const updateSelected = () => {
     if (

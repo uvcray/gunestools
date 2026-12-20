@@ -199,7 +199,7 @@ test("[images] image compressor accepts dropped images and ZIP archives and prod
   const zip = await archive.generateAsync({ type: "nodebuffer" });
 
   await page.goto("/tr/images/image-compressor");
-  const upload = page.locator(".image-compressor-upload");
+  const upload = page.locator(".workspace-card label.pdf-upload");
   await upload.evaluate((element, bytes) => {
     const transfer = new DataTransfer();
     transfer.items.add(new File([new Uint8Array(bytes)], "dropped.png", { type: "image/png" }));

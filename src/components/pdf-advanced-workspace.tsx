@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, type PointerEvent } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
@@ -15,6 +16,7 @@ type Props = { locale: "en" | "tr" };
 export function PdfAdvancedWorkspace({ locale }: Props) {
   const t = useTranslations("PdfAdvancedWorkspace");
   const cancelRef = useRef(false);
+  const insertUploadRef = useRef<HTMLLabelElement>(null);
   const [status, setStatus] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [insert, setInsert] = useState<File | null>(null);
@@ -55,6 +57,15 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
       setError(t("error"));
     }
   };
+  useGlobalFileDrop((files, target) => {
+    if (!files[0] || busy) return;
+    if (target instanceof Node && insertUploadRef.current?.contains(target)) {
+      setInsert(files[0]);
+      setError("");
+      return;
+    }
+    void load(files[0]);
+  }, !busy);
   const move = (i: number, delta: number) =>
     setOrder((prev) => {
       const next = [...prev],
@@ -226,7 +237,7 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
               {order.length - removed.length} {t("pages")}
             </span>
           </div>
-          <label className="pdf-upload">
+          <label className="pdf-upload" ref={insertUploadRef}>
             <span>{t("insert")}</span>
             <input
               type="file"

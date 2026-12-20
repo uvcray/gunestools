@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
@@ -223,6 +224,9 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
     };
     image.src = url;
   };
+  useGlobalFileDrop((files) => {
+    if (files[0]) void onFile(files[0]);
+  }, !busy);
   const updateWidth = (next: number) => {
     setTargetWidth(next);
     if (keepRatio && width > 0) setTargetHeight(heightForWidth(next, width, height));

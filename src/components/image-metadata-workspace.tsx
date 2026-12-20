@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import { Download, FilePlus2, LoaderCircle } from "lucide-react";
 import { FILE_LIMITS, validateFileSize, validateImageDimensions } from "@/lib/file-validation";
@@ -21,6 +22,13 @@ export function ImageMetadataWorkspace({ slug, locale }: Props) {
     },
     [preview],
   );
+  useGlobalFileDrop((files) => {
+    if (!files[0]) return;
+    setFile(files[0]);
+    setResult(null);
+    setError("");
+    setStatus("");
+  }, !busy);
   const run = async () => {
     if (!file || busy) return;
     setBusy(true);
