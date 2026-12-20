@@ -241,7 +241,7 @@
     "download": "Görseli indir",
     "processing": "İşleniyor…",
     "replace": "Başka görsel seç",
-    "errorType": "PNG, JPEG, WebP, GIF veya BMP formatında bir görsel seç.",
+    "errorType": "PNG, JPEG, WebP, GIF, BMP, HEIC veya HEIF formatında bir görsel seç.",
     "errorSize": "Görsel 20 MB ve 40 megapiksel sınırlarının altında olmalı.",
     "errorProcess": "Görsel işlenemedi. Başka bir format veya görsel dene.",
     "success": "Görselin hazır.",
