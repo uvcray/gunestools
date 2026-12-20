@@ -159,6 +159,7 @@ function useLayerPreviewUrls(layers: Array<{ layer: PsdLayer }>) {
 
     const missing = canvases.filter((canvas) => !urlsRef.current.has(canvas));
     const createMissingUrls = async () => {
+      await Promise.resolve();
       for (const canvas of missing) {
         if (cancelled) return;
         const blob = await new Promise<Blob | null>((resolve) =>
