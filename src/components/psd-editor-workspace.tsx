@@ -135,7 +135,6 @@ async function validatePsdHeader(file: File) {
   );
 }
 
-
 export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   const t = words[locale];
   const [psd, setPsd] = useState<PsdDocument | null>(null);
