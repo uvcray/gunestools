@@ -43,10 +43,10 @@ const collectComponentFiles = async (directory) => {
       return entry.isDirectory() ? collectComponentFiles(path) : [path];
     }),
   );
-  return nested.flat().filter((path) => /\\.tsx?$/.test(path));
+  return nested.flat().filter((path) => /\.tsx?$/.test(path));
 };
 const componentFiles = await collectComponentFiles(componentRoot);
-const inlineDictionaryPattern = /\\bconst\\s+(?:words|copy|text)\\s*=\\s*\\{\\s*en\\s*:\\s*\\{/;
+const inlineDictionaryPattern = /\bconst\s+(?:words|copy|text)\s*=\s*\{\s*en\s*:\s*\{/;
 const legacyInlineDictionaries = [];
 for (const file of componentFiles) {
   const source = await readFile(file, "utf8");
