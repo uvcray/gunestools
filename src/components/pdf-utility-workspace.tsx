@@ -104,9 +104,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
         for (let i = 1; i <= pdf.numPages; i++) {
           const page = await pdf.getPage(i);
           const content = await page.getTextContent();
-          result.push(
-            normalizePdfPageText(content.items),
-          );
+          result.push(normalizePdfPageText(content.items));
           page.cleanup();
         }
       } finally {
