@@ -1,61 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Copy, Download } from "lucide-react";
 import { sha256Hex } from "@/tools/sha256-hash/logic";
 import { decodeJwt } from "@/tools/jwt-decoder/logic";
 import { parseUnixTimestamp } from "@/tools/timestamp-converter/logic";
 type Locale = "en" | "tr";
 type Props = { slug: string; locale: Locale };
-const copy = {
-  en: {
-    input: "Input",
-    output: "Output",
-    placeholder: "Enter text or paste a value…",
-    run: "Process",
-    copy: "Copy",
-    download: "Download",
-    clear: "Clear",
-    local: "Processed locally in your browser.",
-    invalid: "Input is invalid.",
-    jwtNote: "Decoding does not verify the JWT signature or establish trust.",
-    timestamp: "Unix timestamp",
-    seconds: "Seconds",
-    milliseconds: "Milliseconds",
-    date: "Date and time",
-    pattern: "Regular expression",
-    flags: "Flags",
-    test: "Test text",
-    matches: "Matches",
-    noMatches: "No matches found.",
-    timeout: "The expression took too long. Simplify it and try again.",
-    hash: "SHA-256",
-  },
-  tr: {
-    input: "Girdi",
-    output: "Çıktı",
-    placeholder: "Metin gir veya değer yapıştır…",
-    run: "İşle",
-    copy: "Kopyala",
-    download: "İndir",
-    clear: "Temizle",
-    local: "Tarayıcında yerel olarak işlenir.",
-    invalid: "Girdi geçersiz.",
-    jwtNote: "Çözümleme JWT imzasını doğrulamaz ve güvenilirliğini kanıtlamaz.",
-    timestamp: "Unix zaman damgası",
-    seconds: "Saniye",
-    milliseconds: "Milisaniye",
-    date: "Tarih ve saat",
-    pattern: "Düzenli ifade",
-    flags: "Bayraklar",
-    test: "Test metni",
-    matches: "Eşleşmeler",
-    noMatches: "Eşleşme bulunamadı.",
-    timeout: "Düzenli ifade çok uzun sürdü. İfadeyi sadeleştirip tekrar dene.",
-    hash: "SHA-256",
-  },
-};
 export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
-  const t = copy[locale];
+  const t = useTranslations("DeveloperWorkspace");
   const [input, setInput] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [output, setOutput] = useState("");
@@ -79,7 +32,7 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
       workerRef.current?.terminate();
       if (timerRef.current) clearTimeout(timerRef.current);
       if (pattern.length > 1000 || testText.length > 100000) {
-        setError(t.invalid);
+        setError(t("invalidInput"));
         return;
       }
       const worker = new Worker(new URL("../workers/regex.worker.ts", import.meta.url), {
@@ -89,7 +42,7 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
       timerRef.current = setTimeout(() => {
         worker.terminate();
         workerRef.current = null;
-        setError(t.timeout);
+        setError(t("timeout"));
       }, 750);
       worker.onmessage = (
         event: MessageEvent<{
@@ -102,18 +55,18 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
         worker.terminate();
         workerRef.current = null;
         if (event.data.error) {
-          setError(t.invalid);
+          setError(t("invalidInput"));
           return;
         }
         const matches = event.data.matches ?? [];
-        setOutput(matches.length ? JSON.stringify(matches, null, 2) : t.noMatches);
+        setOutput(matches.length ? JSON.stringify(matches, null, 2) : t("noMatches"));
       };
       worker.onerror = () => {
         if (timerRef.current) clearTimeout(timerRef.current);
         timerRef.current = null;
         worker.terminate();
         workerRef.current = null;
-        setError(t.invalid);
+        setError(t("invalidInput"));
       };
       worker.postMessage({ pattern, flags, text: testText });
       return;
@@ -140,7 +93,7 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
         );
       } else throw Error();
     } catch {
-      setError(t.invalid);
+      setError(t("invalidInput"));
     }
   };
   const copyOut = () => navigator.clipboard.writeText(output);
@@ -157,7 +110,7 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
       {slug === "regex-tester" ? (
         <>
           <label className="calc-field">
-            <span>{t.pattern}</span>
+            <span>{t("pattern")}</span>
             <input
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
@@ -165,11 +118,11 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
             />
           </label>
           <label className="calc-field">
-            <span>{t.flags}</span>
+            <span>{t("flags")}</span>
             <input value={flags} onChange={(e) => setFlags(e.target.value)} placeholder="gm" />
           </label>
           <label className="calc-field">
-            <span>{t.test}</span>
+            <span>{t("test")}</span>
             <textarea
               className="tool-textarea"
               value={testText}
@@ -181,13 +134,13 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
       ) : (
         <>
           <label className="calc-field">
-            <span>{t.input}</span>
+            <span>{t("input")}</span>
             <textarea
               className="tool-textarea"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               rows={slug === "jwt-decoder" ? 4 : 6}
-              placeholder={slug === "timestamp-converter" ? t.timestamp : t.placeholder}
+              placeholder={slug === "timestamp-converter" ? t("timestamp") : t("placeholder")}
             />
           </label>
           {slug === "sha256-hash" ? (
@@ -196,12 +149,12 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
               <input type="file" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             </label>
           ) : null}
-          {slug === "jwt-decoder" ? <p className="tool-hint">{t.jwtNote}</p> : null}
+          {slug === "jwt-decoder" ? <p className="tool-hint">{t("jwtNote")}</p> : null}
         </>
       )}
       <div className="gen-actions">
         <button className="primary-button" onClick={process}>
-          {t.run}
+          {t("run")}
         </button>
         <button
           className="text-button"
@@ -214,7 +167,7 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
             setError("");
           }}
         >
-          {t.clear}
+          {t("clear")}
         </button>
       </div>
       {error ? (
@@ -225,22 +178,22 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
       {output ? (
         <div className="gen-output">
           <div className="workspace-heading">
-            <strong>{t.output}</strong>
+            <strong>{t("output")}</strong>
             <div>
               <button className="text-button" onClick={copyOut}>
                 <Copy size={14} />
-                {t.copy}
+                {t("copy")}
               </button>
               <button className="text-button" onClick={download}>
                 <Download size={14} />
-                {t.download}
+                {t("download")}
               </button>
             </div>
           </div>
           <pre className="result-text">{output}</pre>
         </div>
       ) : null}
-      <p className="calc-local-note">{t.local}</p>
+      <p className="calc-local-note">{t("local")}</p>
     </div>
   );
 }
