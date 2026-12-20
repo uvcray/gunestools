@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Download, Eye, EyeOff, FilePlus2, Save, ZoomIn, ZoomOut } from "lucide-react";
 import { readPsd, writePsd, type Psd } from "ag-psd";
 import { flattenLayers, patchLayerTree, type PsdLayer } from "@/tools/psd-editor/logic";
@@ -8,67 +9,6 @@ import { downloadBlob as download } from "@/lib/browser-files";
 import { validateFileSize } from "@/lib/file-validation";
 
 type Locale = "en" | "tr";
-const words = {
-  en: {
-    open: "Open PSD",
-    hint: "Layered Photoshop files up to 100 MB. Processing stays in your browser.",
-    layers: "Layers",
-    properties: "Layer properties",
-    canvas: "Canvas",
-    width: "Width",
-    height: "Height",
-    x: "X position",
-    y: "Y position",
-    layerWidth: "Layer width",
-    layerHeight: "Layer height",
-    rotation: "Rotation",
-    apply: "Apply transform",
-    save: "Export PSD",
-    png: "Export PNG",
-    loading: "Processing…",
-    empty: "Open a PSD file to start editing.",
-    noLayer: "Select a layer to edit its properties.",
-    visible: "Toggle visibility",
-    zoomIn: "Zoom in",
-    zoomOut: "Zoom out",
-    error: "This PSD could not be opened or exported.",
-    invalid: "Choose a valid PSD file smaller than 100 MB.",
-    local: "Your PSD is processed locally and is never uploaded.",
-    canvasApply: "Apply canvas size",
-    groups: "Group",
-    layer: "Layer",
-  },
-  tr: {
-    open: "PSD dosyası aç",
-    hint: "100 MB'a kadar katmanlı Photoshop dosyaları. İşlem tarayıcında yapılır.",
-    layers: "Katmanlar",
-    properties: "Katman özellikleri",
-    canvas: "Tuval",
-    width: "Genişlik",
-    height: "Yükseklik",
-    x: "X konumu",
-    y: "Y konumu",
-    layerWidth: "Katman genişliği",
-    layerHeight: "Katman yüksekliği",
-    rotation: "Döndürme",
-    apply: "Dönüşümü uygula",
-    save: "PSD olarak dışa aktar",
-    png: "PNG olarak dışa aktar",
-    loading: "İşleniyor…",
-    empty: "Düzenlemeye başlamak için bir PSD dosyası aç.",
-    noLayer: "Özelliklerini düzenlemek için bir katman seç.",
-    visible: "Görünürlüğü değiştir",
-    zoomIn: "Yakınlaştır",
-    zoomOut: "Uzaklaştır",
-    error: "PSD açılamadı veya dışa aktarılamadı.",
-    invalid: "100 MB altında geçerli bir PSD dosyası seç.",
-    local: "PSD dosyan tarayıcında işlenir. Sunucuya yüklenmez.",
-    canvasApply: "Tuval boyutunu uygula",
-    groups: "Grup",
-    layer: "Katman",
-  },
-};
-
 const MAX_PSD_PIXELS = 40_000_000;
 const MAX_PSD_DIMENSION = 30_000;
 
@@ -145,7 +85,7 @@ function useLayerPreviewUrls(layers: Array<{ layer: PsdLayer }>) {
 }
 
 export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
-  const t = words[locale];
+  const t = useTranslations("PsdEditorWorkspace");
   const [psd, setPsd] = useState<Psd | null>(null);
   const [filename, setFilename] = useState("design");
   const [selected, setSelected] = useState<PsdLayer | null>(null);
@@ -164,7 +104,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       !file.name.toLowerCase().endsWith(".psd") ||
       !validateFileSize(file, 100 * 1024 * 1024).ok
     ) {
-      setError(t.invalid);
+      setError(t("invalid"));
       return;
     }
     setBusy(true);
@@ -203,7 +143,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       }
       setZoom(Math.min(0.8, 720 / parsed.width, 560 / parsed.height));
     } catch {
-      setError(t.error);
+      setError(t("error"));
     } finally {
       setBusy(false);
     }
@@ -245,7 +185,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
         ),
       );
       if (w > MAX_PSD_DIMENSION || h > MAX_PSD_DIMENSION || w * h > MAX_PSD_PIXELS) {
-        setError(t.error);
+        setError(t("error"));
         return;
       }
       const canvas = document.createElement("canvas");
@@ -286,7 +226,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       const bytes = writePsd(psd);
       download(new Blob([bytes], { type: "image/vnd.adobe.photoshop" }), filename + "-edited.psd");
     } catch {
-      setError(t.error);
+      setError(t("error"));
     } finally {
       setBusy(false);
     }
@@ -339,7 +279,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       <div className="psd-editor-toolbar">
         <label className="psd-editor-open">
           <FilePlus2 size={17} />
-          <span>{t.open}</span>
+          <span>{t("open")}</span>
           <input
             type="file"
             accept=".psd,image/vnd.adobe.photoshop"
@@ -355,7 +295,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
           <button
             type="button"
             disabled={!psd}
-            aria-label={t.zoomOut}
+            aria-label={t("zoomOut")}
             onClick={() => setZoom((value) => Math.max(0.1, value / 1.2))}
           >
             <ZoomOut size={16} />
@@ -363,21 +303,21 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
           <button
             type="button"
             disabled={!psd}
-            aria-label={t.zoomIn}
+            aria-label={t("zoomIn")}
             onClick={() => setZoom((value) => Math.min(2, value * 1.2))}
           >
             <ZoomIn size={16} />
           </button>
           <button type="button" disabled={!psd || busy} onClick={() => void exportPsd()}>
             <Save size={16} />
-            {t.save}
+            {t("save")}
           </button>
         </div>
       </div>
-      <p className="psd-editor-hint">{t.hint}</p>
+      <p className="psd-editor-hint">{t("hint")}</p>
       {busy ? (
         <p className="psd-editor-status" role="status">
-          {t.loading}
+          {t("loading")}
         </p>
       ) : null}
       {error ? (
@@ -388,15 +328,15 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       {!psd ? (
         <div className="psd-editor-empty">
           <FilePlus2 size={32} />
-          <strong>{t.empty}</strong>
-          <span>{t.hint}</span>
+          <strong>{t("empty")}</strong>
+          <span>{t("hint")}</span>
         </div>
       ) : (
         <>
           <div className="psd-editor-layout">
             <aside className="psd-editor-panel psd-editor-layers">
               <h3>
-                {t.layers}
+                {t("layers")}
                 <span>{layers.length}</span>
               </h3>
               <div className="psd-layer-list">
@@ -431,12 +371,12 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                           <span />
                         )}
                       </span>
-                      <span>{layer.name || (layer.children ? t.groups : t.layer)}</span>
+                      <span>{layer.name || (layer.children ? t("groups") : t("layer"))}</span>
                     </button>
                     <button
                       type="button"
                       className="psd-layer-visibility"
-                      aria-label={t.visible}
+                      aria-label={t("visible")}
                       onClick={() => {
                         if (!psd) return;
                         const updated = patchLayerTree(psd.children, layer, {
@@ -507,11 +447,11 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
               </div>
             </main>
             <aside className="psd-editor-panel psd-editor-properties">
-              <h3>{t.properties}</h3>
+              <h3>{t("properties")}</h3>
               {selected ? (
                 <>
                   <label>
-                    {t.x}
+                    {t("x")}
                     <input
                       type="number"
                       value={form.x}
@@ -521,7 +461,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                     />
                   </label>
                   <label>
-                    {t.y}
+                    {t("y")}
                     <input
                       type="number"
                       value={form.y}
@@ -531,7 +471,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                     />
                   </label>
                   <label>
-                    {t.layerWidth}
+                    {t("layerWidth")}
                     <input
                       type="number"
                       min="1"
@@ -542,7 +482,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                     />
                   </label>
                   <label>
-                    {t.layerHeight}
+                    {t("layerHeight")}
                     <input
                       type="number"
                       min="1"
@@ -553,7 +493,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                     />
                   </label>
                   <label>
-                    {t.rotation}
+                    {t("rotation")}
                     <input
                       type="number"
                       min="-360"
@@ -565,16 +505,16 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                     />
                   </label>
                   <button type="button" className="psd-editor-primary" onClick={updateSelected}>
-                    {t.apply}
+                    {t("apply")}
                   </button>
                 </>
               ) : (
-                <p>{t.noLayer}</p>
+                <p>{t("noLayer")}</p>
               )}
               <div className="psd-editor-canvas-settings">
-                <h3>{t.canvas}</h3>
+                <h3>{t("canvas")}</h3>
                 <label>
-                  {t.width}
+                  {t("width")}
                   <input
                     type="number"
                     min="1"
@@ -586,7 +526,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                   />
                 </label>
                 <label>
-                  {t.height}
+                  {t("height")}
                   <input
                     type="number"
                     min="1"
@@ -598,7 +538,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                   />
                 </label>
                 <button type="button" onClick={resizeCanvas}>
-                  {t.canvasApply}
+                  {t("canvasApply")}
                 </button>
               </div>
             </aside>
@@ -606,9 +546,9 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
           <div className="psd-editor-footer">
             <button type="button" onClick={exportPng}>
               <Download size={16} />
-              {t.png}
+              {t("png")}
             </button>
-            <span>{t.local}</span>
+            <span>{t("local")}</span>
           </div>
         </>
       )}
