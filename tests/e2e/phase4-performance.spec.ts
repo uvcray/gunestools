@@ -225,7 +225,6 @@ test("[perf] PDF Compressor large embedded image processing", async ({ page }, t
   expect(heartbeatTicks).toBeGreaterThan(0);
 });
 
-
 test("[perf] PSD Editor layered document parsing and preview", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
   test.skip(
