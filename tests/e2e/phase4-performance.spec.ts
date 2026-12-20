@@ -305,3 +305,134 @@ test("[perf] PSD Editor layered document parsing and preview", async ({ page }, 
   );
   expect(heartbeatTicks).toBeGreaterThan(0);
 });
+
+test("[perf] Image Resizer, Converter and Cropper large-image processing", async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(180_000);
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Performance benchmark runs on desktop Chromium only",
+  );
+
+  const width = 1800;
+  const height = 1800;
+  const png = await page.evaluate(
+    async ({ width, height }) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d")!;
+      const pixels = context.createImageData(width, height);
+      let seed = 0x12345678;
+      for (let index = 0; index < pixels.data.length; index += 4) {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        pixels.data[index] = seed & 255;
+        pixels.data[index + 1] = (seed >>> 8) & 255;
+        pixels.data[index + 2] = (seed >>> 16) & 255;
+        pixels.data[index + 3] = 255;
+      }
+      context.putImageData(pixels, 0, 0);
+      const blob = await new Promise<Blob>((resolve, reject) =>
+        canvas.toBlob(
+          (value) => (value ? resolve(value) : reject(new Error("PNG generation failed"))),
+          "image/png",
+        ),
+      );
+      return Array.from(new Uint8Array(await blob.arrayBuffer()));
+    },
+    { width, height },
+  );
+  const input = Buffer.from(png);
+
+  const scenarios = [
+    {
+      slug: "image-resizer",
+      button: "Görseli işle",
+      configure: async () => {
+        await page.getByLabel("Genişlik (px)").fill("1200");
+      },
+      outputWidth: 1200,
+      outputHeight: 1200,
+    },
+    {
+      slug: "image-converter",
+      button: "Görseli dönüştür",
+      configure: async () => {},
+      outputWidth: width,
+      outputHeight: height,
+    },
+    {
+      slug: "image-cropper",
+      button: "Görseli işle",
+      configure: async () => {
+        await page.getByLabel("Kırpma genişliği").fill("1200");
+        await page.getByLabel("Kırpma yüksekliği").fill("1200");
+      },
+      outputWidth: 1200,
+      outputHeight: 1200,
+    },
+  ];
+
+  for (const scenario of scenarios) {
+    await page.goto(`/tr/images/${scenario.slug}`);
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "benchmark-noise.png",
+      mimeType: "image/png",
+      buffer: input,
+    });
+    await expect(page.getByRole("status")).toContainText("Görselin hazır.", {
+      timeout: 30_000,
+    });
+    await scenario.configure();
+
+    await page.evaluate(() => {
+      const state = window as Window & { __ticks?: number; __timer?: number };
+      state.__ticks = 0;
+      state.__timer = window.setInterval(() => state.__ticks!++, 10);
+    });
+    const heapBeforeBytes = await page.evaluate(() => {
+      const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+      return memory?.usedJSHeapSize ?? null;
+    });
+    const started = Date.now();
+    await page.getByRole("button", { name: scenario.button }).click();
+    const output = page.locator('.image-preview-grid img[alt="İşlenmiş sonuç"]');
+    await expect(output).toBeVisible({ timeout: 60_000 });
+    await expect(output).toHaveJSProperty("naturalWidth", scenario.outputWidth);
+    await expect(output).toHaveJSProperty("naturalHeight", scenario.outputHeight);
+    await expect(page.getByRole("status")).toContainText("Görselin hazır.", {
+      timeout: 60_000,
+    });
+    const elapsedMs = Date.now() - started;
+    const heapAfterBytes = await page.evaluate(() => {
+      const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+      return memory?.usedJSHeapSize ?? null;
+    });
+    const heartbeatTicks = await page.evaluate(() => {
+      const state = window as Window & { __ticks?: number; __timer?: number };
+      clearInterval(state.__timer);
+      return state.__ticks ?? 0;
+    });
+
+    console.log(
+      JSON.stringify({
+        benchmark: scenario.slug,
+        width,
+        height,
+        outputWidth: scenario.outputWidth,
+        outputHeight: scenario.outputHeight,
+        inputBytes: input.length,
+        elapsedMs,
+        heartbeatTicks,
+        mainHeapDeltaBytes:
+          heapBeforeBytes !== null && heapAfterBytes !== null
+            ? heapAfterBytes - heapBeforeBytes
+            : null,
+      }),
+    );
+    expect(heartbeatTicks).toBeGreaterThan(0);
+  }
+});
