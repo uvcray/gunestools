@@ -538,9 +538,7 @@ test("[perf] HEIC to JPG conversion of a tiled 12 MP image", async ({ page }, te
     "Performance benchmark runs on desktop Chromium only",
   );
 
-  const response = await page.request.get(
-    "https://heic.fyi/samples/grid-12mp-512px-tiles.heic",
-  );
+  const response = await page.request.get("https://heic.fyi/samples/grid-12mp-512px-tiles.heic");
   expect(response.ok()).toBeTruthy();
   const input = await response.body();
   expect(createHash("sha256").update(input).digest("hex")).toBe(
