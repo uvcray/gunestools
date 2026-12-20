@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Calculator } from "lucide-react";
 
 import {
@@ -15,53 +16,16 @@ type Locale = "en" | "tr";
 type Tab = FinancialTab;
 type Result = [FinancialResultKey, number];
 
-const copy = {
-  en: {
-    tabs: ["Percentage", "Discount", "VAT", "Tip"],
-    amount: "Amount",
-    rate: "Rate (%)",
-    people: "People",
-    net: "Net price",
-    gross: "Gross price",
-    add: "Add VAT",
-    extract: "Extract VAT",
-    result: "Result",
-    part: "Percentage amount",
-    share: "Percentage share",
-    savings: "You save",
-    final: "Final price",
-    vat: "VAT amount",
-    total: "Total",
-    tip: "Tip amount",
-    perPerson: "Per person",
-    local: "Calculations run locally in your browser.",
-    invalid: "Enter valid values.",
-  },
-  tr: {
-    tabs: ["Yüzde", "İndirim", "KDV", "Bahşiş"],
-    amount: "Tutar",
-    rate: "Oran (%)",
-    people: "Kişi sayısı",
-    net: "KDV hariç fiyat",
-    gross: "KDV dahil fiyat",
-    add: "KDV ekle",
-    extract: "KDV ayır",
-    result: "Sonuç",
-    part: "Yüzde tutarı",
-    share: "Yüzde karşılığı",
-    savings: "İndirim tutarı",
-    final: "İndirimli fiyat",
-    vat: "KDV tutarı",
-    total: "Toplam",
-    tip: "Bahşiş tutarı",
-    perPerson: "Kişi başı",
-    local: "Hesaplamalar tarayıcında yapılır.",
-    invalid: "Geçerli değerler gir.",
-  },
-};
+
 
 export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
-  const t = copy[locale];
+  const t = useTranslations("FinancialCalculatorsWorkspace");
+  const tabLabels: Record<FinancialTab, string> = {
+    percentage: t("tabPercentage"),
+    discount: t("tabDiscount"),
+    vat: t("tabVat"),
+    tip: t("tabTip"),
+  };
   const [tab, setTab] = useState<Tab>("percentage");
   const [amount, setAmount] = useState("100");
   const [rate, setRate] = useState("10");
@@ -104,14 +68,14 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
             className={tab === key ? "primary-button" : "secondary-button"}
             onClick={() => setTab(key)}
           >
-            {t.tabs[index]}
+            {tabLabels[key]}
           </button>
         ))}
       </div>
       <div className="calc-fields">
         <label className="calc-field">
           <span>
-            {tab === "vat" && vatMode === "extract" ? t.gross : tab === "vat" ? t.net : t.amount}
+            {tab === "vat" && vatMode === "extract" ? t("gross") : tab === "vat" ? t("net") : t("amount")}
           </span>
           <input
             type="number"
@@ -121,7 +85,7 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
           />
         </label>
         <label className="calc-field">
-          <span>{t.rate}</span>
+          <span>{t("rate")}</span>
           <input
             type="number"
             min="0"
@@ -132,7 +96,7 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
         </label>
         {tab === "tip" ? (
           <label className="calc-field">
-            <span>{t.people}</span>
+            <span>{t("people")}</span>
             <input
               type="number"
               min="1"
@@ -144,13 +108,13 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
         ) : null}
         {tab === "vat" ? (
           <label className="calc-field">
-            <span>{t.result}</span>
+            <span>{t("result")}</span>
             <select
               value={vatMode}
               onChange={(event) => setVatMode(event.target.value as "add" | "extract")}
             >
-              <option value="add">{t.add}</option>
-              <option value="extract">{t.extract}</option>
+              <option value="add">{t("add")}</option>
+              <option value="extract">{t("extract")}</option>
             </select>
           </label>
         ) : null}
@@ -158,7 +122,7 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
       <div className="calc-output" aria-live="polite">
         <div className="calc-output-heading">
           <Calculator size={17} />
-          <span>{t.result}</span>
+          <span>{t("result")}</span>
         </div>
         {valid ? (
           results.map(([key, value], index) => (
@@ -168,15 +132,15 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
               }
               key={key}
             >
-              <span>{t[key]}</span>
+              <span>{t(key)}</span>
               <strong>{format(value)}</strong>
             </div>
           ))
         ) : (
-          <p className="calc-empty">{t.invalid}</p>
+          <p className="calc-empty">{t("invalid")}</p>
         )}
       </div>
-      <p className="calc-local-note">{t.local}</p>
+      <p className="calc-local-note">{t("local")}</p>
     </div>
   );
 }
