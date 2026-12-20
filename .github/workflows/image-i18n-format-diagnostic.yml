@@ -1,0 +1,20 @@
+name: Temporary image i18n formatting diagnostic
+
+on:
+  push:
+    branches:
+      - refactor/phase-3-image-i18n
+
+jobs:
+  format-diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Print Prettier formatting diff
+        run: |
+          npx prettier --write src/components/image-compressor-workspace.tsx src/components/image-tool-workspace.tsx
+          git diff -- src/components/image-compressor-workspace.tsx src/components/image-tool-workspace.tsx
