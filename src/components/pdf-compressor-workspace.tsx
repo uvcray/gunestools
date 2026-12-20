@@ -8,6 +8,7 @@ import {
   validatePdfPageCount,
 } from "@/lib/file-validation";
 import { Download, FilePlus2, LoaderCircle } from "lucide-react";
+import { downloadBlob } from "@/lib/browser-files";
 type Props = { locale: "en" | "tr" };
 const labels = {
   en: {
@@ -355,12 +356,10 @@ export function PdfCompressorWorkspace({ locale }: Props) {
           <button
             className="primary-button"
             onClick={() => {
-              const u = URL.createObjectURL(result),
-                a = document.createElement("a");
-              a.href = u;
-              a.download = file!.name.replace(/\.pdf$/i, "") + "-kucuk.pdf";
-              a.click();
-              setTimeout(() => URL.revokeObjectURL(u), 1000);
+              downloadBlob(
+                result,
+                file!.name.replace(/\.pdf$/i, "") + "-kucuk.pdf",
+              );
             }}
           >
             <Download size={15} />
