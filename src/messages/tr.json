@@ -225,7 +225,7 @@
   },
   "ImageToolWorkspace": {
     "upload": "Görsel seç",
-    "uploadHint": "PNG, JPEG, WebP, GIF veya BMP. GIF ve BMP JPEG formatına dönüştürülebilir. Animasyonlu GIF'lerde yalnızca ilk kare kullanılır. En fazla 20 MB.",
+    "uploadHint": "PNG, JPEG, WebP, GIF, BMP, HEIC veya HEIF. HEIC/HEIF fotoğrafları tarayıcıda yerel olarak çözülür. GIF ve BMP JPEG formatına dönüştürülebilir. Animasyonlu GIF'lerde yalnızca ilk kare kullanılır. En fazla 20 MB.",
     "input": "Görsel",
     "output": "İşlenmiş görsel",
     "dimensions": "Boyutlar",
@@ -250,7 +250,6 @@
   "ImageMetadataWorkspace": {
     "choose": "Görsel seç",
     "hint": "Görsel tarayıcıda çözülüp yeniden kodlanır. EXIF, GPS ve gömülü metadata çıktıya aktarılmaz.",
-    "heicHint": "HEIC/HEIF çözümleme tarayıcının yerel desteğine bağlıdır. Safari genellikle daha geniş yerel destek sunar.",
     "run": "Dönüştür ve temizle",
     "working": "İşleniyor…",
     "download": "JPG indir",
