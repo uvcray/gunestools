@@ -57,9 +57,7 @@ export function ToolDirectory({ items, labels, locale }: Props) {
         {labels.back}
       </Link>
       <div className="tool-page-heading">
-        <span className="section-eyebrow">{labels.eyebrow}</span>
         <h1>{labels.title}</h1>
-        <p>{labels.description}</p>
       </div>
       <div className="search-shell tool-directory-search">
         <Search size={18} />
