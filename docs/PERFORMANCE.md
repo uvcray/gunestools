@@ -44,8 +44,9 @@ The existing Playwright performance suite is `tests/e2e/phase4-performance.spec.
 | Text Diff | 197,794 characters | 1,210 ms | 23 | +4,986,206 bytes |
 | PDF Merge | 80 pages, 18,251 input bytes | 523 ms | Not recorded | +3,162,784 bytes |
 | Image Compressor | 2,400 × 2,400 PNG, 6,415,925 input bytes | 1,263 ms | Not recorded | -4,916,540 bytes |
+| PDF Compressor | 4-page PDF, 2,400 × 2,400 embedded PNG, 1,009,016 input bytes | 446 ms | 26 | +6,963,950 bytes |
 
-Run: [GitHub Actions E2E #50653754888](https://github.com/uvcray/gunestools/actions/runs/50653754888).
+Runs: [Initial CI performance snapshot #50653754888](https://github.com/uvcray/gunestools/actions/runs/50653754888) and [PDF Compressor benchmark #50659106756](https://github.com/uvcray/gunestools/actions/runs/50659106756).
 
 These are single-run observations from the CI browser environment, not stable device-independent benchmarks. The current suite records measurements but does not enforce elapsed-time budgets. Heap delta is a before/after observation, not peak memory usage; a negative value can reflect garbage collection and must not be interpreted as zero allocation. The heartbeat metric is currently recorded only for Text Diff. The suite runs in the desktop Chromium project and does not represent mobile-device performance.
 
