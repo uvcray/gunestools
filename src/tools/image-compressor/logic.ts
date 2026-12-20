@@ -1,5 +1,3 @@
-export type ImageEncodingStatus = "done" | "small" | "cancelled";
-
 export type ImageEncodingResult =
   | { blob: null; status: "cancelled" }
   | { blob: Blob; status: "done" | "small" };
