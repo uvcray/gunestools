@@ -30,7 +30,6 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | PDF Compressor | Compress image-heavy and text-only PDFs | Accurate output size and no-gain behavior | [ ] |
 | PDF Editor | Reorder, remove and insert pages; add signature, watermark and page numbers | Valid output with correct placement and page order | [ ] |
 | Extract Text from PDF | Extract a multi-page text PDF | Page-by-page preview, copy and TXT download; scanned PDF explains OCR limitation | [ ] |
-| Plain Text to PDF | Generate multi-page Turkish and English text | Valid PDF with page size, orientation, margins and font settings | [ ] |
 | PDF Rotate | Rotate multi-page PDF | Every page has the requested rotation | [ ] |
 | PDF to Image | Render short and maximum-supported PDFs | ZIP contains correctly named page images | [ ] |
 | Image to PDF | Combine PNG, JPEG and WebP | Valid PDF with one page per image | [ ] |
@@ -42,9 +41,7 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | Image Compressor | Compress large JPEG/PNG and ZIP batch | JPEG/PNG preserved, WebP/GIF/BMP converted to JPEG, 6 MB default target and accurate status | [ ] |
 | Image Resizer | Portrait and landscape images with aspect ratio on/off | Exact dimensions and safe limits | [ ] |
 | Image Converter | Convert supported raster formats | BMP/GIF inputs convert to JPEG; only JPEG/PNG outputs with matching MIME and extension | [ ] |
-| Image Cropper | Drag handles and enter crop values | Output matches selected rectangle | [ ] |
 | PSD Editor | Edit layer visibility/order and dimensions | Exported PSD opens and retains supported layers | [ ] |
-| Color Picker | Pick known pixels | HEX and RGB values match source | [ ] |
 | QR Code Scanner | Static image and live camera | Exact payload; permissions and unsupported APIs handled | [ ] |
 | Image Metadata Cleaner | Remove EXIF and GPS metadata | Exported image contains no location metadata | [ ] |
 | HEIC to JPG | Convert HEIC/HEIF photos | Valid JPG with correct extension and orientation | [ ] |
@@ -69,7 +66,6 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | Age | Birthday boundaries and leap-day birth | Correct years, months and days | [ ] |
 | Loan | Zero interest, normal rate, zero term and large principal | Correct installment and invalid-input handling | [ ] |
 | Business Days | Weekend-only interval and same day | Weekdays counted correctly | [ ] |
-| Time Duration | Same-day and overnight intervals | Correct duration and documented equal-time behavior | [ ] |
 
 ## Developer Tools (11)
 
@@ -77,7 +73,6 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 |---|---|---|---|
 | JSON Formatter | Nested, malformed and empty JSON | Valid formatting and clear parse errors | [ ] |
 | Base64 Encoder/Decoder | Turkish text, emoji and invalid input | UTF-8 round-trip; invalid input rejected | [ ] |
-| URL Encoder/Decoder | Reserved characters and Unicode | Correct component encoding and decoding | [ ] |
 | CSV ⇄ JSON | Quoted delimiters, embedded newlines and Unicode | Correct structure in both directions | [ ] |
 | QR Code Generator | URL and Unicode payloads | Downloadable QR scans to exact payload | [ ] |
 | Password Generator | Character group and length boundaries | Secure random output meets settings | [ ] |

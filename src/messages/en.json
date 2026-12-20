@@ -19,7 +19,7 @@
     "privacyBadge": "Privacy-first by design",
     "footer": "Useful tools for everyday work.",
     "comingSoon": "More improvements and utilities are in development.",
-    "availableTools": "41 tools available",
+    "availableTools": "36 tools available",
     "privacyMeta": "Privacy-first approach",
     "noSearchResults": "No matching tools found.",
     "principlePrivacy": "Privacy-first",
@@ -63,7 +63,7 @@
     "backHome": "Back to home",
     "eyebrow": "THE TOOLBOX",
     "title": "Explore all tools",
-    "description": "Browse all 41 available tools across five categories.",
+    "description": "Browse all 36 available tools across five categories.",
     "text": "Text tools",
     "calculators": "Calculators",
     "images": "Image tools",
@@ -87,7 +87,7 @@
     "backHome": "Back to home",
     "category": "PDF & DOCUMENTS",
     "title": "PDF tools",
-    "description": "Merge, split, edit and convert PDFs, extract page-by-page text or create PDFs from plain text. Files stay in your browser.",
+    "description": "Merge, split, edit and convert PDFs, extract page-by-page text. Files stay in your browser.",
     "localBadge": "PDFs are processed locally in your browser"
   },
   "DeveloperPage": {
@@ -257,17 +257,11 @@
     "errorSize": "The image must be smaller than 20 MB and 40 megapixels.",
     "errorProcess": "The image could not be processed. Try another format or image.",
     "success": "Your image is ready.",
-    "cropX": "Crop X",
-    "cropY": "Crop Y",
-    "cropWidth": "Crop width",
-    "cropHeight": "Crop height",
-    "pickColor": "Click the image to pick a color.",
     "hex": "HEX",
     "rgb": "RGB",
     "copy": "Copy",
     "copied": "Copied",
-    "local": "Your image is processed locally in this browser. It is not uploaded.",
-    "cropHint": "Crop values are measured in pixels from the image's top-left corner."
+    "local": "Your image is processed locally in this browser. It is not uploaded."
   },
   "ImageMetadataWorkspace": {
     "choose": "Choose an image",

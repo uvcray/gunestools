@@ -344,7 +344,7 @@ test("[core] dark theme is the initial browser preference", async ({ page }) => 
 test("[core] the tools directory searches the current grouped catalog", async ({ page }) => {
   await page.goto("/tr/tools");
   const cards = page.locator(".tool-directory-card");
-  await expect(cards).toHaveCount(41);
+  await expect(cards).toHaveCount(36);
   const search = page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" });
   await search.fill("KDV");
   await expect(cards).toHaveCount(1);
@@ -434,20 +434,6 @@ test("[pdf] PDF Editor applies a text signature, watermark and page number", asy
   const output = await download.createReadStream();
   const chunks: Buffer[] = [];
   for await (const chunk of output) chunks.push(Buffer.from(chunk));
-  const result = await PDFDocument.load(Buffer.concat(chunks));
-  expect(result.getPageCount()).toBe(1);
-});
-
-test("[pdf] plain text can be exported as a valid PDF", async ({ page }) => {
-  await page.goto("/tr/pdf/text-to-pdf");
-  await page.getByLabel("Düz metin").fill("Merhaba Raykit. Bu bir PDF testidir.");
-  const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("button", { name: "PDF oluştur" }).click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("raykit-document.pdf");
-  const stream = await download.createReadStream();
-  const chunks: Buffer[] = [];
-  for await (const chunk of stream) chunks.push(Buffer.from(chunk));
   const result = await PDFDocument.load(Buffer.concat(chunks));
   expect(result.getPageCount()).toBe(1);
 });

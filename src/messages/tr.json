@@ -19,7 +19,7 @@
     "privacyBadge": "Tasarımın merkezinde gizlilik",
     "footer": "Günlük işler için kullanışlı araçlar.",
     "comingSoon": "Yeni iyileştirmeler ve araçlar geliştirilmeye devam ediyor.",
-    "availableTools": "41 araç kullanıma hazır",
+    "availableTools": "36 araç mevcut",
     "privacyMeta": "Gizlilik odaklı yaklaşım",
     "noSearchResults": "Eşleşen araç bulunamadı.",
     "principlePrivacy": "Gizlilik öncelikli",
@@ -63,7 +63,7 @@
     "backHome": "Ana sayfaya dön",
     "eyebrow": "ARAÇ KUTUSU",
     "title": "Tüm araçları keşfet",
-    "description": "Beş kategorideki 41 kullanıma hazır araca göz at.",
+    "description": "Beş kategorideki 36 kullanıma hazır araca göz at.",
     "text": "Metin araçları",
     "calculators": "Hesap makineleri",
     "images": "Görsel araçları",
@@ -87,7 +87,7 @@
     "backHome": "Ana sayfaya dön",
     "category": "PDF VE BELGELER",
     "title": "PDF araçları",
-    "description": "PDF'leri birleştir, böl ve düzenle; sayfa sayfa metin çıkar veya düz metinden PDF oluştur. Dosyaların tarayıcında kalır.",
+    "description": "PDF'leri birleştir, böl ve düzenle; sayfa sayfa metin çıkar. Dosyaların tarayıcında kalır.",
     "localBadge": "PDF dosyaları tarayıcında yerel olarak işlenir"
   },
   "DeveloperPage": {
@@ -257,17 +257,11 @@
     "errorSize": "Görsel 20 MB ve 40 megapiksel sınırlarının altında olmalı.",
     "errorProcess": "Görsel işlenemedi. Başka bir format veya görsel dene.",
     "success": "Görselin hazır.",
-    "cropX": "Kırpma X",
-    "cropY": "Kırpma Y",
-    "cropWidth": "Kırpma genişliği",
-    "cropHeight": "Kırpma yüksekliği",
-    "pickColor": "Renk seçmek için görselin üzerine tıkla.",
     "hex": "HEX",
     "rgb": "RGB",
     "copy": "Kopyala",
     "copied": "Kopyalandı",
-    "local": "Görselin bu tarayıcıda yerel olarak işlenir. Sunucuya yüklenmez.",
-    "cropHint": "Kırpma değerleri görselin sol üst köşesinden itibaren piksel cinsindendir."
+    "local": "Görselin bu tarayıcıda yerel olarak işlenir. Sunucuya yüklenmez."
   },
   "ImageMetadataWorkspace": {
     "choose": "Görsel seç",
