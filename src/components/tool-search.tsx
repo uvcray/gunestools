@@ -53,7 +53,7 @@ const searchAliases: Record<
     en: ["json", "csv", "convert data", "data format", "csv to json", "json to csv"],
     output: { tr: "Dönüştürülmüş veri dosyası", en: "Converted data" },
   },
-  "financial-calculators": {
+  "image-converter": {\n    tr: ["heic", "heif", "jpg", "jpeg", "png", "webp", "bmp", "gif", "format dönüştür"],\n    en: ["heic", "heif", "jpg", "jpeg", "png", "webp", "bmp", "gif", "convert image format"],\n    output: { tr: "JPEG veya PNG görseli", en: "JPEG or PNG image" },\n  },\n  "financial-calculators": {
     tr: [
       "kdv",
       "vergi",
