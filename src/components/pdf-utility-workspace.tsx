@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Download, FilePlus2, LoaderCircle, Copy } from "lucide-react";
 import notoSansLatin from "@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2";
 import notoSansLatinExt from "@fontsource/noto-sans/files/noto-sans-latin-ext-400-normal.woff2";
@@ -13,57 +14,6 @@ import { normalizePdfPageText } from "@/tools/pdf-text-extractor/logic";
 import { wrapTextToWidth } from "@/tools/text-to-pdf/logic";
 type Locale = "en" | "tr";
 type Props = { slug: "pdf-text-extractor" | "text-to-pdf"; locale: Locale };
-const words = {
-  en: {
-    choose: "Choose a PDF",
-    extract: "Extract text",
-    download: "Download TXT",
-    copy: "Copy all",
-    text: "Plain text",
-    chooseTextFile: "Load a .txt file",
-    placeholder: "Write or paste your text here…",
-    create: "Create PDF",
-    working: "Processing…",
-    local: "Files are processed locally in your browser.",
-    error: "The file is invalid, encrypted, damaged or exceeds the supported limits.",
-    empty: "No selectable text was found. Scanned PDFs require OCR, which is not included.",
-    page: "Page",
-    size: "Page size",
-    a4: "A4",
-    letter: "Letter",
-    orientation: "Orientation",
-    portrait: "Portrait",
-    landscape: "Landscape",
-    fontSize: "Font size",
-    margin: "Margin (mm)",
-    limit: "PDF limit: 50 MB and 500 pages.",
-  },
-  tr: {
-    choose: "PDF dosyası seç",
-    extract: "Metni çıkar",
-    download: "TXT indir",
-    copy: "Tümünü kopyala",
-    text: "Düz metin",
-    chooseTextFile: "TXT dosyası yükle",
-    placeholder: "Metnini buraya yaz veya yapıştır…",
-    create: "PDF oluştur",
-    working: "İşleniyor…",
-    local: "Dosyalar tarayıcında yerel olarak işlenir.",
-    error: "Dosya geçersiz, şifreli, hasarlı veya desteklenen sınırları aşıyor.",
-    empty:
-      "Seçilebilir metin bulunamadı. Taranmış PDF'ler OCR gerektirir ve bu özellik henüz dahil değildir.",
-    page: "Sayfa",
-    size: "Sayfa boyutu",
-    a4: "A4",
-    letter: "Letter",
-    orientation: "Yön",
-    portrait: "Dikey",
-    landscape: "Yatay",
-    fontSize: "Yazı boyutu",
-    margin: "Kenar boşluğu (mm)",
-    limit: "PDF sınırı: 50 MB ve 500 sayfa.",
-  },
-};
 function save(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob),
     a = document.createElement("a");
@@ -73,7 +23,7 @@ function save(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export function PdfUtilityWorkspace({ slug, locale }: Props) {
-  const t = words[locale];
+  const t = useTranslations("PdfWorkspace");
   const [file, setFile] = useState<File | null>(null);
   const [pages, setPages] = useState<string[]>([]);
   const [selected, setSelected] = useState(0);
@@ -113,7 +63,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
       setPages(result);
       setSelected(0);
     } catch {
-      setError(t.error);
+      setError(t("error"));
     } finally {
       setBusy(false);
     }
@@ -188,19 +138,19 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
         "raykit-document.pdf",
       );
     } catch {
-      setError(t.error);
+      setError(t("error"));
     } finally {
       setBusy(false);
     }
   };
-  const extracted = pages.map((p, i) => `--- ${t.page} ${i + 1} ---\n${p}`).join("\n\n");
+  const extracted = pages.map((p, i) => `--- ${t("page")} ${i + 1} ---\n${p}`).join("\n\n");
   return (
     <div className="workspace-card pdf-workspace">
       {slug === "pdf-text-extractor" ? (
         <>
           <label className="pdf-upload">
             <FilePlus2 size={24} />
-            <strong>{file?.name ?? t.choose}</strong>
+            <strong>{file?.name ?? t("choose")}</strong>
             <input
               type="file"
               accept=".pdf,application/pdf"
@@ -210,7 +160,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
           <div className="pdf-actions">
             <button className="primary-button" disabled={!file || busy} onClick={extract}>
               {busy ? <LoaderCircle className="spin" size={15} /> : null}
-              {t.extract}
+              {t("extract")}
             </button>
             {pages.length > 0 ? (
               <>
@@ -219,7 +169,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
                   onClick={() => navigator.clipboard.writeText(extracted)}
                 >
                   <Copy size={15} />
-                  {t.copy}
+                  {t("copy")}
                 </button>
                 <button
                   className="secondary-button"
@@ -231,7 +181,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
                   }
                 >
                   <Download size={15} />
-                  {t.download}
+                  {t("download")}
                 </button>
               </>
             ) : null}
@@ -239,23 +189,23 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
           {pages.length > 0 ? (
             <>
               <label className="calc-field">
-                <span>{t.page}</span>
+                <span>{t("page")}</span>
                 <select value={selected} onChange={(e) => setSelected(Number(e.target.value))}>
                   {pages.map((_, i) => (
                     <option key={i} value={i}>
-                      {t.page} {i + 1}
+                      {t("page")} {i + 1}
                     </option>
                   ))}
                 </select>
               </label>
-              <pre className="result-text">{pages[selected] || t.empty}</pre>
+              <pre className="result-text">{pages[selected] || t("empty")}</pre>
             </>
           ) : null}
         </>
       ) : (
         <>
           <label className="calc-field">
-            <span>{t.chooseTextFile}</span>
+            <span>{t("chooseTextFile")}</span>
             <input
               type="file"
               accept=".txt,text/plain"
@@ -266,35 +216,35 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
             />
           </label>
           <label className="calc-field">
-            <span>{t.text}</span>
+            <span>{t("text")}</span>
             <textarea
               className="tool-textarea"
               rows={12}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={t.placeholder}
+              placeholder={t("placeholder")}
             />
           </label>
           <div className="calc-fields">
             <label className="calc-field">
-              <span>{t.size}</span>
+              <span>{t("size")}</span>
               <select value={size} onChange={(e) => setSize(e.target.value as "a4" | "letter")}>
-                <option value="a4">{t.a4}</option>
-                <option value="letter">{t.letter}</option>
+                <option value="a4">{t("a4")}</option>
+                <option value="letter">{t("letter")}</option>
               </select>
             </label>
             <label className="calc-field">
-              <span>{t.orientation}</span>
+              <span>{t("orientation")}</span>
               <select
                 value={orientation}
                 onChange={(e) => setOrientation(e.target.value as "portrait" | "landscape")}
               >
-                <option value="portrait">{t.portrait}</option>
-                <option value="landscape">{t.landscape}</option>
+                <option value="portrait">{t("portrait")}</option>
+                <option value="landscape">{t("landscape")}</option>
               </select>
             </label>
             <label className="calc-field">
-              <span>{t.fontSize}</span>
+              <span>{t("fontSize")}</span>
               <input
                 type="number"
                 min="8"
@@ -306,7 +256,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
               />
             </label>
             <label className="calc-field">
-              <span>{t.margin}</span>
+              <span>{t("margin")}</span>
               <input
                 type="number"
                 min="5"
@@ -318,7 +268,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
           </div>
           <button className="primary-button" disabled={!text.trim() || busy} onClick={create}>
             {busy ? <LoaderCircle className="spin" size={15} /> : <Download size={15} />}
-            {t.create}
+            {t("create")}
           </button>
         </>
       )}
@@ -328,7 +278,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
         </p>
       ) : null}
       <p className="calc-local-note">
-        {t.local} {t.limit}
+        {t("local")} {t("limit")}
       </p>
     </div>
   );
