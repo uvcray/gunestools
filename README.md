@@ -11,7 +11,7 @@ A privacy-first collection of useful tools that process user inputs locally in t
 
 ## Current target tool inventory
 
-The revised catalog contains **35 tools across five categories**.
+The revised catalog contains **34 tools across five categories**.
 
 | Category | Count | Tools |
 |---|---:|---|
