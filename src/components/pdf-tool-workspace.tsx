@@ -335,7 +335,10 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
     } catch (err) {
       const message = err instanceof Error ? err.message : "";
       if (message === "cancelled") setStatus(t("cancelled"));
-      else setError(message.toLowerCase().includes("encrypt") ? t("errorPassword") : t("errorProcess"));
+      else
+        setError(
+          message.toLowerCase().includes("encrypt") ? t("errorPassword") : t("errorProcess"),
+        );
     } finally {
       setBusy(false);
     }
@@ -346,7 +349,9 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
     <div className="workspace-card pdf-workspace">
       <label className="pdf-upload">
         <FilePlus2 size={27} />
-        <strong>{files.length ? t("addMore") : imageMode ? t("selectImages") : t("selectPdf")}</strong>
+        <strong>
+          {files.length ? t("addMore") : imageMode ? t("selectImages") : t("selectPdf")}
+        </strong>
         <span>{imageMode ? t("imageHint") : t("pdfHint")}</span>
         <input
           type="file"
