@@ -1,74 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Copy, RotateCcw } from "lucide-react";
 import { validateDiffInput, type DiffRow } from "@/tools/text-diff/logic";
 import { convertCase, type CaseMode } from "@/tools/case-converter/logic";
 import { countTextStats } from "@/tools/word-counter/logic";
 
 type Props = { slug: string; locale: "en" | "tr" };
-const copy = {
-  en: {
-    input: "Input text",
-    output: "Result",
-    placeholder: "Type or paste your text here…",
-    second: "Second text",
-    secondPlaceholder: "Paste the text to compare…",
-    copy: "Copy result",
-    copied: "Copied",
-    clear: "Clear",
-    words: "Words",
-    characters: "Characters",
-    charactersNoSpaces: "Characters (no spaces)",
-    sentences: "Sentences",
-    paragraphs: "Paragraphs",
-    upper: "UPPERCASE",
-    lower: "lowercase",
-    title: "Title Case",
-    sentence: "Sentence case",
-    changed: "Changed lines are highlighted below.",
-    diffLimit: "Comparison is limited to 200,000 characters in total and 1,000 lines per input.",
-    empty: "Your result will appear here.",
-    slugHint: "Use the result in page URLs, filenames or content management systems.",
-    find: "Find",
-    replaceWith: "Replace with",
-    ascending: "A to Z",
-    descending: "Z to A",
-    charactersMode: "Characters",
-    wordsMode: "Words",
-    linesMode: "Lines",
-  },
-  tr: {
-    input: "Giriş metni",
-    output: "Sonuç",
-    placeholder: "Metnini buraya yaz veya yapıştır…",
-    second: "İkinci metin",
-    secondPlaceholder: "Karşılaştırmak istediğin metni yapıştır…",
-    copy: "Sonucu kopyala",
-    copied: "Kopyalandı",
-    clear: "Temizle",
-    words: "Kelime",
-    characters: "Karakter",
-    charactersNoSpaces: "Karakter (boşluksuz)",
-    sentences: "Cümle",
-    paragraphs: "Paragraf",
-    upper: "BÜYÜK HARF",
-    lower: "küçük harf",
-    title: "Başlık Biçimi",
-    sentence: "Cümle biçimi",
-    changed: "Değişen satırlar aşağıda vurgulanır.",
-    diffLimit: "Karşılaştırma toplam 200.000 karakter ve her girdi için 1.000 satırla sınırlıdır.",
-    empty: "Sonuç burada görünecek.",
-    slugHint: "Sonucu sayfa URL'lerinde, dosya adlarında veya içerik yönetim sistemlerinde kullan.",
-    find: "Aranacak metin",
-    replaceWith: "Yeni metin",
-    ascending: "A'dan Z'ye",
-    descending: "Z'den A'ya",
-    charactersMode: "Karakterler",
-    wordsMode: "Kelimeler",
-    linesMode: "Satırlar",
-  },
-};
+
 function makeSlug(value: string, locale: "en" | "tr") {
   const language = locale === "tr" ? "tr-TR" : "en-US";
   const lowered = value.toLocaleLowerCase(language);
@@ -86,7 +26,7 @@ function makeSlug(value: string, locale: "en" | "tr") {
     .replace(/^-+|-+$/g, "");
 }
 export function TextToolWorkspace({ slug, locale }: Props) {
-  const t = copy[locale];
+  const t = useTranslations("TextToolWorkspace");
   const language = locale === "tr" ? "tr-TR" : "en-US";
   const [value, setValue] = useState("");
   const [second, setSecond] = useState("");
@@ -176,8 +116,8 @@ export function TextToolWorkspace({ slug, locale }: Props) {
     <div className="workspace-card">
       <div className="workspace-heading">
         <div>
-          <span className="workspace-label">{t.input}</span>
-          <p>{slug === "text-diff" ? t.changed : t.placeholder}</p>
+          <span className="workspace-label">{t("input")}</span>
+          <p>{slug === "text-diff" ? t("changed") : t("placeholder")}</p>
         </div>
         <button
           type="button"
@@ -190,39 +130,39 @@ export function TextToolWorkspace({ slug, locale }: Props) {
           }}
         >
           <RotateCcw size={14} />
-          {t.clear}
+          {t("clear")}
         </button>
       </div>
       <label className="sr-only" htmlFor="primary-text">
-        {t.input}
+        {t("input")}
       </label>
       <textarea
         id="primary-text"
         className="tool-textarea"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder={t.placeholder}
+        placeholder={t("placeholder")}
         spellCheck={false}
       />
       {slug === "text-diff" ? (
         <>
           <div className="workspace-heading second-heading">
-            <span className="workspace-label">{t.second}</span>
+            <span className="workspace-label">{t("second")}</span>
           </div>
           <label className="sr-only" htmlFor="secondary-text">
-            {t.second}
+            {t("second")}
           </label>
           <textarea
             id="secondary-text"
             className="tool-textarea"
             value={second}
             onChange={(event) => setSecond(event.target.value)}
-            placeholder={t.secondPlaceholder}
+            placeholder={t("secondPlaceholder")}
             spellCheck={false}
           />
           {diffLimitExceeded ? (
             <p className="tool-hint" role="alert">
-              {t.diffLimit}
+              {t("diffLimit")}
             </p>
           ) : null}
           <div className="diff-result">
@@ -238,11 +178,11 @@ export function TextToolWorkspace({ slug, locale }: Props) {
       {slug === "word-counter" ? (
         <div className="stats-grid">
           {[
-            [t.words, stats.words],
-            [t.characters, stats.chars],
-            [t.charactersNoSpaces, stats.noSpaces],
-            [t.sentences, stats.sentences],
-            [t.paragraphs, stats.paragraphs],
+            [t("words"), stats.words],
+            [t("characters"), stats.chars],
+            [t("charactersNoSpaces"), stats.noSpaces],
+            [t("sentences"), stats.sentences],
+            [t("paragraphs"), stats.paragraphs],
           ].map(([label, count]) => (
             <div className="stat-box" key={label}>
               <strong>{count}</strong>
@@ -260,7 +200,7 @@ export function TextToolWorkspace({ slug, locale }: Props) {
               className={mode === item ? "mode-button active" : "mode-button"}
               onClick={() => setMode(item)}
             >
-              {t[item]}
+              {t(item)}
             </button>
           ))}
         </div>
@@ -268,11 +208,11 @@ export function TextToolWorkspace({ slug, locale }: Props) {
       {slug === "find-replace" ? (
         <div className="calc-fields text-transform-fields">
           <label className="calc-field">
-            <span>{t.find}</span>
+            <span>{t("find")}</span>
             <input value={findText} onChange={(event) => setFindText(event.target.value)} />
           </label>
           <label className="calc-field">
-            <span>{t.replaceWith}</span>
+            <span>{t("replaceWith")}</span>
             <input value={replaceText} onChange={(event) => setReplaceText(event.target.value)} />
           </label>
         </div>
@@ -284,14 +224,14 @@ export function TextToolWorkspace({ slug, locale }: Props) {
             className={!descending ? "mode-button active" : "mode-button"}
             onClick={() => setDescending(false)}
           >
-            {t.ascending}
+            {t("ascending")}
           </button>
           <button
             type="button"
             className={descending ? "mode-button active" : "mode-button"}
             onClick={() => setDescending(true)}
           >
-            {t.descending}
+            {t("descending")}
           </button>
         </div>
       ) : null}
@@ -304,7 +244,7 @@ export function TextToolWorkspace({ slug, locale }: Props) {
               className={reverseMode === item ? "mode-button active" : "mode-button"}
               onClick={() => setReverseMode(item)}
             >
-              {t[`${item}Mode`]}
+              {t(`${item}Mode`)}
             </button>
           ))}
         </div>
@@ -312,21 +252,21 @@ export function TextToolWorkspace({ slug, locale }: Props) {
       {slug !== "word-counter" && slug !== "text-diff" ? (
         <div className="result-area">
           <div className="workspace-heading">
-            <span className="workspace-label">{t.output}</span>
+            <span className="workspace-label">{t("output")}</span>
             <button type="button" className="text-button" onClick={handleCopy}>
               <Copy size={14} />
-              {copied ? t.copied : t.copy}
+              {copied ? t("copied") : t("copy")}
             </button>
           </div>
-          <pre className="result-text">{result || t.empty}</pre>
-          {slug === "slug-generator" ? <p className="tool-hint">{t.slugHint}</p> : null}
+          <pre className="result-text">{result || t("empty")}</pre>
+          {slug === "slug-generator" ? <p className="tool-hint">{t("slugHint")}</p> : null}
         </div>
       ) : null}
       {slug === "text-diff" ? (
         <div className="workspace-actions">
           <button type="button" className="primary-button" onClick={handleCopy}>
             <Copy size={15} />
-            {copied ? t.copied : t.copy}
+            {copied ? t("copied") : t("copy")}
           </button>
         </div>
       ) : null}
