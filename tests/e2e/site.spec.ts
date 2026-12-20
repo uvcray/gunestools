@@ -240,6 +240,37 @@ test("[images] image compressor accepts dropped images and ZIP archives and prod
   expect(Object.keys(resultArchive.files).some((name) => name.endsWith(".png"))).toBe(true);
 });
 
+test("[images] image compressor falls back when Web Workers are unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "Worker", { configurable: true, value: undefined });
+  });
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2;
+    canvas.height = 2;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#3366ff";
+    context.fillRect(0, 0, 2, 2);
+    const blob = await new Promise<Blob>((resolve) =>
+      canvas.toBlob((value) => resolve(value!), "image/png"),
+    );
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+
+  await page.goto("/tr/images/image-compressor");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "fallback.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png),
+  });
+  await expect(page.locator(".pdf-file-row")).toHaveCount(1);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Sıkıştırmayı başlat" }).click();
+  await expect(page.locator(".pdf-file-row").filter({ hasText: "Tamamlandı" })).toHaveCount(1, {
+    timeout: 30_000,
+  });
+});
+
 test("[images] image compressor ignores unrelated files in ZIP archives", async ({ page }) => {
   await page.goto("/tr/images/image-compressor");
   const png = Buffer.from(
