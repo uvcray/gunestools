@@ -50,8 +50,9 @@ The existing Playwright performance suite is `tests/e2e/phase4-performance.spec.
 | Image Converter | 1,800 × 1,800 PNG to 1,800 × 1,800 JPEG, 11,148,231 input bytes | 287 ms | 20 | +1,753,569 bytes |
 | Image Cropper | 1,800 × 1,800 PNG to 1,200 × 1,200, 11,148,231 input bytes | 257 ms | 21 | +1,836,918 bytes |
 | Image Metadata Cleaner | 1,800 × 1,800 PNG re-encoded to JPEG, 11,148,138 input bytes | 499 ms | 43 | -228,404,284 bytes |
+| HEIC to JPG | 4,032 × 3,024 tiled HEIC, 802,404 input bytes | 2,982 ms | 279 | +57,134,605 bytes |
 
-Runs: [Initial CI performance snapshot #50653754888](https://github.com/uvcray/gunestools/actions/runs/50653754888), [PDF Compressor benchmark #50659106756](https://github.com/uvcray/gunestools/actions/runs/50659106756), [PSD Editor benchmark #50663594748](https://github.com/uvcray/gunestools/actions/runs/50663594748), [Image Resizer / Converter / Cropper benchmarks #50667368922](https://github.com/uvcray/gunestools/actions/runs/50667368922), and [Image Metadata Cleaner benchmark #50668872843](https://github.com/uvcray/gunestools/actions/runs/50668872843).
+Runs: [Initial CI performance snapshot #50653754888](https://github.com/uvcray/gunestools/actions/runs/50653754888), [PDF Compressor benchmark #50659106756](https://github.com/uvcray/gunestools/actions/runs/50659106756), [PSD Editor benchmark #50663594748](https://github.com/uvcray/gunestools/actions/runs/50663594748), [Image Resizer / Converter / Cropper benchmarks #50667368922](https://github.com/uvcray/gunestools/actions/runs/50667368922), [Image Metadata Cleaner benchmark #50668872843](https://github.com/uvcray/gunestools/actions/runs/50668872843), and [HEIC to JPG benchmark #50670245047](https://github.com/uvcray/gunestools/actions/runs/50670245047).
 
 These are single-run observations from the CI browser environment, not stable device-independent benchmarks. The current suite records measurements but does not enforce elapsed-time budgets. The PSD sample is a synthetic generated four-layer file and measures open/parse plus layer preview, not real-world PSD diversity or edit/export operations. The image transform samples use one synthetic 1,800 × 1,800 PNG with deterministic pixel noise and record one end-to-end run per tool, including decode, transform, encode and output preview; they are not repeated-run medians. The Image Metadata Cleaner sample also uses a synthetic PNG without embedded EXIF, so it measures decode/re-encode overhead rather than removal from an EXIF-rich source. Its large negative heap delta likely reflects garbage collection, not a memory improvement. Its large negative heap delta likely reflects garbage collection and must not be interpreted as zero allocation or a memory improvement. Heap delta is a before/after observation, not peak memory usage; a negative value can reflect garbage collection and must not be interpreted as zero allocation. The heartbeat metric is currently recorded only for Text Diff. The suite runs in the desktop Chromium project and does not represent mobile-device performance.
 
@@ -91,6 +92,12 @@ The following are candidates for measurement, not approved worker migrations:
 
 Do not add workers solely to increase the worker count. Keep the current worker paths unless measurements show a regression or a concrete responsiveness benefit from changing them.
 
+## Phase 4 worker decision
+
+The current samples do not justify adding another worker yet. Image Resizer, Converter and Cropper each completed in 257–287 ms with 20–23 heartbeat ticks; Image Metadata Cleaner completed in 499 ms with 43 ticks; HEIC to JPG completed in 2,982 ms with 279 ticks. The HEIC conversion is the slowest measured image path, but the heartbeat continued throughout the operation, so this CI sample does not show a sustained main-thread freeze. Keep these paths on the main thread for now rather than adding worker complexity without demonstrated responsiveness gains.
+
+This is a provisional decision, not a device-wide guarantee. Repeat runs, real user files, mobile-device measurements and peak-memory observations are still needed before setting budgets or revisiting worker boundaries. The reported heap deltas are before/after samples and are not peak memory.
+
 ## Current gaps
 
 - The performance suite has no repeated-run median or percentile reporting.
@@ -98,4 +105,4 @@ Do not add workers solely to increase the worker count. Keep the current worker 
 - Mobile-device performance is not measured by the current benchmark project.
 - `performance.memory` is browser-specific and does not expose reliable peak process memory.
 - Real-file PSD, HEIC, large PDF and near-limit image measurements still need representative fixtures and device coverage.
-- HEIC conversion remains unmeasured until a representative, redistributable HEIC fixture is added to the test suite.
+- HEIC measurement uses a 12 MP tiled CC0 fixture downloaded from heic.fyi with a pinned SHA-256. It is one CI sample, not a repeated-run benchmark.
