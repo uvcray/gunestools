@@ -26,18 +26,11 @@ export type ValidationResult =
         | "too-many-pixels";
     };
 
-export function validateFileSize(
-  file: Pick<File, "size">,
-  maxBytes: number,
-): ValidationResult {
+export function validateFileSize(file: Pick<File, "size">, maxBytes: number): ValidationResult {
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) {
     return { ok: false, reason: "invalid-type" };
   }
-  if (
-    !Number.isSafeInteger(file.size) ||
-    file.size <= 0 ||
-    file.size > maxBytes
-  ) {
+  if (!Number.isSafeInteger(file.size) || file.size <= 0 || file.size > maxBytes) {
     return { ok: false, reason: "too-large" };
   }
   return { ok: true };
@@ -59,16 +52,11 @@ export function validateFileCount(
   return { ok: true };
 }
 
-export function validatePdfMetadata(
-  file: Pick<File, "size" | "type" | "name">,
-): ValidationResult {
+export function validatePdfMetadata(file: Pick<File, "size" | "type" | "name">): ValidationResult {
   if (file.size <= 0 || file.size > FILE_LIMITS.pdfBytes) {
     return { ok: false, reason: "too-large" };
   }
-  if (
-    file.type !== "application/pdf" &&
-    !file.name.toLowerCase().endsWith(".pdf")
-  ) {
+  if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
     return { ok: false, reason: "invalid-type" };
   }
   return { ok: true };
@@ -83,21 +71,11 @@ export function validatePdfPageCount(pageCount: number): ValidationResult {
   if (!Number.isSafeInteger(pageCount) || pageCount < 1) {
     return { ok: false, reason: "empty" };
   }
-  return pageCount > FILE_LIMITS.pdfPages
-    ? { ok: false, reason: "too-many-pages" }
-    : { ok: true };
+  return pageCount > FILE_LIMITS.pdfPages ? { ok: false, reason: "too-many-pages" } : { ok: true };
 }
 
-export function validateImageDimensions(
-  width: number,
-  height: number,
-): ValidationResult {
-  if (
-    !Number.isSafeInteger(width) ||
-    !Number.isSafeInteger(height) ||
-    width < 1 ||
-    height < 1
-  ) {
+export function validateImageDimensions(width: number, height: number): ValidationResult {
+  if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1) {
     return { ok: false, reason: "invalid-type" };
   }
   return width * height > FILE_LIMITS.imagePixels
@@ -113,11 +91,7 @@ export function validateZipMetadata(
   if (file.size <= 0 || file.size > FILE_LIMITS.zipBytes) {
     return { ok: false, reason: "too-large" };
   }
-  if (
-    !Number.isSafeInteger(entryCount) ||
-    entryCount < 0 ||
-    entryCount > FILE_LIMITS.zipEntries
-  ) {
+  if (!Number.isSafeInteger(entryCount) || entryCount < 0 || entryCount > FILE_LIMITS.zipEntries) {
     return { ok: false, reason: "too-many" };
   }
   if (
@@ -133,11 +107,7 @@ export function validateZipMetadata(
 export async function hasCommonImageSignature(file: Blob): Promise<boolean> {
   const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
   const ascii = (start: number, value: string) =>
-    value
-      .split("")
-      .every(
-        (character, index) => bytes[start + index] === character.charCodeAt(0),
-      );
+    value.split("").every((character, index) => bytes[start + index] === character.charCodeAt(0));
 
   if (
     bytes.length >= 8 &&
@@ -150,18 +120,10 @@ export async function hasCommonImageSignature(file: Blob): Promise<boolean> {
   ) {
     return true;
   }
-  if (
-    bytes.length >= 3 &&
-    bytes[0] === 0xff &&
-    bytes[1] === 0xd8 &&
-    bytes[2] === 0xff
-  ) {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
     return true;
   }
-  if (
-    bytes.length >= 6 &&
-    (ascii(0, "GIF87a") || ascii(0, "GIF89a"))
-  ) {
+  if (bytes.length >= 6 && (ascii(0, "GIF87a") || ascii(0, "GIF89a"))) {
     return true;
   }
   if (bytes.length >= 12 && ascii(0, "RIFF") && ascii(8, "WEBP")) {
