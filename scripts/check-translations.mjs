@@ -28,13 +28,6 @@ for (const locale of locales.slice(1)) {
     if (!reference.has(key)) errors.push(locale + ".json has an extra key " + key);
 }
 const componentRoot = fileURLToPath(new URL("../src/components", import.meta.url));
-const legacyInlineDictionaryFiles = new Set([
-  "text-tool-workspace.tsx",
-  "pdf-advanced-workspace.tsx",
-  "pdf-tool-workspace.tsx",
-  "financial-calculators-workspace.tsx",
-  "qr-scanner-workspace.tsx",
-]);
 const collectComponentFiles = async (directory) => {
   const entries = await readdir(directory, { withFileTypes: true });
   const nested = await Promise.all(
@@ -52,11 +45,7 @@ for (const file of componentFiles) {
   const source = await readFile(file, "utf8");
   if (!inlineDictionaryPattern.test(source)) continue;
   const path = relative(componentRoot, file).split(sep).join("/");
-  if (legacyInlineDictionaryFiles.has(path)) {
-    legacyInlineDictionaries.push(path);
-  } else {
-    errors.push("Inline locale dictionary found in " + path + "; move it to src/messages.");
-  }
+  errors.push("Inline locale dictionary found in " + path + "; move it to src/messages.");
 }
 if (errors.length) {
   for (const error of errors) process.stderr.write("FAIL: " + error + "\n");
