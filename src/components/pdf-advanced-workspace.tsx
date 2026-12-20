@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, type PointerEvent } from "react";
+import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
   validatePdfMetadata,
@@ -10,76 +11,9 @@ import { Download, FilePlus2, LoaderCircle, Trash2, ArrowUp, ArrowDown } from "l
 import { downloadBlob as save } from "@/lib/browser-files";
 import notoSansLatinExt from "@fontsource/noto-sans/files/noto-sans-latin-ext-400-normal.woff2";
 type Props = { locale: "en" | "tr" };
-const copy = {
-  en: {
-    choose: "Choose PDF",
-    add: "Add PDF files",
-    run: "Apply changes",
-    working: "Processing…",
-    download: "Download PDF",
-    local: "Files are processed locally in your browser.",
-    remove: "Remove page",
-    up: "Move up",
-    down: "Move down",
-    insert: "Insert pages from another PDF",
-    empty: "Choose a PDF to start.",
-    pages: "Pages",
-    error: "The PDF could not be processed. It may be encrypted, damaged or unsupported.",
-    format: "Select a PDF file.",
-    cancel: "Cancel processing",
-    cancelled: "Processing cancelled.",
-    signature: "Typed signature",
-    signatureHint: "Enter the name or signature text to place on each page.",
-    signatureNote:
-      "A drawn or typed visual mark is not a cryptographic or qualified electronic signature.",
-    draw: "Draw signature",
-    clearSignature: "Clear drawing",
-    watermark: "Watermark text",
-    watermarkHint: "Optional text placed diagonally across each page.",
-    numbers: "Add page numbers",
-    start: "Starting number",
-    position: "Number position",
-    left: "Bottom left",
-    center: "Bottom center",
-    right: "Bottom right",
-    options: "Page annotations",
-  },
-  tr: {
-    choose: "PDF seç",
-    add: "PDF dosyaları ekle",
-    run: "Değişiklikleri uygula",
-    working: "İşleniyor…",
-    download: "PDF'i indir",
-    local: "Dosyalar tarayıcında yerel olarak işlenir.",
-    remove: "Sayfayı kaldır",
-    up: "Yukarı taşı",
-    down: "Aşağı taşı",
-    insert: "Başka bir PDF'den sayfa ekle",
-    empty: "Başlamak için PDF seç.",
-    pages: "Sayfalar",
-    error: "PDF işlenemedi. Şifreli, hasarlı veya desteklenmeyen bir dosya olabilir.",
-    format: "Bir PDF dosyası seç.",
-    cancel: "İşlemi iptal et",
-    cancelled: "İşlem iptal edildi.",
-    signature: "Metin imza",
-    signatureHint: "Her sayfaya yerleştirilecek isim veya imza metnini yaz.",
-    signatureNote:
-      "Çizilmiş veya yazılmış görsel işaret, kriptografik ya da nitelikli elektronik imza değildir.",
-    draw: "İmza çiz",
-    clearSignature: "İmzayı temizle",
-    watermark: "Filigran metni",
-    watermarkHint: "Her sayfaya çapraz yerleştirilecek isteğe bağlı metin.",
-    numbers: "Sayfa numarası ekle",
-    start: "Başlangıç numarası",
-    position: "Numara konumu",
-    left: "Sol alt",
-    center: "Orta alt",
-    right: "Sağ alt",
-    options: "Sayfa işaretlemeleri",
-  },
-};
+
 export function PdfAdvancedWorkspace({ locale }: Props) {
-  const t = copy[locale];
+  const t = useTranslations("PdfAdvancedWorkspace");
   const cancelRef = useRef(false);
   const [status, setStatus] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -104,21 +38,21 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
     setStatus("");
     const metadata = validatePdfMetadata(f);
     if (!metadata.ok || !(await hasPdfSignature(f))) {
-      setError(t.format);
+      setError(t("format"));
       return;
     }
     try {
       const { PDFDocument } = await import("pdf-lib");
       const d = await PDFDocument.load(await f.arrayBuffer());
       if (!validatePdfPageCount(d.getPageCount()).ok) {
-        setError(t.error);
+        setError(t("error"));
         return;
       }
       setFile(f);
       setOrder(d.getPageIndices());
       setRemoved([]);
     } catch {
-      setError(t.error);
+      setError(t("error"));
     }
   };
   const move = (i: number, delta: number) =>
@@ -180,7 +114,7 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
       const { PDFDocument, degrees, rgb } = await import("pdf-lib");
       const doc = await PDFDocument.load(await file.arrayBuffer());
       if (cancelRef.current) {
-        setStatus(t.cancelled);
+        setStatus(t("cancelled"));
         return;
       }
       if (!validatePdfPageCount(doc.getPageCount()).ok) throw Error("page-limit");
@@ -200,7 +134,7 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
       const out = await PDFDocument.create();
       const pages = await out.copyPages(doc, indices);
       if (cancelRef.current) {
-        setStatus(t.cancelled);
+        setStatus(t("cancelled"));
         return;
       }
       pages.forEach((p) => out.addPage(p));
@@ -222,7 +156,7 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
         const outputPages = out.getPages();
         for (let i = 0; i < outputPages.length; i++) {
           if (cancelRef.current) {
-            setStatus(t.cancelled);
+            setStatus(t("cancelled"));
             return;
           }
           const page = outputPages[i],
@@ -259,12 +193,12 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
       }
       const bytes = await out.save({ useObjectStreams: true });
       if (cancelRef.current) {
-        setStatus(t.cancelled);
+        setStatus(t("cancelled"));
         return;
       }
       setResult(new Blob([bytes.slice().buffer as ArrayBuffer], { type: "application/pdf" }));
     } catch {
-      setError(t.error);
+      setError(t("error"));
     } finally {
       setBusy(false);
     }
@@ -273,7 +207,7 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
     <div className="workspace-card pdf-workspace">
       <label className="pdf-upload">
         <FilePlus2 size={26} />
-        <strong>{file ? t.add : t.choose}</strong>
+        <strong>{file ? t("add") : t("choose")}</strong>
         <input
           type="file"
           accept="application/pdf,.pdf"
@@ -289,11 +223,11 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
           <div className="pdf-list-heading">
             <strong>{file.name}</strong>
             <span>
-              {order.length - removed.length} {t.pages}
+              {order.length - removed.length} {t("pages")}
             </span>
           </div>
           <label className="pdf-upload">
-            <span>{t.insert}</span>
+            <span>{t("insert")}</span>
             <input
               type="file"
               accept="application/pdf,.pdf"
@@ -309,11 +243,11 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
                 style={{ opacity: removed.includes(page) ? 0.4 : 1 }}
               >
                 <span>
-                  {t.pages} {page + 1}
+                  {t("pages")} {page + 1}
                 </span>
                 <button
                   type="button"
-                  aria-label={t.up}
+                  aria-label={t("up")}
                   disabled={busy || i === 0}
                   onClick={() => move(i, -1)}
                 >
@@ -321,7 +255,7 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
                 </button>
                 <button
                   type="button"
-                  aria-label={t.down}
+                  aria-label={t("down")}
                   disabled={busy || i === order.length - 1}
                   onClick={() => move(i, 1)}
                 >
@@ -329,7 +263,7 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
                 </button>
                 <button
                   type="button"
-                  aria-label={t.remove}
+                  aria-label={t("remove")}
                   disabled={busy}
                   onClick={() =>
                     setRemoved((p) =>
@@ -344,18 +278,18 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
           </div>
           <div className="calc-fields">
             <label className="calc-field">
-              <span>{t.signature}</span>
+              <span>{t("signature")}</span>
               <input
                 value={signature}
                 onChange={(e) => {
                   setSignature(e.target.value);
                   if (e.target.value) clearDrawing();
                 }}
-                placeholder={t.signatureHint}
+                placeholder={t("signatureHint")}
               />
             </label>
             <div className="pdf-signature-pad">
-              <span>{t.draw}</span>
+              <span>{t("draw")}</span>
               <canvas
                 ref={signatureCanvas}
                 width={400}
@@ -364,22 +298,22 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
                 onPointerMove={drawSignature}
                 onPointerUp={stopDrawing}
                 onPointerLeave={stopDrawing}
-                aria-label={t.draw}
+                aria-label={t("draw")}
               />
               <button type="button" className="text-button" onClick={clearDrawing}>
-                {t.clearSignature}
+                {t("clearSignature")}
               </button>
             </div>
             <label className="calc-field">
-              <span>{t.watermark}</span>
+              <span>{t("watermark")}</span>
               <input
                 value={watermark}
                 onChange={(e) => setWatermark(e.target.value)}
-                placeholder={t.watermarkHint}
+                placeholder={t("watermarkHint")}
               />
             </label>
             <label className="calc-field">
-              <span>{t.start}</span>
+              <span>{t("start")}</span>
               <input
                 type="number"
                 min="0"
@@ -391,29 +325,29 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
               />
             </label>
             <label className="calc-field">
-              <span>{t.position}</span>
+              <span>{t("position")}</span>
               <select
                 value={position}
                 onChange={(e) => setPosition(e.target.value as "left" | "center" | "right")}
               >
-                <option value="left">{t.left}</option>
-                <option value="center">{t.center}</option>
-                <option value="right">{t.right}</option>
+                <option value="left">{t("left")}</option>
+                <option value="center">{t("center")}</option>
+                <option value="right">{t("right")}</option>
               </select>
             </label>
           </div>
-          <p className="tool-hint">{t.signatureNote}</p>
+          <p className="tool-hint">{t("signatureNote")}</p>
           <label className="gen-checks">
             <input
               type="checkbox"
               checked={addNumbers}
               onChange={(e) => setAddNumbers(e.target.checked)}
             />
-            {t.numbers}
+            {t("numbers")}
           </label>
         </>
       ) : (
-        <p className="pdf-empty">{t.empty}</p>
+        <p className="pdf-empty">{t("empty")}</p>
       )}
       <div className="pdf-actions">
         <button
@@ -424,10 +358,10 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
           {busy ? (
             <>
               <LoaderCircle className="spin" size={15} />
-              {t.working}
+              {t("working")}
             </>
           ) : (
-            t.run
+            t("run")
           )}
         </button>
         {busy ? (
@@ -437,13 +371,13 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
               cancelRef.current = true;
             }}
           >
-            {t.cancel}
+            {t("cancel")}
           </button>
         ) : null}
         {result ? (
           <button className="primary-button" onClick={() => save(result, "edited-document.pdf")}>
             <Download size={15} />
-            {t.download}
+            {t("download")}
           </button>
         ) : null}
       </div>
@@ -457,7 +391,7 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
           {status}
         </p>
       ) : null}
-      <p className="calc-local-note">{t.local}</p>
+      <p className="calc-local-note">{t("local")}</p>
     </div>
   );
 }

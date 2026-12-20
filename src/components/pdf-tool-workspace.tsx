@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
   validateFileCount,
@@ -14,81 +15,7 @@ import { Download, FilePlus2, FileText, LoaderCircle, Trash2 } from "lucide-reac
 import { downloadBlob, formatFileSize } from "@/lib/browser-files";
 
 type Props = { slug: string; locale: "en" | "tr" };
-const copy = {
-  en: {
-    choose: "Choose files",
-    pdfHint: "PDF files, up to 50 MB each. Maximum 20 files.",
-    imageHint: "PNG, JPEG or WebP images. Maximum 20 files.",
-    addMore: "Add more files",
-    run: "Process files",
-    working: "Processing…",
-    download: "Download result",
-    remove: "Remove",
-    pages: "Pages",
-    pageLimit: "PDF rendering is limited to 30 pages per file.",
-    splitHint: "Each page will become a separate PDF inside a ZIP archive.",
-    rotate: "Rotation",
-    left: "Rotate 90° left",
-    right: "Rotate 90° right",
-    format: "Image format",
-    png: "PNG",
-    jpeg: "JPEG",
-    quality: "JPEG quality",
-    input: "Selected files",
-    result: "Your result is ready",
-    local: "Files are processed locally in your browser. They are not uploaded.",
-    errorType: "One or more files have an unsupported or invalid format.",
-    errorSize: "File size or file count exceeds the supported limit.",
-    errorPassword:
-      "This PDF may be encrypted or password protected. Remove the password and try again.",
-    errorProcess:
-      "Could not process these files. The PDF may be damaged, unsupported or contain restricted content.",
-    empty: "Select files to get started.",
-    total: "Total size",
-    selectPdf: "Select PDF files",
-    selectImages: "Select image files",
-    pdf: "PDF",
-    images: "Images",
-    cancel: "Cancel processing",
-    cancelled: "Processing cancelled.",
-  },
-  tr: {
-    choose: "Dosya seç",
-    pdfHint: "PDF dosyaları, her biri en fazla 50 MB. En fazla 20 dosya.",
-    imageHint: "PNG, JPEG veya WebP görseller. En fazla 20 dosya.",
-    addMore: "Dosya ekle",
-    run: "Dosyaları işle",
-    working: "İşleniyor…",
-    download: "Sonucu indir",
-    remove: "Kaldır",
-    pages: "Sayfa",
-    pageLimit: "PDF görüntüleme dosya başına 30 sayfayla sınırlıdır.",
-    splitHint: "Her sayfa ZIP arşivinde ayrı bir PDF dosyası olarak hazırlanır.",
-    rotate: "Döndürme",
-    left: "Sola 90° döndür",
-    right: "Sağa 90° döndür",
-    format: "Görsel formatı",
-    png: "PNG",
-    jpeg: "JPEG",
-    quality: "JPEG kalitesi",
-    input: "Seçilen dosyalar",
-    result: "Sonucun hazır",
-    local: "Dosyaların tarayıcında yerel olarak işlenir. Sunucuya yüklenmez.",
-    errorType: "Bir veya daha fazla dosyanın formatı desteklenmiyor veya dosya geçersiz.",
-    errorSize: "Dosya boyutu veya dosya sayısı desteklenen sınırı aşıyor.",
-    errorPassword: "PDF şifreli veya parola korumalı olabilir. Parolayı kaldırıp tekrar dene.",
-    errorProcess:
-      "Dosyalar işlenemedi. PDF hasarlı, desteklenmeyen veya kısıtlı içerik barındırıyor olabilir.",
-    empty: "Başlamak için dosya seç.",
-    total: "Toplam boyut",
-    selectPdf: "PDF dosyalarını seç",
-    selectImages: "Görsel dosyalarını seç",
-    pdf: "PDF",
-    images: "Görseller",
-    cancel: "İşlemi iptal et",
-    cancelled: "İşlem iptal edildi.",
-  },
-};
+
 const MAX_TOTAL = FILE_LIMITS.totalBytes,
   MAX_FILES = FILE_LIMITS.fileCount;
 async function canvasBlob(canvas: HTMLCanvasElement, type: string, quality: number) {
@@ -104,7 +31,7 @@ function isPdf(bytes: Uint8Array) {
   return new TextDecoder().decode(bytes.slice(0, 5)) === "%PDF-";
 }
 export function PdfToolWorkspace({ slug, locale }: Props) {
-  const t = copy[locale];
+  const t = useTranslations("PdfToolWorkspace");
   const cancelRef = useRef(false);
   const pdfWorkerRef = useRef<Worker | null>(null);
   const pdfWorkerRequestRef = useRef(0);
@@ -127,7 +54,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
     const list = Array.from(incoming);
     const next = [...files, ...list];
     if (!validateFileCount(next, MAX_FILES, MAX_TOTAL).ok) {
-      setError(t.errorSize);
+      setError(t("errorSize"));
       return;
     }
     const allowed = (
@@ -142,7 +69,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
       )
     ).every(Boolean);
     if (!allowed) {
-      setError(t.errorType);
+      setError(t("errorType"));
       return;
     }
     setFiles(next);
@@ -399,16 +326,19 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
       } else if (!workerProcessed) throw new Error("tool");
       if (!blob) throw new Error("process");
       if (cancelRef.current) {
-        setStatus(t.cancelled);
+        setStatus(t("cancelled"));
         return;
       }
       setResult(blob);
       setResultName(filename);
-      setStatus(t.result);
+      setStatus(t("result"));
     } catch (err) {
       const message = err instanceof Error ? err.message : "";
-      if (message === "cancelled") setStatus(t.cancelled);
-      else setError(message.toLowerCase().includes("encrypt") ? t.errorPassword : t.errorProcess);
+      if (message === "cancelled") setStatus(t("cancelled"));
+      else
+        setError(
+          message.toLowerCase().includes("encrypt") ? t("errorPassword") : t("errorProcess"),
+        );
     } finally {
       setBusy(false);
     }
@@ -419,8 +349,10 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
     <div className="workspace-card pdf-workspace">
       <label className="pdf-upload">
         <FilePlus2 size={27} />
-        <strong>{files.length ? t.addMore : imageMode ? t.selectImages : t.selectPdf}</strong>
-        <span>{imageMode ? t.imageHint : t.pdfHint}</span>
+        <strong>
+          {files.length ? t("addMore") : imageMode ? t("selectImages") : t("selectPdf")}
+        </strong>
+        <span>{imageMode ? t("imageHint") : t("pdfHint")}</span>
         <input
           type="file"
           multiple={isMulti}
@@ -435,10 +367,10 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
         <div className="pdf-file-list">
           <div className="pdf-list-heading">
             <strong>
-              {t.input} ({files.length})
+              {t("input")} ({files.length})
             </strong>
             <span>
-              {t.total}: {formatFileSize(total)}
+              {t("total")}: {formatFileSize(total)}
             </span>
           </div>
           {files.map((file, index) => (
@@ -450,7 +382,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
                 type="button"
                 disabled={busy}
                 onClick={() => removeFile(index)}
-                aria-label={t.remove}
+                aria-label={t("remove")}
               >
                 <Trash2 size={15} />
               </button>
@@ -458,16 +390,16 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
           ))}
         </div>
       ) : (
-        <p className="pdf-empty">{t.empty}</p>
+        <p className="pdf-empty">{t("empty")}</p>
       )}
-      {slug === "pdf-splitter" ? <p className="pdf-note">{t.splitHint}</p> : null}
+      {slug === "pdf-splitter" ? <p className="pdf-note">{t("splitHint")}</p> : null}
       {slug === "pdf-rotate" ? (
         <div className="pdf-settings">
           <label>
-            {t.rotate}
+            {t("rotate")}
             <select value={angle} onChange={(e) => setAngle(Number(e.target.value))}>
-              <option value={-90}>{t.left}</option>
-              <option value={90}>{t.right}</option>
+              <option value={-90}>{t("left")}</option>
+              <option value={90}>{t("right")}</option>
             </select>
           </label>
         </div>
@@ -475,15 +407,15 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
       {slug === "pdf-to-image" ? (
         <div className="pdf-settings">
           <label>
-            {t.format}
+            {t("format")}
             <select value={format} onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
-              <option value="png">{t.png}</option>
-              <option value="jpeg">{t.jpeg}</option>
+              <option value="png">{t("png")}</option>
+              <option value="jpeg">{t("jpeg")}</option>
             </select>
           </label>
           {format === "jpeg" ? (
             <label>
-              {t.quality}: {quality}%
+              {t("quality")}: {quality}%
               <input
                 type="range"
                 min="40"
@@ -493,17 +425,17 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
               />
             </label>
           ) : null}
-          <p>{t.pageLimit}</p>
+          <p>{t("pageLimit")}</p>
         </div>
       ) : null}
       <div className="pdf-actions">
         <button className="primary-button" disabled={!canRun || busy} onClick={process}>
           {busy ? (
             <>
-              <LoaderCircle size={15} className="spin" /> {t.working}
+              <LoaderCircle size={15} className="spin" /> {t("working")}
             </>
           ) : (
-            t.run
+            t("run")
           )}
         </button>
         {busy ? (
@@ -517,13 +449,13 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
               });
             }}
           >
-            {t.cancel}
+            {t("cancel")}
           </button>
         ) : null}
         {result ? (
           <button className="primary-button" onClick={() => downloadBlob(result, resultName, 1500)}>
             <Download size={15} />
-            {t.download}
+            {t("download")}
           </button>
         ) : null}
       </div>
@@ -537,7 +469,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
           {status}
         </p>
       ) : null}
-      <p className="calc-local-note">{t.local}</p>
+      <p className="calc-local-note">{t("local")}</p>
     </div>
   );
 }

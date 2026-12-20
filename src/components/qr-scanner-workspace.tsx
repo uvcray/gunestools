@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
   hasCommonImageSignature,
@@ -11,37 +12,9 @@ type Detector = {
   detect: (source: ImageBitmap | HTMLVideoElement) => Promise<{ rawValue: string }[]>;
 };
 type DetectorCtor = new (options: { formats: string[] }) => Detector;
-const words = {
-  en: {
-    upload: "Choose an image",
-    camera: "Start camera",
-    stop: "Stop camera",
-    result: "Scanned result",
-    copy: "Copy",
-    copied: "Copied",
-    empty: "No QR code found in this image.",
-    unsupported:
-      "QR scanning is not supported by this browser. Try a recent Chromium-based browser.",
-    cameraError: "Camera access failed. Check browser permissions and use HTTPS.",
-    fileError: "Choose a valid image smaller than 20 MB and 40 megapixels.",
-    local: "The image and camera stream are processed locally in your browser.",
-  },
-  tr: {
-    upload: "Görsel seç",
-    camera: "Kamerayı başlat",
-    stop: "Kamerayı durdur",
-    result: "Okunan içerik",
-    copy: "Kopyala",
-    copied: "Kopyalandı",
-    empty: "Bu görselde QR kod bulunamadı.",
-    unsupported: "Bu tarayıcı QR okumayı desteklemiyor. Güncel Chromium tabanlı bir tarayıcı dene.",
-    cameraError: "Kameraya erişilemedi. Tarayıcı izinlerini kontrol et ve HTTPS kullan.",
-    fileError: "20 MB ve 40 megapiksel sınırlarının altında geçerli bir görsel seç.",
-    local: "Görsel ve kamera akışı tarayıcında yerel olarak işlenir.",
-  },
-};
+
 export function QrScannerWorkspace({ locale }: Props) {
-  const t = words[locale];
+  const t = useTranslations("QrScannerWorkspace");
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -72,29 +45,29 @@ export function QrScannerWorkspace({ locale }: Props) {
       file.size > FILE_LIMITS.imageBytes ||
       !(await hasCommonImageSignature(file))
     ) {
-      setError(t.fileError);
+      setError(t("fileError"));
       return;
     }
     const detector = getDetector();
     if (!detector) {
-      setError(t.unsupported);
+      setError(t("unsupported"));
       return;
     }
     try {
       const bitmap = await createImageBitmap(file);
       try {
         if (!validateImageDimensions(bitmap.width, bitmap.height).ok) {
-          setError(t.fileError);
+          setError(t("fileError"));
           return;
         }
         const codes = await detector.detect(bitmap);
         if (codes[0]) setResult(codes[0].rawValue);
-        else setError(t.empty);
+        else setError(t("empty"));
       } finally {
         bitmap.close();
       }
     } catch {
-      setError(t.empty);
+      setError(t("empty"));
     }
   };
   const start = async () => {
@@ -102,7 +75,7 @@ export function QrScannerWorkspace({ locale }: Props) {
     setResult("");
     const detector = getDetector();
     if (!detector) {
-      setError(t.unsupported);
+      setError(t("unsupported"));
       return;
     }
     try {
@@ -132,7 +105,7 @@ export function QrScannerWorkspace({ locale }: Props) {
       }, 350);
     } catch {
       stop();
-      setError(t.cameraError);
+      setError(t("cameraError"));
     }
   };
   const copy = async () => {
@@ -141,7 +114,7 @@ export function QrScannerWorkspace({ locale }: Props) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1400);
     } catch {
-      setError(t.cameraError);
+      setError(t("cameraError"));
     }
   };
   return (
@@ -149,7 +122,7 @@ export function QrScannerWorkspace({ locale }: Props) {
       <div className="qr-scanner-actions">
         <label className="image-upload qr-file-upload">
           <ImagePlus size={25} />
-          <strong>{t.upload}</strong>
+          <strong>{t("upload")}</strong>
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
@@ -162,17 +135,17 @@ export function QrScannerWorkspace({ locale }: Props) {
           <video ref={video} playsInline muted />
           <button className="primary-button" onClick={() => (scanning ? stop() : start())}>
             {scanning ? <CameraOff size={15} /> : <Camera size={15} />}{" "}
-            {scanning ? t.stop : t.camera}
+            {scanning ? t("stop") : t("camera")}
           </button>
         </div>
       </div>
       {result ? (
         <div className="result-area">
           <div className="workspace-heading">
-            <span className="workspace-label">{t.result}</span>
+            <span className="workspace-label">{t("result")}</span>
             <button className="text-button" onClick={copy}>
               <Copy size={14} />
-              {copied ? t.copied : t.copy}
+              {copied ? t("copied") : t("copy")}
             </button>
           </div>
           <pre className="result-text">{result}</pre>
@@ -183,7 +156,7 @@ export function QrScannerWorkspace({ locale }: Props) {
           {error}
         </p>
       ) : null}
-      <p className="calc-local-note">{t.local}</p>
+      <p className="calc-local-note">{t("local")}</p>
     </div>
   );
 }
