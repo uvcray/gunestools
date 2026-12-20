@@ -6,10 +6,7 @@ export type FlattenedPsdLayer = {
   depth: number;
 };
 
-export function flattenLayers(
-  layers: PsdLayer[] | undefined,
-  depth = 0,
-): FlattenedPsdLayer[] {
+export function flattenLayers(layers: PsdLayer[] | undefined, depth = 0): FlattenedPsdLayer[] {
   return (layers ?? []).flatMap((layer) => [
     { layer, depth },
     ...flattenLayers(layer.children, depth + 1),
