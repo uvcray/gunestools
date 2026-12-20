@@ -356,10 +356,7 @@ export function PdfCompressorWorkspace({ locale }: Props) {
           <button
             className="primary-button"
             onClick={() => {
-              downloadBlob(
-                result,
-                file!.name.replace(/\.pdf$/i, "") + "-kucuk.pdf",
-              );
+              downloadBlob(result, file!.name.replace(/\.pdf$/i, "") + "-kucuk.pdf");
             }}
           >
             <Download size={15} />
