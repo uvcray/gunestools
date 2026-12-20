@@ -42,4 +42,44 @@ test("handles empty and identical text", () => {
 test("validates total character and per-input line limits", () => {
   const halfLimit = "x".repeat(MAX_DIFF_TOTAL_CHARS / 2);
   assert.deepEqual(validateDiffInput(halfLimit, halfLimit), { ok: true });
-¶»§q«^
+  assert.deepEqual(validateDiffInput("x".repeat(MAX_DIFF_TOTAL_CHARS + 1), ""), {
+    ok: false,
+    reason: "too-many-characters",
+  });
+
+  const atLineLimit = Array.from({ length: MAX_DIFF_LINES_PER_INPUT }, (_, index) =>
+    String(index),
+  ).join("\n");
+  const overLineLimit = atLineLimit + "\nextra";
+  assert.deepEqual(validateDiffInput(atLineLimit, ""), { ok: true });
+  assert.deepEqual(validateDiffInput(overLineLimit, ""), {
+    ok: false,
+    reason: "too-many-lines",
+  });
+});
+
+test("uses fast paths for identical and empty-side inputs", () => {
+  assert.deepEqual(diffLines("same\ntext", "same\ntext"), [
+    { kind: "same", text: "same" },
+    { kind: "same", text: "text" },
+  ]);
+  assert.deepEqual(diffLines("", "first\nsecond"), [
+    { kind: "added", text: "first" },
+    { kind: "added", text: "second" },
+  ]);
+  assert.deepEqual(diffLines("first\nsecond", ""), [
+    { kind: "removed", text: "first" },
+    { kind: "removed", text: "second" },
+  ]);
+});
+
+test("processes the maximum allowed line count", () => {
+  const left = Array.from({ length: MAX_DIFF_LINES_PER_INPUT }, (_, index) =>
+    "left-" + index,
+  ).join("\n");
+  const right = Array.from({ length: MAX_DIFF_LINES_PER_INPUT }, (_, index) =>
+    "right-" + index,
+  ).join("\n");
+  assert.deepEqual(validateDiffInput(left, right), { ok: true });
+  assert.equal(diffLines(left, right).length, MAX_DIFF_LINES_PER_INPUT * 2);
+});
