@@ -24,7 +24,6 @@ type Entry = {
 };
 type Props = { locale: "en" | "tr" };
 
-
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp"]);
 const imageMimeByExtension: Record<string, string> = {
   jpg: "image/jpeg",
