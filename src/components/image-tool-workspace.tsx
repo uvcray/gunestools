@@ -372,7 +372,12 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           </div>
           {slug === "image-resizer" ? (
             <div className="image-controls">
-              <NumberField label={t("width")} value={targetWidth} onChange={updateWidth} max={12000} />
+              <NumberField
+                label={t("width")}
+                value={targetWidth}
+                onChange={updateWidth}
+                max={12000}
+              />
               <NumberField
                 label={t("height")}
                 value={targetHeight}
