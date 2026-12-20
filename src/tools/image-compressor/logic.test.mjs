@@ -56,7 +56,8 @@ test("returns the smallest fallback when the target cannot be reached", async ()
   assert.equal(result.blob?.size, 900);
   assert.ok(calls.length > 7);
   assert.equal(calls.at(-1)?.quality, 0.3);
-  assert.ok((calls.at(-1)?.scale ?? 1) < 0.08);
+  assert.ok((calls.at(-1)?.scale ?? 1) > 0.08);
+  assert.ok((calls.at(-1)?.scale ?? 1) < 0.11);
 });
 
 test("stops without encoding when cancellation is already requested", async () => {
