@@ -21,7 +21,7 @@ Browser coverage is not identical: Chromium and Firefox run the axe and keyboard
 
 These automated checks do not complete the manual keyboard, screen-reader, physical-device or full-tool verification items below. Leave those items unchecked until they have actually been performed.
 
-## PDF & Documents (9)
+## PDF & Documents (8)
 
 | Tool | Scenario | Expected result | Status |
 |---|---|---|---|
@@ -34,13 +34,13 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | PDF to Image | Render short and maximum-supported PDFs | ZIP contains correctly named page images | [ ] |
 | Image to PDF | Combine PNG, JPEG and WebP | Valid PDF with one page per image | [ ] |
 
-## Images (6)
+## Images (5)
 
 | Tool | Scenario | Expected result | Status |
 |---|---|---|---|
 | Image Compressor | Compress large JPEG/PNG and ZIP batch | JPEG/PNG preserved, WebP/GIF/BMP converted to JPEG, 6 MB default target and accurate status | [ ] |
 | Image Resizer | Portrait and landscape images with aspect ratio on/off | Exact dimensions and safe limits | [ ] |
-| Image Converter | Convert supported raster formats | BMP/GIF inputs convert to JPEG; only JPEG/PNG outputs with matching MIME and extension | [ ] |
+| Image Converter | Convert PNG, JPEG, WebP, GIF, BMP, HEIC and HEIF inputs | HEIC/HEIF decode locally; BMP/GIF convert to JPEG; JPEG/PNG outputs have matching MIME and extension | [ ] |
 | PSD Editor | Edit layer visibility/order and dimensions | Exported PSD opens and retains supported layers | [ ] |
 | Image Metadata Cleaner | Remove EXIF and GPS metadata | Exported image contains no location metadata | [ ] |
 | HEIC to JPG | Convert HEIC/HEIF photos | Valid JPG with correct extension and orientation | [ ] |
@@ -54,7 +54,7 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | Text Diff | Insert, delete, reorder and replace lines | Correct alignment and copy output | [ ] |
 | Text Cleaner | Repeated spaces, blank/duplicate lines and control characters | Only selected cleanup rules are applied | [ ] |
 
-## Calculators (8)
+## Calculators (7)
 
 | Tool | Scenario | Expected result | Status |
 |---|---|---|---|
