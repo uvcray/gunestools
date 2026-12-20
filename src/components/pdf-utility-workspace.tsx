@@ -128,10 +128,7 @@ export function PdfUtilityWorkspace(_props: Props) {
         <>
           <label className="calc-field">
             <span>{t("page")}</span>
-            <select
-              value={selected}
-              onChange={(event) => setSelected(Number(event.target.value))}
-            >
+            <select value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
               {pages.map((_, index) => (
                 <option key={index} value={index}>
                   {t("page")} {index + 1}
@@ -147,7 +144,9 @@ export function PdfUtilityWorkspace(_props: Props) {
           {error}
         </p>
       ) : null}
-      <p className="calc-local-note">{t("local")} {t("limit")}</p>
+      <p className="calc-local-note">
+        {t("local")} {t("limit")}
+      </p>
     </div>
   );
 }
