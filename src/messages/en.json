@@ -241,7 +241,7 @@
     "download": "Download image",
     "processing": "Processing…",
     "replace": "Choose another image",
-    "errorType": "Choose a PNG, JPEG, WebP, GIF or BMP image.",
+    "errorType": "Choose a PNG, JPEG, WebP, GIF, BMP, HEIC or HEIF image.",
     "errorSize": "The image must be smaller than 20 MB and 40 megapixels.",
     "errorProcess": "The image could not be processed. Try another format or image.",
     "success": "Your image is ready.",
