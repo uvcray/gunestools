@@ -82,12 +82,18 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
 
-  useEffect(() => () => {
-    if (src) URL.revokeObjectURL(src);
-  }, [src]);
-  useEffect(() => () => {
-    if (output) URL.revokeObjectURL(output);
-  }, [output]);
+  useEffect(
+    () => () => {
+      if (src) URL.revokeObjectURL(src);
+    },
+    [src],
+  );
+  useEffect(
+    () => () => {
+      if (output) URL.revokeObjectURL(output);
+    },
+    [output],
+  );
 
   const onFile = async (file?: File) => {
     setError("");
@@ -234,7 +240,11 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
               {t("replace")}
               <input
                 type="file"
-                accept={slug === "image-converter" ? "image/png,image/jpeg,image/webp,image/gif,image/bmp,.heic,.heif,image/heic,image/heif" : "image/png,image/jpeg,image/webp,image/gif,image/bmp"}
+                accept={
+                  slug === "image-converter"
+                    ? "image/png,image/jpeg,image/webp,image/gif,image/bmp,.heic,.heif,image/heic,image/heif"
+                    : "image/png,image/jpeg,image/webp,image/gif,image/bmp"
+                }
                 disabled={busy}
                 onChange={(event) => void onFile(event.target.files?.[0])}
               />
@@ -242,8 +252,18 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           </div>
           {slug === "image-resizer" ? (
             <div className="image-controls">
-              <NumberField label={t("width")} value={targetWidth} onChange={updateWidth} max={12000} />
-              <NumberField label={t("height")} value={targetHeight} onChange={updateHeight} max={12000} />
+              <NumberField
+                label={t("width")}
+                value={targetWidth}
+                onChange={updateWidth}
+                max={12000}
+              />
+              <NumberField
+                label={t("height")}
+                value={targetHeight}
+                onChange={updateHeight}
+                max={12000}
+              />
               <label className="image-check">
                 <input
                   type="checkbox"
@@ -263,7 +283,9 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
                   disabled={busy}
                   onChange={(event) => setFormat(event.target.value as keyof typeof formats)}
                 >
-                  {Object.keys(formats).map((item) => <option key={item}>{item}</option>)}
+                  {Object.keys(formats).map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
                 </select>
               </label>
               {slug === "image-compressor" ? (
@@ -286,7 +308,10 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
               <span className="workspace-label">{t("input")}</span>
               <div className="image-preview-frame">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={locale === "tr" ? "Seçilen görsel" : "Selected image"} />
+                <img
+                  src={src}
+                  alt={locale === "tr" ? "Seçilen görsel" : "Selected image"}
+                />
               </div>
             </div>
             {output ? (
@@ -294,7 +319,10 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
                 <span className="workspace-label">{t("output")}</span>
                 <div className="image-preview-frame">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={output} alt={locale === "tr" ? "İşlenmiş sonuç" : "Processed result"} />
+                  <img
+                    src={output}
+                    alt={locale === "tr" ? "İşlenmiş sonuç" : "Processed result"}
+                  />
                 </div>
                 <small className="image-output-size">{formatFileSize(outputSize)}</small>
               </div>
@@ -302,7 +330,11 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           </div>
           <div className="image-actions">
             <button className="primary-button" onClick={process} disabled={busy}>
-              {slug === "image-compressor" ? t("compress") : slug === "image-converter" ? t("convert") : t("process")}
+              {slug === "image-compressor"
+                ? t("compress")
+                : slug === "image-converter"
+                  ? t("convert")
+                  : t("process")}
             </button>
             {output ? (
               <button className="primary-button" onClick={download}>
