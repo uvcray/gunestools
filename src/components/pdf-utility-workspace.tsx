@@ -80,7 +80,9 @@ export function PdfUtilityWorkspace(_props: Props) {
     }
   }, !busy);
 
-  const extracted = pages.map((page, index) => `--- ${t("page")} ${index + 1} ---\n${page}`).join("\n\n");
+  const extracted = pages
+    .map((page, index) => `--- ${t("page")} ${index + 1} ---\n${page}`)
+    .join("\n\n");
 
   return (
     <div className="workspace-card pdf-workspace">
