@@ -32,12 +32,12 @@ PSD Editor has a separate tool-specific limit: 100 MiB per PSD, 30,000 pixels pe
 | PDF Merger, Splitter and Rotate | Dedicated PDF transform worker when available | The workspace has a main-thread fallback for supported operations when worker creation or transfer is unavailable. |
 | PDF Compressor | Main thread with OffscreenCanvas | OffscreenCanvas alone does not move work off the main thread. |
 | PSD Editor | Main thread | `readPsd` and `writePsd` are synchronous operations in the workspace. |
-| Image Resizer, Converter and Cropper | Main thread canvas operations | Image loading, canvas drawing and encoding are currently coordinated by the workspace. |
+| Image Resizer and Converter | Main thread canvas operations | Image loading, canvas drawing and encoding are currently coordinated by the workspace. |
 | Image Metadata / HEIC | Main thread image decoding and canvas processing | Uses browser image decoding and canvas APIs; no dedicated worker is currently wired in. |
 
-## Initial CI performance snapshot
+## Historical CI performance snapshot
 
-The existing Playwright performance suite is `tests/e2e/phase4-performance.spec.ts`. One completed GitHub Actions run on 2026-12-20 emitted the following sample measurements:
+The Playwright performance suite is `tests/e2e/phase4-performance.spec.ts`. One completed GitHub Actions run on 2026-12-20 emitted the following historical sample measurements. Image Cropper and standalone HEIC to JPG were separate tools at the time; the Cropper has since been retired and HEIC/HEIF support is now part of Image Converter. The current HEIC benchmark uses the consolidated Image Converter route, so its results should be compared with the older standalone HEIC sample only as a historical baseline:
 
 | Scenario | Test input | Elapsed time | Heartbeat ticks | Main heap delta |
 | --- | --- | ---: | ---: | ---: |
@@ -54,7 +54,7 @@ The existing Playwright performance suite is `tests/e2e/phase4-performance.spec.
 
 Runs: [Initial CI performance snapshot #50653754888](https://github.com/uvcray/gunestools/actions/runs/50653754888), [PDF Compressor benchmark #50659106756](https://github.com/uvcray/gunestools/actions/runs/50659106756), [PSD Editor benchmark #50663594748](https://github.com/uvcray/gunestools/actions/runs/50663594748), [Image Resizer / Converter / Cropper benchmarks #50667368922](https://github.com/uvcray/gunestools/actions/runs/50667368922), [Image Metadata Cleaner benchmark #50668872843](https://github.com/uvcray/gunestools/actions/runs/50668872843), and [HEIC to JPG benchmark #50670245047](https://github.com/uvcray/gunestools/actions/runs/50670245047).
 
-These are single-run observations from the CI browser environment, not stable device-independent benchmarks. The current suite records measurements but does not enforce elapsed-time budgets. The PSD sample is a synthetic generated four-layer file and measures open/parse plus layer preview, not real-world PSD diversity or edit/export operations. The image transform samples use one synthetic 1,800 × 1,800 PNG with deterministic pixel noise and record one end-to-end run per tool, including decode, transform, encode and output preview; they are not repeated-run medians. The Image Metadata Cleaner sample also uses a synthetic PNG without embedded EXIF, so it measures decode/re-encode overhead rather than removal from an EXIF-rich source. Its large negative heap delta likely reflects garbage collection, not a memory improvement. Its large negative heap delta likely reflects garbage collection and must not be interpreted as zero allocation or a memory improvement. Heap delta is a before/after observation, not peak memory usage; a negative value can reflect garbage collection and must not be interpreted as zero allocation. The heartbeat metric is currently recorded only for Text Diff. The suite runs in the desktop Chromium project and does not represent mobile-device performance.
+These are single-run observations from the CI browser environment, not stable device-independent benchmarks. The current suite records measurements but does not enforce elapsed-time budgets. The PSD sample is a synthetic generated four-layer file and measures open/parse plus layer preview, not real-world PSD diversity or edit/export operations. The image transform samples use one synthetic 1,800 × 1,800 PNG with deterministic pixel noise and record one end-to-end run per tool, including decode, transform, encode and output preview; they are not repeated-run medians. The Image Metadata Cleaner sample also uses a synthetic PNG without embedded EXIF, so it measures decode/re-encode overhead rather than removal from an EXIF-rich source. Its large negative heap delta likely reflects garbage collection and must not be interpreted as zero allocation or a memory improvement. Heap delta is a before/after observation, not peak memory usage; a negative value can reflect garbage collection and must not be interpreted as zero allocation. The heartbeat metric is currently recorded only for Text Diff. The suite runs in the desktop Chromium project and does not represent mobile-device performance.
 
 ## Measurement protocol
 
@@ -87,14 +87,14 @@ The following are candidates for measurement, not approved worker migrations:
 
 1. **PSD Editor**: synchronous PSD parsing and serialization can block the main thread. Measure open, layer update and export separately with representative layered PSD files.
 2. **PDF Compressor**: canvas rasterization and re-encoding currently run in the main thread. Measure per-page duration, page count scaling, responsiveness and memory before selecting a worker boundary.
-3. **Image Resizer / Converter / Cropper**: measure decode, transform and encode separately, including large images near the 40-megapixel limit.
+3. **Image Resizer / Converter**: measure decode, transform and encode separately, including large images near the 40-megapixel limit.
 4. **Image Metadata / HEIC**: measure HEIC decode and metadata removal separately; verify transferable input/output support before moving the pipeline.
 
 Do not add workers solely to increase the worker count. Keep the current worker paths unless measurements show a regression or a concrete responsiveness benefit from changing them.
 
 ## Phase 4 worker decision
 
-The current samples do not justify adding another worker yet. Image Resizer, Converter and Cropper each completed in 257–287 ms with 20–23 heartbeat ticks; Image Metadata Cleaner completed in 499 ms with 43 ticks; HEIC to JPG completed in 2,982 ms with 279 ticks. The HEIC conversion is the slowest measured image path, but the heartbeat continued throughout the operation, so this CI sample does not show a sustained main-thread freeze. Keep these paths on the main thread for now rather than adding worker complexity without demonstrated responsiveness gains.
+The historical samples do not justify adding another worker yet. Image Resizer, Converter and the now-retired Cropper completed in 257–287 ms with 20–23 heartbeat ticks; Image Metadata Cleaner completed in 499 ms with 43 ticks; standalone HEIC to JPG completed in 2,982 ms with 279 ticks. HEIC/HEIF decoding is now integrated into Image Converter and its benchmark has been moved to the consolidated route. The older HEIC timing remains historical and should be refreshed against the integrated workflow before drawing a new performance conclusion. The heartbeat continued throughout the old standalone conversion, so that CI sample did not show a sustained main-thread freeze.
 
 This is a provisional decision, not a device-wide guarantee. Repeat runs, real user files, mobile-device measurements and peak-memory observations are still needed before setting budgets or revisiting worker boundaries. The reported heap deltas are before/after samples and are not peak memory.
 
