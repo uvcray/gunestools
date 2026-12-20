@@ -43,7 +43,7 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | Image Converter | Convert PNG, JPEG, WebP, GIF, BMP, HEIC and HEIF inputs | HEIC/HEIF decode locally; BMP/GIF convert to JPEG; JPEG/PNG outputs have matching MIME and extension | [ ] |
 | PSD Editor | Edit layer visibility/order and dimensions | Exported PSD opens and retains supported layers | [ ] |
 | Image Metadata Cleaner | Remove EXIF and GPS metadata | Exported image contains no location metadata | [ ] |
-| HEIC to JPG | Convert HEIC/HEIF photos | Valid JPG with correct extension and orientation | [ ] |
+
 
 ## Text (4)
 
