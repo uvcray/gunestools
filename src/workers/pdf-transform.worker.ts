@@ -85,10 +85,7 @@ async function transform(request: ProcessRequest): Promise<Blob> {
         part.addPage(page);
         const output = await part.save({ useObjectStreams: true });
         checkCancelled(request.id);
-        zip.file(
-          file.name.replace(/\.pdf$/i, "") + "-page-" + (index + 1) + ".pdf",
-          output,
-        );
+        zip.file(file.name.replace(/\.pdf$/i, "") + "-page-" + (index + 1) + ".pdf", output);
       }
     }
 
@@ -104,9 +101,11 @@ async function transform(request: ProcessRequest): Promise<Blob> {
     const doc = await PDFDocument.load(file.bytes);
     checkCancelled(request.id);
     if (doc.getPageCount() > request.pdfPagesLimit) throw new Error("pages");
-    doc.getPages().forEach((page) =>
-      page.setRotation(degrees((page.getRotation().angle + request.angle + 360) % 360)),
-    );
+    doc
+      .getPages()
+      .forEach((page) =>
+        page.setRotation(degrees((page.getRotation().angle + request.angle + 360) % 360)),
+      );
     const output = await doc.save({ useObjectStreams: true });
     checkCancelled(request.id);
     return new Blob([output.slice().buffer as ArrayBuffer], { type: "application/pdf" });
