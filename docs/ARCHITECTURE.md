@@ -66,7 +66,7 @@ The tree above is a conceptual map, not an exhaustive file listing. Tool-specifi
 
 ## Tool inventory and registry
 
-The category metadata collections in the catalog/config layer define tool slugs and localized metadata. `src/tools/registry.ts` composes those collections with typed, lazy workspace imports. Route lookup and category listings are derived from the composed registry. The current target inventory is **35 tools** across PDF & Documents (8), Images (6), Text (4), Calculators (7) and Developer Tools (10).
+The category metadata collections in the catalog/config layer define tool slugs and localized metadata. `src/tools/registry.ts` composes those collections with typed, lazy workspace imports. Route lookup and category listings are derived from the composed registry. The current target inventory is **34 tools** across PDF & Documents (8), Images (6), Text (4), Calculators (7) and Developer Tools (10).
 
 Keep catalog metadata, workspace entry points and route behavior aligned. Do not introduce runtime plugin discovery for this fixed catalog.
 
