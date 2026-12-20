@@ -9,6 +9,8 @@ import {
   validatePdfMetadata,
   validatePdfPageCount,
 } from "@/lib/file-validation";
+import { normalizePdfPageText } from "@/tools/pdf-text-extractor/logic";
+import { wrapTextToWidth } from "@/tools/text-to-pdf/logic";
 type Locale = "en" | "tr";
 type Props = { slug: "pdf-text-extractor" | "text-to-pdf"; locale: Locale };
 const words = {
@@ -102,17 +104,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
         for (let i = 1; i <= pdf.numPages; i++) {
           const page = await pdf.getPage(i);
           const content = await page.getTextContent();
-          result.push(
-            content.items
-              .filter(
-                (item): item is typeof item & { str: string } =>
-                  "str" in item && typeof item.str === "string",
-              )
-              .map((item) => item.str)
-              .join(" ")
-              .replace(/\s+/g, " ")
-              .trim(),
-          );
+          result.push(normalizePdfPageText(content.items));
           page.cleanup();
         }
       } finally {
@@ -161,34 +153,33 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
       const maxWidth = pageWidth - pad * 2;
       const lines = text.replace(/\r\n?/g, "\n").split("\n");
       for (const raw of lines) {
-        const words = raw.split(/\s+/);
-        let line = "";
-        for (const word of words) {
-          const candidate = line ? line + " " + word : word;
+        const wrappedLines = wrapTextToWidth(raw, maxWidth, (candidate) => {
           const font = sets[0].has(Array.from(candidate)[0]?.codePointAt(0) ?? 0)
             ? fonts[0]
             : fonts[1];
-          if (line && font.widthOfTextAtSize(candidate, fontSize) > maxWidth) {
-            if (y < pad + fontSize) {
-              page = pdf.addPage([pageWidth, pageHeight]);
-              y = pageHeight - pad;
-            }
-            page.drawText(line, { x: pad, y, size: fontSize, font });
-            y -= fontSize * 1.55;
-            line = word;
-          } else line = candidate;
+          return font.widthOfTextAtSize(candidate, fontSize);
+        });
+
+        if (wrappedLines.length === 0) {
+          if (y < pad + fontSize) {
+            page = pdf.addPage([pageWidth, pageHeight]);
+            y = pageHeight - pad;
+          }
+          y -= fontSize * 1.55;
+          continue;
         }
-        if (y < pad + fontSize) {
-          page = pdf.addPage([pageWidth, pageHeight]);
-          y = pageHeight - pad;
-        }
-        if (line) {
+
+        for (const line of wrappedLines) {
+          if (y < pad + fontSize) {
+            page = pdf.addPage([pageWidth, pageHeight]);
+            y = pageHeight - pad;
+          }
           const font = Array.from(line).every((c) => sets[0].has(c.codePointAt(0) ?? 0))
             ? fonts[0]
             : fonts[1];
           page.drawText(line, { x: pad, y, size: fontSize, font });
+          y -= fontSize * 1.55;
         }
-        y -= fontSize * 1.55;
       }
       if (pdf.getPageCount() > FILE_LIMITS.pdfPages) throw Error("page-limit");
       const bytes = await pdf.save();
