@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { findBestImageEncoding } from "./logic.ts";
 
 test("finds a JPEG encoding at or below the target size", async () => {
-  const progress: number[] = [];
+  const progress = [];
   const result = await findBestImageEncoding({
     targetBytes: 600,
     mime: "image/jpeg",
@@ -20,7 +20,7 @@ test("finds a JPEG encoding at or below the target size", async () => {
 });
 
 test("reduces PNG dimensions until the target size is reached", async () => {
-  const calls: Array<{ scale: number; quality: number; mime: string }> = [];
+  const calls = [];
   const result = await findBestImageEncoding({
     targetBytes: 600,
     mime: "image/png",
@@ -41,7 +41,7 @@ test("reduces PNG dimensions until the target size is reached", async () => {
 });
 
 test("returns the smallest fallback when the target cannot be reached", async () => {
-  const calls: Array<{ scale: number; quality: number }> = [];
+  const calls = [];
   const result = await findBestImageEncoding({
     targetBytes: 100,
     mime: "image/jpeg",
