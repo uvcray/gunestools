@@ -29,121 +29,39 @@ const copy = {
     changed: "Changed lines are highlighted below.",
     diffLimit: "Comparison is limited to 200,000 characters in total and 1,000 lines per input.",
     empty: "Your result will appear here.",
-    slugHint: "Use the result in page URLs, filenames or content management systems.",
-    find: "Find",
-    replaceWith: "Replace with",
-    ascending: "A to Z",
-    descending: "Z to A",
-    charactersMode: "Characters",
-    wordsMode: "Words",
-    linesMode: "Lines",
-  },
-  tr: {
-    input: "GiriÅŸ metni",
-    output: "SonuÃ§",
-    placeholder: "Metnini buraya yaz veya yapÄ±ÅŸtÄ±râ€¦",
-    second: "Ä°kinci metin",
-    secondPlaceholder: "KarÅŸÄ±laÅŸtÄ±rmak istediÄŸin metni yapÄ±ÅŸtÄ±râ€¦",
-    copy: "Sonucu kopyala",
-    copied: "KopyalandÄ±",
-    clear: "Temizle",
-    words: "Kelime",
-    characters: "Karakter",
-    charactersNoSpaces: "Karakter (boÅŸluksuz)",
-    sentences: "CÃ¼mle",
-    paragraphs: "Paragraf",
-    upper: "BÃœYÃœK HARF",
-    lower: "kÃ¼Ã§Ã¼k harf",
-    title: "BaÅŸlÄ±k BiÃ§imi",
-    sentence: "CÃ¼mle biÃ§imi",
-    changed: "DeÄŸiÅŸen satÄ±rlar aÅŸaÄŸÄ±da vurgulanÄ±r.",
-    diffLimit: "KarÅŸÄ±laÅŸtÄ±rma toplam 200.000 karakter ve her girdi iÃ§in 1.000 satÄ±rla sÄ±nÄ±rlÄ±dÄ±r.",
-    empty: "SonuÃ§ burada gÃ¶rÃ¼necek.",
-    slugHint: "Sonucu sayfa URL'lerinde, dosya adlarÄ±nda veya iÃ§erik yÃ¶netim sistemlerinde kullan.",
-    find: "Aranacak metin",
-    replaceWith: "Yeni metin",
-    ascending: "A'dan Z'ye",
-    descending: "Z'den A'ya",
-    charactersMode: "Karakterler",
-    wordsMode: "Kelimeler",
-    linesMode: "SatÄ±rlar",
-  },
-};
-function makeSlug(value: string, locale: "en" | "tr") {
-  const language = locale === "tr" ? "tr-TR" : "en-US";
-  const lowered = value.toLocaleLowerCase(language);
-  const transliterated = lowered;
-  return transliterated
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .replace(/Ä±/g, "i")
-    .replace(/ÄŸ/g, "g")
-    .replace(/Ã¼/g, "u")
-    .replace(/ÅŸ/g, "s")
-    .replace(/Ã¶/g, "o")
-    .replace(/Ã§/g, "c")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-export function TextToolWorkspace({ slug, locale }: Props) {
-  const t = copy[locale];
-  const language = locale === "tr" ? "tr-TR" : "en-US";
-  const [value, setValue] = useState("");
-  const [second, setSecond] = useState("");
-  const [mode, setMode] = useState<CaseMode>("upper");
-  const [copied, setCopied] = useState(false);
-  const [findText, setFindText] = useState("");
-  const [replaceText, setReplaceText] = useState("");
-  const [descending, setDescending] = useState(false);
-  const [reverseMode, setReverseMode] = useState<"characters" | "words" | "lines">("characters");
-  const [diff, setDiff] = useState<DiffRow[]>([]);
-  const diffWorkerRef = useRef<Worker | null>(null);
-  const diffRequestRef = useRef(0);
-  const diffLimitExceeded = slug === "text-diff" && !validateDiffInput(value, second).ok;
-  const stats = useMemo(() => countTextStats(value), [value]);
-  const result = useMemo(() => {
-    if (slug === "case-converter") return convertCase(value, mode, locale);
-    if (slug === "remove-extra-spaces")
-      return value
-        .split("\n")
-        .map((line) => line.replace(/[\t ]+/g, " ").trim())
-        .join("\n")
-        .replace(/\n{3,}/g, "\n\n");
-    if (slug === "duplicate-line-remover") {
-      const seen = new Set<string>();
-      return value
-        .split("\n")
-        .filter((line) => {
-          const key = line.trim();
-          if (!key || seen.has(key)) return false;
-          seen.add(key);
-          return true;
-        })
-        .join("\n");
-    }
-    if (slug === "slug-generator") return makeSlug(value, locale);
-    if (slug === "find-replace") return findText ? value.split(findText).join(replaceText) : value;
-    if (slug === "line-sorter")
-      return value
-        .split("\n")
-        .sort((a, b) => a.localeCompare(b, locale, { sensitivity: "base" }) * (descending ? -1 : 1))
-        .join("\n");
-    if (slug === "text-reverser") {
-      if (reverseMode === "words") return value.split(/(\s+)/).filter(Boolean).reverse().join("");
-      if (reverseMode === "lines") return value.split("\n").reverse().join("\n");
-      return Array.from(value).reverse().join("");
-    }
-    return value;
-  }, [slug, value, mode, locale, findText, replaceText, descending, reverseMode]);
-  useEffect(() => {
-    if (slug !== "text-diff") return;
-    const worker = new Worker(new URL("../workers/text-diff.worker.ts", import.meta.url), {
-      type: "module",
-    });
+    slug©½‘”è€‰]½É‘Ìˆ°(€€€±¥¹•Í5½‘”è€‰1¥¹•Ìˆ°(€ô°(€ÑÈèì(€€€¥¹ÁÕĞè€‰¥É§|µ•Ñ¹¤ˆ°(€€€½ÕÑÁÕĞè€‰M½¹×œˆ°(€€€Á±…•¡½±‘•Èè€‰5•Ñ¹¥¹¤‰ÕÉ…å„å…èÙ•å„å…ÃÇ}ÓÅËŠ˜ˆ°(€€€Í•½¹è€‹Á­¥¹¤µ•Ñ¥¸ˆ°(€€€Í•½¹‘A±…•¡½±‘•Èè€‰-…ËÅ±‡}ÓÅÉµ…¬¥ÍÑ•‘§}¥¸µ•Ñ¹¤å…ÃÇ}ÓÅËŠ˜ˆ°(€€€½Áäè€‰M½¹ÕÔ­½Áå…±„ˆ°(€€€½Á¥•è€‰-½Áå…±…¹“Äˆ°(€€€±•…Èè€‰Q•µ¥é±”ˆ°(€€€İ½É‘Ìè€‰-•±¥µ”ˆ°(€€€¡…É…Ñ•ÉÌè€‰-…É…­Ñ•Èˆ°(€€€¡…É…Ñ•ÉÍ9½MÁ…•Ìè€‰-…É…­Ñ•È€¡‰¿}±Õ­ÍÕè¤ˆ°(€€€Í•¹Ñ•¹•Ìè€‰ñµ±”ˆ°(€€€Á…É…É…Á¡Ìè€‰A…É…É…˜ˆ°(€€€ÕÁÁ•Èè€‰qgq,!Iˆ°(€€€±½İ•Èè€‰¯óŸñ¬¡…É˜ˆ°(€€€Ñ¥Ñ±”è€‰	‡}³Å¬	§¥µ¤ˆ°(€€€Í•¹Ñ•¹”è€‰ñµ±”‰§¥µ¤ˆ°(€€€¡…¹•è€‰—}§}•¸Í…ÓÅÉ±…È‡}‡Å‘„ÙÕÉÕ±…»ÅÈ¸ˆ°(€€€‘¥™™1¥µ¥Ğè€‰-…ËÅ±‡}ÓÅÉµ„Ñ½Á±…´€ÈÀÀ¸ÀÀÀ­…É…­Ñ•ÈÙ”¡•È¥É‘¤§¥¸€Ä¸ÀÀÀÍ…ÓÅÉ±„ÏÅ»ÅÉ³Å“ÅÈ¸ˆ°(€€€•µÁÑäè€‰M½¹×œ‰ÕÉ…‘„ŸÙËñ¹••¬¸ˆ°(€€€Í±Õ!¥¹Ğè€‰M½¹ÕÔÍ…å™„UI0±•É¥¹‘”°‘½Íå„…‘±…ËÅ¹‘„Ù•å„§•É¥¬çÙ¹•Ñ¥´Í¥ÍÑ•µ±•É¥¹‘”­Õ±±…¸¸ˆ°(€€€™¥¹è€‰É…¹……¬µ•Ñ¥¸ˆ°(€€€É•Á±…•]¥Ñ è€‰e•¹¤µ•Ñ¥¸ˆ°(€€€…Í•¹‘¥¹œè€‰‘…¸hå”ˆ°(€€€‘•Í•¹‘¥¹œè€‰h‘•¸å„ˆ°(€€€¡…É…Ñ•ÉÍ5½‘”è€‰-…É…­Ñ•É±•Èˆ°(€€€İ½É‘Í5½‘”è€‰-•±¥µ•±•Èˆ°(€€€±¥¹•Í5½‘”è€‰M†¢G&ç6Æ—FW&FV@¢ææ÷&ÖÆ—¦R‚$äd´B"¢ç&WÆ6R‚õÇ´×ÒöwRÂ""¢ç&WÆ6R‚üKörÂ&’"¢ç&WÆ6R‚üIòörÂ&r"¢ç&WÆ6R‚ü;ÂörÂ'R"¢ç&WÆ6R‚üYòörÂ'2"¢ç&WÆ6R‚ü;börÂ&ò"¢ç&WÆ6R‚ü:rörÂ&2"¢ç&WÆ6R‚õµæ×£Ó•Ò²örÂ"Ò"¢ç&WÆ6R‚õâÒ·ÂÒ²BörÂ""“°§Ğ¦W‡÷'BgVæ7F–öâFW‡EFööÅv÷&·76R‡²6ÇVrÂÆö6ÆRÓ¢&÷2’°¢6öç7BBÒ6÷•¶Æö6ÆUÓ°¢6öç7BÆæwVvRÒÆö6ÆRÓÓÒ'G""ò'G"ÕE""¢&VâÕU2#°¢6öç7B·fÇVRÂ6WEfÇVUÒÒW6U7FFR‚""“°¢6öç7B·6V6öæBÂ6WE6V6öæEÒÒW6U7FFR‚""“°¢6öç7B¶ÖöFRÂ6WDÖöFUÒÒW6U7FFSÄ66TÖöFSâ‚'WW""“°¢6öç7B¶6÷–VBÂ6WD6÷–VEÒÒW6U7FFR†fÇ6R“°¢6öç7B¶f–æEFW‡BÂ6WDf–æEFW‡EÒÒW6U7FFR‚""“°¢6öç7B·&WÆ6UFW‡BÂ6WE&WÆ6UFW‡EÒÒW6U7FFR‚""“°¢6öç7B¶FW66VæF–ærÂ6WDFW66VæF–æuÒÒW6U7FFR†fÇ6R“°¢6öç7B·&WfW'6TÖöFRÂ6WE&WfW'6TÖöFUÒÒW6U7FFSÂ&6†&7FW'2"Â'v÷&G2"Â&Æ–æW2#â‚&6†&7FW'2"“°¢6öç7B¶F–fbÂ6WDF–feÒÒW6U7FFSÄF–fe&÷uµÓâ…µÒ“°¢6öç7BF–fev÷&¶W%&VbÒW6U&VcÅv÷&¶W"ÂçVÆÃâ†çVÆÂ“°¢6öç7BF–fe&WVW7E&VbÒW6U&Vbƒ“°¢6öç7BF–fdÆ–Ö—DW†6VVFVBÒ6ÇVrÓÓÒ'FW‡BÖF–fb"bbfÆ–FFTF–fd–çWB‡fÇVRÂ6V6öæB’æö³°¢6öç7B7FG2ÒW6TÖVÖò‚‚’
+ˆ›X\
+
+[™JHOˆ[™Kœ™\XÙJÖ×JËÙËˆŠKš[J
+JBˆš›Ú[Š—ˆŠBˆœ™\XÙJ×ÌËKÙË——ˆŠNÂˆYˆ
+ÛYÈOOH™\XØ]K[[™K\™[[İ™\ˆŠHÂˆÛÛœİÙY[ˆH™]ÈÙ]İš[™ÏŠ
+NÂˆ™]\›ˆ˜[YBˆœÜ]
+—ˆŠBˆ™š[\Š
+[™JHOˆÂˆÛÛœİÙ^HH[™Kš[J
+NÂˆYˆ
+ZÙ^HÙY[‹š\ÊÙ^JJH™]\›ˆ˜[ÙNÂˆÙY[‹˜Y
+Ù^JNÂˆ™]\›ˆYNÂˆJBˆš›Ú[Š—ˆŠNÂˆBˆYˆ
+ÛYÈOOHœÛYËYÙ[™\˜]ÜˆŠH™]\›ˆXZÙTÛYÊ˜[YKØØ[JNÂˆYˆ
+ÛYÈOOH™š[™\™\XÙHŠH™]\›ˆš[™^È˜[YKœÜ]
+š[™^
+Kš›Ú[Š™\XÙU^
+Hˆ˜[YNÂˆYˆ
+ÛYÈOOH›[™K\ÛÜ\ˆŠBˆ™]\›ˆ˜[YBˆœÜ]
+—ˆŠBˆœÛÜ
+
+KŠHOˆK›ØØ[PÛÛ\\™J‹ØØ[KÈÙ[œÚ]]š]Nˆ˜˜\ÙHˆJH
+ˆ
+\ØÙ[™[™ÈÈLHˆJJBˆš›Ú[Š—ˆŠNÂˆYˆ
+ÛYÈOOH^\™]™\œÙ\ˆŠHÂˆYˆ
+™]™\œÙS[ÙHOOHÛÜ™ÈŠH™]\›ˆ˜[YKœÜ]
+ÊÊÊKÊK™š[\Š›ÛÛX[ŠKœ™]™\œÙJ
+Kš›Ú[ŠˆŠNÂˆYˆ
+™]™\œÙS[ÙHOOH›[™\ÈŠH™]\›ˆ˜[YKœÜ]
+—ˆŠKœ™]™\œÙJ
+Kš›Ú[Š—ˆŠNÂˆ™]\›ˆ\œ˜^K™œ›ÛJ˜[YJKœ™]™\œÙJ
+Kš›Ú[ŠˆŠNÂˆBˆ™]\›ˆ˜[YNÂˆKÜÛYË˜[YK[ÙKØØ[K*  });
     diffWorkerRef.current = worker;
-    worker.onmessage = (
-      event: MessageEvent<{ id: number; rows?: DiffRow[]; error?: boolean }>,
-    ) => {
+    worker.onmessage = (event: MessageEvent<{ id: number; rows?: DiffRow[]; error?: boolean }>) => {
       if (event.data.id !== diffRequestRef.current) return;
       setDiff(event.data.rows ?? []);
     };
@@ -176,135 +94,17 @@ export function TextToolWorkspace({ slug, locale }: Props) {
   };
   return (
     <div className="workspace-card">
-      <div className="workspace-heading">
-        <div>
-          <span className="workspace-label">{t.input}</span>
-          <p>{slug === "text-diff" ? t.changed : t.placeholder}</p>
-        </div>
-        <button
-          type="button"
-          className="text-button"
-          onClick={() => {
-            setValue("");
-            setSecond("");
-            setFindText("");
-            setReplaceText("");
-          }}
-        >
-          <RotateCcw size={14} />
-          {t.clear}
-        </button>
-      </div>
-      <label className="sr-only" htmlFor="primary-text">
-        {t.input}
-      </label>
-      <textarea
-        id="primary-text"
-        className="tool-textarea"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-        placeholder={t.placeholder}
-        spellCheck={false}
-      />
-      {slug === "text-diff" ? (
-        <>
-          <div className="workspace-heading second-heading">
-            <span className="workspace-label">{t.second}</span>
-          </div>
-          <label className="sr-only" htmlFor="secondary-text">
-            {t.second}
-          </label>
-          <textarea
-            id="secondary-text"
-            className="tool-textarea"
-            value={second}
-            onChange={(event) => setSecond(event.target.value)}
-            placeholder={t.secondPlaceholder}
-            spellCheck={false}
-          />
-          {diffLimitExceeded ? (
-            <p className="tool-hint" role="alert">
-              {t.diffLimit}
-            </p>
-          ) : null}
-          <div className="diff-result">
-            {diff.map((row, index) => (
-              <div className={`diff-row diff-${row.kind}`} key={index}>
-                <span>{row.kind === "added" ? "+" : row.kind === "removed" ? "âˆ’" : " "}</span>
-                <code>{row.text || " "}</code>
-              </div>
-            ))}
-          </div>
-        </>
-      ) : null}
-      {slug === "word-counter" ? (
-        <div className="stats-grid">
-          {[
-            [t.words, stats.words],
-            [t.characters, stats.chars],
-            [t.charactersNoSpaces, stats.noSpaces],
-            [t.sentences, stats.sentences],
-            [t.paragraphs, stats.paragraphs],
-          ].map(([label, count]) => (
-            <div className="stat-box" key={label}>
-              <strong>{count}</strong>
-              <span>{label}</span>
-            </div>
-          ))}
-        </div>
-      ) : null}
-      {slug === "case-converter" ? (
-        <div className="mode-row">
-          {(["upper", "lower", "title", "sentence"] as const).map((item) => (
-            <button
-              type="button"
-              key={item}
-              className={mode === item ? "mode-button active" : "mode-button"}
-              onClick={() => setMode(item)}
-            >
-              {t[item]}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      {slug === "find-replace" ? (
-        <div className="calc-fields text-transform-fields">
-          <label className="calc-field">
-            <span>{t.find}</span>
-            <input value={findText} onChange={(event) => setFindText(event.target.value)} />
-          </label>
-          <label className="calc-field">
-            <span>{t.replaceWith}</span>
-            <input value={replaceText} onChange={(event) => setReplaceText(event.target.value)} />
-          </label>
-        </div>
-      ) : null}
-      {slug === "line-sorter" ? (
-        <div className="mode-row">
-          <button
-            type="button"
-            className={!descending ? "mode-button active" : "mode-button"}
-            onClick={() => setDescending(false)}
-          >
-            {t.ascending}
-          </button>
-          <button
-            type="button"
-            className={descending ? "mode-button active" : "mode-button"}
-            onClick={() => setDescending(true)}
-          >
-            {t.descending}
-          </button>
-        </div>
-      ) : null}
-      {slug === "text-reverser" ? (
-        <div className="mode-row">
-          {(["characters", "words", "lines"] as const).map((item) => (
-            <button
-              type="button"
-              key={item}
-              className={reverseMode === item ? "mode-button active" : "mode-button"}
-              onClick={() => setReverseMode(item)}
+      <div className=¨€€€±…ÍÍ9…µ”ô‰Ñ•áĞµ‰ÕÑÑ½¸ˆ(€€€€€€€€€½¹±¥¬õì ¤€ôøì(€€€€€€€€€€€Í•ÑY…±Õ” ˆˆ¤ì(€€€€€€€€€€€Í•ÑM•½¹ ˆˆ¤ì(€€€€€€€€€€€Í•Ñ¥¹‘Q•áĞ ˆˆ¤ì(€€€€€€€€€€€Í•ÑI•Á±…•Q•áĞ ˆˆ¤ì(€€€€€€€€€õô(€€€€€€€€ø(€€€€€€€€€€ñI½Ñ…Ñ•ÜÍ¥é”õìÄÑô€¼ø(€€€€€€€€€íĞ¹±•…Éô(€€€€€€€€ğ½‰ÕÑÑ½¸ø(€€€€€€ğ½‘¥Øø(€€€€€€ñ±…‰•°±…ÍÍ9…µ”ô‰ÍÈµ½¹±äˆ¡Ñµ±½Èô‰ÁÉ¥µ…ÉäµÑ•áĞˆø(€€€€€€€íĞ¹¥¹ÁÕÑô(€€€€€€ğ½±…‰•°ø(€€€€€€ñÑ•áÑ…É•„(€€€€€€€¥ô‰ÁÉ¥µ…ÉäµÑ•áĞˆ(€€€€€€€±…ÍÍ9…µ”ô‰Ñ½½°µÑ•áÑ…É•„ˆ(€€€€€€€Ù…±Õ”õíÙ…±Õ•ô(€€€€€€€½¹¡…¹”õì¡•Ù•¹Ğ¤€ôøÍ•ÑY…±Õ”¡•Ù•¹Ğ¹Ñ…É•Ğ¹Ù…±Õ”¥ô(€€€€€€€Á±…•¡½±‘•ÈõíĞ¹Á±…•¡½±‘•Éô(€€€€€€€ÍÁ•±±¡•¬õí™…±Í•ô(€€€€€€¼ø(€€€€€íÍ±Õœ€ôôô€‰Ñ•áĞµ‘¥™˜ˆ€ü€ (€€€€€€€€ğø(€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰İ½É­ÍÁ…”µ¡•…‘¥¹œÍ•½¹µ¡•…‘¥¹œˆø(€€€€€€€€€€€€ñÍÁ…¸±…ÍÍ9…µ”ô‰İ½É­ÍÁ…”µ±…‰•°ˆùíĞ¹Í•½¹‘ôğ½ÍÁ…¸ø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€ñ±…‰•°±…ÍÍ9…µ”ô‰ÍÈµ½¹±äˆ¡Ñµ±½Èô‰Í•½¹‘…ÉäµÑ•áĞˆø(€€€€€€€€€€€íĞ¹Í•½¹‘ô(€€€€€€€€€€ğ½±…‰•°ø(€€€€€€€€€€ñÑ•áÑ…É•„(€€€€€€€€€€€¥ô‰Í•½¹‘…ÉäµÑ•áĞˆ(€€€€€€€€€€€±…ÍÍ9…µ”ô‰Ñ½½°µÑ•áÑ…É•„ˆ(€€€€€€€€€€€Ù…±Õ”õíÍ•½¹‘ô(€€€€€€€€€€€½¹¡…¹”õì¡•Ù•¹Ğ¤€ôøÍ•ÑM•½¹¡•Ù•¹Ğ¹Ñ…É•Ğ¹Ù…±Õ”¥ô(€€€€€€€€€€€Á±…•¡½±‘•ÈõíĞ¹Í•½¹‘A±…•¡½±‘•Éô(€€€€€€€€€€€‚¢¶F–fbæÖ‚‡&÷rÂ–æFW‚’Óâ€¢ÆF—b6Æ74æÖS×¶F–fb×&÷rF–fbÒG·&÷ræ¶–æGÖÒ¶W“×¶–æFW‡Óà¢Ç7ãç·&÷ræ¶–æBÓÓÒ&FFVB"ò"²"¢&÷ræ¶–æBÓÓÒ'&VÖ÷fVB"ò.(‰""¢"'ÓÂ÷7ãà¢Æ6öFSç·&÷rçFW‡BÇÂ"'ÓÂö6öFSà¢ÂöF—cà¢’—Ğ¢ÂöF—cà¢Âóà¢’¢çVÆÇĞ¢·6ÇVrÓÓÒ'v÷&BÖ6÷VçFW""ò€¢ÆF—b6Æ74æÖSÒ'7FG2Öw&–B#à¢µ°¢·Bçv÷&G2Â7FG2çv÷&G5ÒÀ¢·Bæ6†&7FW'2Â7FG2æ6†'5ÒÀ¢·Bæ6†&7FW'4æõ76W2Â7FG2ææõ76W5ÒÀ¢·Bç6VçFVæ6W2Â7FG2ç6VçFVæ6W5ÒÀ¢·Bç&w&‡2Â7FG2ç&w&‡5ÒÀ¢ÒæÖ‚…¶Æ&VÂÂ6÷VçEÒ’Óâ€¢ÆF—b6Æ74æÖSÒ'7FBÖ&÷‚"¶W“×¶Æ&VÇÓà¢Ç7G&öæsç¶6÷VçGÓÂ÷7G&öæsà¢Ç7ãç¶Æ&VÇÓÂ÷7ãà¢ÂöF—cà¢’—Ğ¢ÂöF—cà¢’¢çVÆÇĞ¢·6ÇVrÓÓÒ&66RÖ6öçfW'FW""ò€¢ÆF—b6Æ74æÖSÒ&ÖöFR×&÷r#à¢²…²'WW""Â&Æ÷vW""Â'F—FÆR"Â'6VçFVæ6R%Ò26öç7B’æÖ‚†—FVÒ’Óâ€¢Æ'WGFöà¢G—SÒ&'WGFöâ ¢¶W“×¶—FV×Ğ¢6Æ74æÖS×¶ÖöFRÓÓÒ—FZ‚ˆ]ˆÛ\ÜÓ˜[YOH˜Ø[ËYšY[È^]˜[œÙ›Ü›KYšY[È‚ˆX™[Û\ÜÓ˜[YOH˜Ø[ËYšY[‚ˆÜ[İ™š[™OÜÜ[‚ˆ[œ]˜[YO^Ùš[™^HÛÚ[™ÙO^Ê]™[
+HOˆÙ]š[™^
+]™[\™Ù]˜[YJ_HÏ‚ˆÛX™[‚ˆX™[Û\ÜÓ˜[YOH˜Ø[ËYšY[‚ˆÜ[İœ™\XÙUÚ]OÜÜ[‚ˆ[œ]˜[YO^Ü™\XÙU^HÛÚ[™ÙO^Ê]™[
+HOˆÙ]™\XÙU^
+]™[\™Ù]˜[YJ_HÏ‚ˆÛX™[‚ˆÙ]‚ˆ
+Hˆ[BˆÜÛYÈOOH›[™K\ÛÜ\ˆˆÈ
+ˆ]ˆÛ\ÜÓ˜[YOH›[ÙK\›İÈ‚ˆ]Û‚ˆ\OH˜]Ûˆ‚ˆÛ\ÜÓ˜[YO^ÈY\ØÙ[™[™ÈÈ›[ÙKX]ÛˆXİ]™Hˆˆ›[ÙKX]ÛˆŸBˆÛÛXÚÏ^Ê
+HOˆÙ]\ØÙ[™[™Ê˜[ÙJ_Bˆ‚ˆİ˜\ØÙ[™[™ßBˆØ]Û‚ˆ]Û‚ˆ\OH˜]Ûˆ‚ˆÛ\ÜÓ˜[YO^Ù\ØÙ[™[™ÈÈ›[ÙKX]ÛˆXİ]™Hˆˆ›[ÙKX]ÛˆŸBˆÛÛXÚÏ^Ê
+HOˆÙ]\ØÙ[™[™ÊYJ_Bˆ‚ˆİ™\ØÙ[™[™ßBˆØ]Û‚ˆÙ]‚ˆ
+Hˆ[BˆÜÛYÈOOH^\™]™\œÙ\ˆˆÈ
+ˆ]ˆÛ\ÜÓ˜[YOH›[ÙK\›İÈ‚ˆÊÈ˜Ú\˜Xİ\œêck={() => setReverseMode(item)}
             >
               {t[`${item}Mode`]}
             </button>
