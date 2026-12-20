@@ -1,9 +1,8 @@
 export type ImageEncodingStatus = "done" | "small" | "cancelled";
 
-export type ImageEncodingResult = {
-  blob: Blob | null;
-  status: ImageEncodingStatus;
-};
+export type ImageEncodingResult =
+  | { blob: null; status: "cancelled" }
+  | { blob: Blob; status: "done" | "small" };
 
 type FindBestImageEncodingOptions = {
   targetBytes: number;
