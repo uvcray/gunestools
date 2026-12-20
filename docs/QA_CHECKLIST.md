@@ -13,6 +13,14 @@ This checklist records real browser verification. A checked item means the workf
 - [ ] No user file or tool input is sent to an application API.
 - [ ] Desktop Chromium, Android Chrome and iOS Safari are checked.
 
+## Automated accessibility coverage
+
+The current automated axe checks cover the Turkish homepage, English homepage, tool directory and Image Compressor in light and dark themes. The configured axe rule tags cover WCAG 2.0 and WCAG 2.1 Level A and AA. Keyboard search and reduced-motion checks are also present.
+
+Browser coverage is not identical: Chromium and Firefox run the axe and keyboard-search tests; WebKit currently runs the reduced-motion test only. See [ACCESSIBILITY.md](./ACCESSIBILITY.md) for the exact project matrix and limitations.
+
+These automated checks do not complete the manual keyboard, screen-reader, physical-device or full-tool verification items below. Leave those items unchecked until they have actually been performed.
+
 ## PDF & Documents (9)
 
 | Tool | Scenario | Expected result | Status |

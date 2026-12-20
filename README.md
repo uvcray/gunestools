@@ -49,13 +49,22 @@ npm run dev
 Quality checks:
 
 ```bash
+npm audit --audit-level=high
 npm run test
 npm run i18n:check
 npm run security:audit
 npm run typecheck
 npm run lint
+npm run format:check
 npm run build
 npm run smoke:static
+```
+
+End-to-end browser tests are run with Playwright after building the static site:
+
+```bash
+npx playwright install chromium firefox webkit
+npm run test:e2e
 ```
 
 Manual browser testing is tracked in [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md). CI success does not replace real-file browser verification.
@@ -85,11 +94,13 @@ Manual browser testing is tracked in [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md
 - `docs/ARCHITECTURE.md`: technical architecture
 - `docs/ROADMAP.md`: implementation priorities
 - `docs/QA_CHECKLIST.md`: manual test scenarios and release sign-off
+- `docs/TESTING.md`: unit, E2E and CI test instructions
+- `docs/ACCESSIBILITY.md`: automated accessibility coverage, browser matrix and manual review
+- `SECURITY.md`: vulnerability reporting and security-check scope
 
 ## Brand and domain
 
 The public brand used in the application is **Raykit**. Verify domain ownership, trademark availability and legal requirements before broader commercial use.
-
 
 ## Canonical domain
 
