@@ -167,6 +167,7 @@ async function createOffscreenEncoder(file: Blob): Promise<OffscreenEncoder | nu
     { resolve: (value: ImageWorkerResponse) => void; reject: (error: Error) => void }
   >();
 
+  let failed = false;
   worker.onmessage = (event: MessageEvent<ImageWorkerResponse>) => {
     const response = event.data;
     const request = pending.get(response.id);
@@ -176,12 +177,18 @@ async function createOffscreenEncoder(file: Blob): Promise<OffscreenEncoder | nu
     else request.resolve(response);
   };
   worker.onerror = () => {
+    failed = true;
     pending.forEach(({ reject }) => reject(new Error("image-worker-failed")));
     pending.clear();
+    worker.terminate();
   };
 
   const send = (message: Omit<ImageWorkerRequest, "id">) =>
     new Promise<ImageWorkerResponse>((resolve, reject) => {
+      if (failed) {
+        reject(new Error("image-worker-failed"));
+        return;
+      }
       const id = ++requestId;
       pending.set(id, { resolve, reject });
       worker.postMessage({ ...message, id } as ImageWorkerRequest);
