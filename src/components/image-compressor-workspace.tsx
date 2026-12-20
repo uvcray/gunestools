@@ -133,7 +133,6 @@ async function encode(bitmap: ImageBitmap, scale: number, quality: number, mime:
   }
 }
 
-
 type ImageWorkerResponse =
   | { id: number; type: "ready" | "closed" }
   | { id: number; type: "encoded"; blob: Blob }
