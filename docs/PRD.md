@@ -85,7 +85,6 @@ Percentage, discount, VAT and tip calculations share one tabbed workspace. Valid
 ## 6. Known product limitations
 
 - PDF text extraction does not perform OCR.
-- Plain-text PDF generation does not preserve rich formatting from office documents.
 - PDF compression only recompresses eligible embedded images.
 - HEIC decoding uses a dedicated browser-side decoder loaded only when needed.
 - QR live scanning depends on browser support for the Barcode Detection API.
