@@ -485,11 +485,11 @@ test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({
     return memory?.usedJSHeapSize ?? null;
   });
   const started = Date.now();
-  await page.getByRole("button", { name: "Dönüştür ve temizle" }).click();
-  await expect(page.getByRole("status")).toContainText("JPG oluşturuldu.", {
+  await page.getByRole("button", { name: "Görseli dönüştür" }).click();
+  await expect(page.getByRole("status")).toContainText("Görselin hazır.", {
     timeout: 60_000,
   });
-  const output = page.locator('img[alt="Cleaned JPG preview"]');
+  const output = page.locator('img[alt="İşlenmiş sonuç"]');
   await expect(output).toBeVisible({ timeout: 30_000 });
   await expect(output).toHaveJSProperty("naturalWidth", width);
   await expect(output).toHaveJSProperty("naturalHeight", height);
@@ -521,7 +521,7 @@ test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({
   expect(heartbeatTicks).toBeGreaterThan(0);
 });
 
-test("[perf] HEIC to JPG conversion of a tiled 12 MP image", async ({ page }, testInfo) => {
+test("[perf] Image Converter HEIC input decoding and conversion", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
   test.skip(
     testInfo.project.name !== "chromium",
@@ -535,7 +535,7 @@ test("[perf] HEIC to JPG conversion of a tiled 12 MP image", async ({ page }, te
     "ed14b6e639fc61ce19b933163579ea23f226aa2f0a78cb757753628bcee0e55e",
   );
 
-  await page.goto("/tr/images/heic-to-jpg");
+  await page.goto("/tr/images/image-converter");
   await page.locator('input[type="file"]').setInputFiles({
     name: "grid-12mp-512px-tiles.HEIC",
     mimeType: "image/heic",
@@ -551,11 +551,11 @@ test("[perf] HEIC to JPG conversion of a tiled 12 MP image", async ({ page }, te
     return memory?.usedJSHeapSize ?? null;
   });
   const started = Date.now();
-  await page.getByRole("button", { name: "Dönüştür ve temizle" }).click();
-  await expect(page.getByRole("status")).toContainText("JPG oluşturuldu.", {
+  await page.getByRole("button", { name: "Görseli dönüştür" }).click();
+  await expect(page.getByRole("status")).toContainText("Görselin hazır.", {
     timeout: 60_000,
   });
-  const output = page.locator('img[alt="Cleaned JPG preview"]');
+  const output = page.locator('img[alt="İşlenmiş sonuç"]');
   await expect(output).toBeVisible({ timeout: 30_000 });
   await expect(output).toHaveJSProperty("naturalWidth", 4032);
   await expect(output).toHaveJSProperty("naturalHeight", 3024);
@@ -572,7 +572,7 @@ test("[perf] HEIC to JPG conversion of a tiled 12 MP image", async ({ page }, te
 
   console.log(
     JSON.stringify({
-      benchmark: "heic-to-jpg",
+      benchmark: "image-converter-heic",
       width: 4032,
       height: 3024,
       inputBytes: input.length,
