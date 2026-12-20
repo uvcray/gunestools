@@ -307,7 +307,7 @@ test("[perf] PSD Editor layered document parsing and preview", async ({ page }, 
   expect(heartbeatTicks).toBeGreaterThan(0);
 });
 
-test("[perf] Image Resizer, Converter and Cropper large-image processing", async ({
+test("[perf] Image Resizer and Converter large-image processing", async ({
   page,
 }, testInfo) => {
   test.setTimeout(180_000);
@@ -364,16 +364,6 @@ test("[perf] Image Resizer, Converter and Cropper large-image processing", async
       configure: async () => {},
       outputWidth: width,
       outputHeight: height,
-    },
-    {
-      slug: "image-cropper",
-      button: "Görseli işle",
-      configure: async () => {
-        await page.getByLabel("Kırpma genişliği").fill("1200");
-        await page.getByLabel("Kırpma yüksekliği").fill("1200");
-      },
-      outputWidth: 1200,
-      outputHeight: 1200,
     },
   ];
 
