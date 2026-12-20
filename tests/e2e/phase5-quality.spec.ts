@@ -11,6 +11,7 @@ const accessibilityPages = [
 for (const route of accessibilityPages) {
   for (const theme of ["light", "dark"] as const) {
     test(`[a11y] ${route.name} (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(route.path);
       await page.evaluate((mode) => {
         document.documentElement.classList.toggle("dark", mode === "dark");
