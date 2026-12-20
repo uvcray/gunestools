@@ -133,6 +133,84 @@ async function encode(bitmap: ImageBitmap, scale: number, quality: number, mime:
   }
 }
 
+
+type ImageWorkerResponse =
+  | { id: number; type: "ready" | "closed" }
+  | { id: number; type: "encoded"; blob: Blob }
+  | { id: number; type: "error"; message: string };
+
+type ImageWorkerRequest =
+  | { id: number; type: "init"; file: Blob }
+  | { id: number; type: "encode"; scale: number; quality: number; mime: string }
+  | { id: number; type: "close" };
+
+type OffscreenEncoder = {
+  encode: (scale: number, quality: number, mime: string) => Promise<Blob | null>;
+  close: () => void;
+};
+
+async function createOffscreenEncoder(file: Blob): Promise<OffscreenEncoder | null> {
+  if (typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined") return null;
+
+  let worker: Worker;
+  try {
+    worker = new Worker(new URL("../workers/image-compressor.worker.ts", import.meta.url), {
+      type: "module",
+    });
+  } catch {
+    return null;
+  }
+
+  let requestId = 0;
+  const pending = new Map<
+    number,
+    { resolve: (value: ImageWorkerResponse) => void; reject: (error: Error) => void }
+  >();
+
+  worker.onmessage = (event: MessageEvent<ImageWorkerResponse>) => {
+    const response = event.data;
+    const request = pending.get(response.id);
+    if (!request) return;
+    pending.delete(response.id);
+    if (response.type === "error") request.reject(new Error(response.message));
+    else request.resolve(response);
+  };
+  worker.onerror = () => {
+    pending.forEach(({ reject }) => reject(new Error("image-worker-failed")));
+    pending.clear();
+  };
+
+  const send = (message: Omit<ImageWorkerRequest, "id">) =>
+    new Promise<ImageWorkerResponse>((resolve, reject) => {
+      const id = ++requestId;
+      pending.set(id, { resolve, reject });
+      worker.postMessage({ ...message, id } as ImageWorkerRequest);
+    });
+
+  try {
+    const ready = await send({ type: "init", file });
+    if (ready.type !== "ready") throw new Error("image-worker-init-failed");
+  } catch {
+    worker.terminate();
+    return null;
+  }
+
+  return {
+    encode: async (scale, quality, mime) => {
+      try {
+        const response = await send({ type: "encode", scale, quality, mime });
+        return response.type === "encoded" ? response.blob : null;
+      } catch {
+        return null;
+      }
+    },
+    close: () => {
+      worker.terminate();
+      pending.clear();
+    },
+  };
+}
+
 export function ImageCompressorWorkspace({ locale }: Props) {
   const t = words[locale];
   const [items, setItems] = useState<Entry[]>([]);
@@ -260,6 +338,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         if (item.blob) continue;
         updateEntry(item.id, { status: t.wait, progress: 0 });
         let bitmap: ImageBitmap | null = null;
+        let offscreenEncoder: OffscreenEncoder | null = null;
         try {
           const sourceMime = imageMime(item.file);
           const convertToJpeg =
@@ -276,6 +355,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             continue;
           }
           bitmap = await decode(item.file);
+          offscreenEncoder = await createOffscreenEncoder(item.file);
           let scale = 1;
           let best: Blob | null = null;
           const isPng = outputMime === "image/png";
@@ -286,7 +366,9 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             const iterations = isPng ? 1 : 7;
             for (let iteration = 0; iteration < iterations && !cancelRef.current; iteration++) {
               const quality = isPng ? 1 : (low + high) / 2;
-              const output = await encode(bitmap, scale, quality, outputMime);
+              const output =
+                (await offscreenEncoder?.encode(scale, quality, outputMime)) ??
+                (await encode(bitmap, scale, quality, outputMime));
               updateEntry(item.id, {
                 progress: Math.min(
                   96,
@@ -308,7 +390,13 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             let result = best;
             let status = t.done;
             if (!result) {
-              result = await encode(bitmap, Math.max(0.05, scale), isPng ? 1 : 0.3, outputMime);
+              result =
+                (await offscreenEncoder?.encode(
+                  Math.max(0.05, scale),
+                  isPng ? 1 : 0.3,
+                  outputMime,
+                )) ??
+                (await encode(bitmap, Math.max(0.05, scale), isPng ? 1 : 0.3, outputMime));
               status = t.small;
             }
             if (!convertToJpeg && item.file.size <= targetBytes && result.size >= item.file.size)
@@ -326,6 +414,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         } catch {
           updateEntry(item.id, { status: t.failed, progress: 0 });
         } finally {
+          offscreenEncoder?.close();
           bitmap?.close();
         }
       }
