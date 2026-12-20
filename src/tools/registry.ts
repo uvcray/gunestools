@@ -27,9 +27,6 @@ const pdfWorkspaces = {
       (module) => module.PdfTextExtractorWorkspace,
     ),
   ),
-  "text-to-pdf": lazyWorkspace(() =>
-    import("@/tools/text-to-pdf/workspace").then((module) => module.TextToPdfWorkspace),
-  ),
   "pdf-rotate": lazyWorkspace(() =>
     import("@/tools/pdf-rotate/workspace").then((module) => module.PdfRotateWorkspace),
   ),
@@ -51,14 +48,8 @@ const imageWorkspaces = {
   "image-converter": lazyWorkspace(() =>
     import("@/tools/image-converter/workspace").then((module) => module.ImageConverterWorkspace),
   ),
-  "image-cropper": lazyWorkspace(() =>
-    import("@/tools/image-cropper/workspace").then((module) => module.ImageCropperWorkspace),
-  ),
   "psd-editor": lazyWorkspace(() =>
     import("@/tools/psd-editor/workspace").then((module) => module.PsdEditorWorkspace),
-  ),
-  "color-picker": lazyWorkspace(() =>
-    import("@/tools/color-picker/workspace").then((module) => module.ColorPickerWorkspace),
   ),
   "qr-code-scanner": lazyWorkspace(() =>
     import("@/tools/qr-code-scanner/workspace").then((module) => module.QrCodeScannerWorkspace),
@@ -103,11 +94,6 @@ const calculatorWorkspaces = {
       (module) => module.BusinessDaysCalculatorWorkspace,
     ),
   ),
-  "time-duration-calculator": lazyWorkspace(() =>
-    import("@/tools/time-duration-calculator/workspace").then(
-      (module) => module.TimeDurationCalculatorWorkspace,
-    ),
-  ),
 } satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>;
 
 const developerWorkspaces = {
@@ -117,11 +103,6 @@ const developerWorkspaces = {
   "base64-encoder-decoder": lazyWorkspace(() =>
     import("@/tools/base64-encoder-decoder/workspace").then(
       (module) => module.Base64EncoderDecoderWorkspace,
-    ),
-  ),
-  "url-encoder-decoder": lazyWorkspace(() =>
-    import("@/tools/url-encoder-decoder/workspace").then(
-      (module) => module.UrlEncoderDecoderWorkspace,
     ),
   ),
   "csv-json-converter": lazyWorkspace(() =>
