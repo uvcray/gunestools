@@ -23,6 +23,15 @@
 - [ ] Review accessibility and keyboard operation.
 - [ ] Present final change summary and test report for approval before any production release.
 
+## Phase 6: Test, accessibility and security documentation
+
+- [x] Document unit, end-to-end and CI test commands and coverage boundaries.
+- [x] Document the automated accessibility checks and exact browser-project limitations.
+- [x] Add a responsible vulnerability-reporting policy and explain the scope of automated security checks.
+- [x] Link the quality and security documents from the project README.
+- [x] Keep manual device, screen-reader and real-file QA items explicitly pending until performed.
+- [ ] Verify all documentation against the final CI and E2E configuration on the pull request.
+
 ## Release gate
 
 Do not merge or deploy until typecheck, lint, tests, dependency audit, production build and static export checks pass. Manually verify changed workflows on representative desktop and mobile browsers. No feature is considered complete solely because its route or registry entry exists.
