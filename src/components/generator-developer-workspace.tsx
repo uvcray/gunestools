@@ -7,6 +7,7 @@ import { generateUuids } from "@/tools/uuid-generator/logic";
 import { formatJson } from "@/tools/json-formatter/logic";
 import { convertBase64 } from "@/tools/base64-encoder-decoder/logic";
 import { convertUrl } from "@/tools/url-encoder-decoder/logic";
+import { downloadText } from "@/lib/browser-files";
 
 type Props = { slug: string; locale: "en" | "tr" };
 async function createQrSvg(text: string, size: number): Promise<string> {
@@ -39,14 +40,6 @@ async function createQrSvg(text: string, size: number): Promise<string> {
   }
   const QRCode = (await import("qrcode")).default;
   return QRCode.toString(text, { type: "svg", width: size, margin: 2, errorCorrectionLevel: "M" });
-}
-function downloadText(value: string, name: string, mime = "text/plain") {
-  const url = URL.createObjectURL(new Blob([value], { type: mime }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export function GeneratorDeveloperWorkspace({ slug, locale }: Props) {
   const translate = useTranslations("DeveloperWorkspace");
