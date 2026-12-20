@@ -9,6 +9,8 @@ import {
 } from "@/lib/file-validation";
 import { Download, ImagePlus, Copy, Check } from "lucide-react";
 import { formatFileSize } from "@/lib/browser-files";
+import { normalizeCropRectangle } from "@/tools/image-cropper/logic";
+import { heightForWidth, widthForHeight } from "@/tools/image-resizer/logic";
 
 type Props = { slug: string; locale: "en" | "tr" };
 const text = {
@@ -293,11 +295,11 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
   };
   const updateWidth = (next: number) => {
     setTargetWidth(next);
-    if (keepRatio && width > 0) setTargetHeight(Math.max(1, Math.round((next * height) / width)));
+    if (keepRatio && width > 0) setTargetHeight(heightForWidth(next, width, height));
   };
   const updateHeight = (next: number) => {
     setTargetHeight(next);
-    if (keepRatio && height > 0) setTargetWidth(Math.max(1, Math.round((next * width) / height)));
+    if (keepRatio && height > 0) setTargetWidth(widthForHeight(next, width, height));
   };
   const process = async () => {
     if (!src) return;
@@ -326,10 +328,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
         if (!ctx) throw new Error("canvas");
         ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
       } else if (slug === "image-cropper") {
-        const x = Math.max(0, Math.min(width - 1, Math.round(crop.x))),
-          y = Math.max(0, Math.min(height - 1, Math.round(crop.y)));
-        const w = Math.max(1, Math.min(width - x, Math.round(crop.w))),
-          h = Math.max(1, Math.min(height - y, Math.round(crop.h)));
+        const { x, y, w, h } = normalizeCropRectangle(crop, width, height);
         if (!validateImageDimensions(w, h).ok) throw new Error("size");
         canvas.width = w;
         canvas.height = h;
