@@ -247,7 +247,7 @@ a {
 }
 .search-shell input::placeholder {
   color: var(--muted);
-  opacity: 0.85;
+  opacity: 1;
 }
 .search-shell kbd {
   padding: 5px 7px;
@@ -4034,7 +4034,7 @@ textarea {
   --category-tint: #38262b;
 }
 .tools-accent-pdf {
-  --tool-accent: #a85b64;
+  --tool-accent: #873e48;
 }
 .dark .tools-accent-pdf {
   --tool-accent: #c77d86;
@@ -5019,16 +5019,16 @@ textarea {
   --tool-accent: #a85b64;
 }
 .tools-accent-image {
-  --tool-accent: #8065c9;
+  --tool-accent: #59428d;
 }
 .tools-accent-text {
-  --tool-accent: #278c9a;
+  --tool-accent: #006b76;
 }
 .tools-accent-calculators {
-  --tool-accent: #b47a2d;
+  --tool-accent: #805018;
 }
 .tools-accent-developer {
-  --tool-accent: #26815c;
+  --tool-accent: #176845;
 }
 .dark .tools-accent-pdf {
   --tool-accent: #c77d86;
