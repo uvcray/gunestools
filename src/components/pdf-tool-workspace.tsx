@@ -242,7 +242,10 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
           } catch (workerError) {
             const message = workerError instanceof Error ? workerError.message : "";
             if (cancelRef.current || message === "cancelled") throw new Error("cancelled");
-            if (message !== "worker-failed" && !(workerError instanceof DOMException && workerError.name === "DataCloneError")) {
+            if (
+              message !== "worker-failed" &&
+              !(workerError instanceof DOMException && workerError.name === "DataCloneError")
+            ) {
               throw workerError;
             }
           } finally {
