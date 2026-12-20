@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { diffLines } from "./logic.ts";
+import {
+  diffLines,
+  MAX_DIFF_LINES_PER_INPUT,
+  MAX_DIFF_TOTAL_CHARS,
+  validateDiffInput,
+} from "./logic.ts";
 
 test("keeps unchanged lines after a leading insertion", () => {
   assert.deepEqual(diffLines("one\ntwo\nthree", "zero\none\ntwo\nthree"), [
@@ -33,3 +38,8 @@ test("handles empty and identical text", () => {
     { kind: "same", text: "text" },
   ]);
 });
+
+test("validates total character and per-input line limits", () => {
+  const halfLimit = "x".repeat(MAX_DIFF_TOTAL_CHARS / 2);
+  assert.deepEqual(validateDiffInput(halfLimit, halfLimit), { ok: true });
+¶»§q«^
