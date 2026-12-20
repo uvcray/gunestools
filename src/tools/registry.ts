@@ -51,9 +51,6 @@ const imageWorkspaces = {
   "psd-editor": lazyWorkspace(() =>
     import("@/tools/psd-editor/workspace").then((module) => module.PsdEditorWorkspace),
   ),
-  "qr-code-scanner": lazyWorkspace(() =>
-    import("@/tools/qr-code-scanner/workspace").then((module) => module.QrCodeScannerWorkspace),
-  ),
   "image-metadata-cleaner": lazyWorkspace(() =>
     import("@/tools/image-metadata-cleaner/workspace").then(
       (module) => module.ImageMetadataCleanerWorkspace,
@@ -110,8 +107,8 @@ const developerWorkspaces = {
       (module) => module.CsvJsonConverterWorkspace,
     ),
   ),
-  "qr-code-generator": lazyWorkspace(() =>
-    import("@/tools/qr-code-generator/workspace").then((module) => module.QrCodeGeneratorWorkspace),
+  "qr-code-tools": lazyWorkspace(() =>
+    import("@/tools/qr-code-tools/workspace").then((module) => module.QrToolsWorkspace),
   ),
   "password-generator": lazyWorkspace(() =>
     import("@/tools/password-generator/workspace").then(

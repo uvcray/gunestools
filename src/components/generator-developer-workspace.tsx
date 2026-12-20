@@ -6,10 +6,9 @@ import { generatePasswords } from "@/tools/password-generator/logic";
 import { generateUuids } from "@/tools/uuid-generator/logic";
 import { formatJson } from "@/tools/json-formatter/logic";
 import { convertBase64 } from "@/tools/base64-encoder-decoder/logic";
-import { convertUrl } from "@/tools/url-encoder-decoder/logic";
 import { downloadText } from "@/lib/browser-files";
 
-type Props = { slug: string; locale: "en" | "tr" };
+type Props = { slug: string; locale: "en" | "tr"; embedded?: boolean };
 async function createQrSvg(text: string, size: number): Promise<string> {
   if (typeof Worker !== "undefined") {
     try {
@@ -41,7 +40,7 @@ async function createQrSvg(text: string, size: number): Promise<string> {
   const QRCode = (await import("qrcode")).default;
   return QRCode.toString(text, { type: "svg", width: size, margin: 2, errorCorrectionLevel: "M" });
 }
-export function GeneratorDeveloperWorkspace({ slug, locale }: Props) {
+export function GeneratorDeveloperWorkspace({ slug, locale, embedded = false }: Props) {
   const translate = useTranslations("DeveloperWorkspace");
   const t = {
     input: translate("input"),
@@ -127,10 +126,6 @@ export function GeneratorDeveloperWorkspace({ slug, locale }: Props) {
         setOutput(convertBase64(input, mode));
         return;
       }
-      if (slug === "url-encoder-decoder") {
-        setOutput(convertUrl(input, mode));
-        return;
-      }
       if (slug === "qr-code-generator") {
         if (!input.trim()) throw new Error("empty");
         try {
@@ -160,9 +155,9 @@ export function GeneratorDeveloperWorkspace({ slug, locale }: Props) {
   const isPassword = slug === "password-generator";
   const isUuid = slug === "uuid-generator";
   const isJson = slug === "json-formatter";
-  const isCodec = slug === "base64-encoder-decoder" || slug === "url-encoder-decoder";
+  const isCodec = slug === "base64-encoder-decoder";
   return (
-    <div className="workspace-card gen-workspace">
+    <div className={embedded ? "qr-generator-panel" : "workspace-card gen-workspace"}>
       {isPassword || isUuid ? (
         <div className="gen-settings">
           {isPassword ? (

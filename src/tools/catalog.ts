@@ -10,7 +10,6 @@ import { ImageCompressorMeta } from "./image-compressor/meta.ts";
 import { ImageResizerMeta } from "./image-resizer/meta.ts";
 import { ImageConverterMeta } from "./image-converter/meta.ts";
 import { PsdEditorMeta } from "./psd-editor/meta.ts";
-import { QrCodeScannerMeta } from "./qr-code-scanner/meta.ts";
 import { ImageMetadataCleanerMeta } from "./image-metadata-cleaner/meta.ts";
 import { HeicToJpgMeta } from "./heic-to-jpg/meta.ts";
 import { WordCounterMeta } from "./word-counter/meta.ts";
@@ -27,7 +26,7 @@ import { BusinessDaysCalculatorMeta } from "./business-days-calculator/meta.ts";
 import { JsonFormatterMeta } from "./json-formatter/meta.ts";
 import { Base64EncoderDecoderMeta } from "./base64-encoder-decoder/meta.ts";
 import { CsvJsonConverterMeta } from "./csv-json-converter/meta.ts";
-import { QrCodeGeneratorMeta } from "./qr-code-generator/meta.ts";
+import { QrToolsMeta } from "./qr-code-tools/meta.ts";
 import { PasswordGeneratorMeta } from "./password-generator/meta.ts";
 import { UuidGeneratorMeta } from "./uuid-generator/meta.ts";
 import { Sha256HashMeta } from "./sha256-hash/meta.ts";
@@ -51,7 +50,6 @@ export const imageTools = [
   ImageResizerMeta,
   ImageConverterMeta,
   PsdEditorMeta,
-  QrCodeScannerMeta,
   ImageMetadataCleanerMeta,
   HeicToJpgMeta,
 ] as const;
@@ -77,7 +75,7 @@ export const developerTools = [
   JsonFormatterMeta,
   Base64EncoderDecoderMeta,
   CsvJsonConverterMeta,
-  QrCodeGeneratorMeta,
+  QrToolsMeta,
   PasswordGeneratorMeta,
   UuidGeneratorMeta,
   Sha256HashMeta,
