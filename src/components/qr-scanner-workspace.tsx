@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
@@ -70,6 +71,11 @@ export function QrScannerWorkspace({ locale }: Props) {
       setError(t("empty"));
     }
   };
+  useGlobalFileDrop((files) => {
+    if (!files[0]) return;
+    stop();
+    void scanFile(files[0]);
+  });
   const start = async () => {
     setError("");
     setResult("");

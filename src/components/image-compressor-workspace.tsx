@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import { Download, FileArchive, FilePlus2, LoaderCircle, Trash2, XCircle } from "lucide-react";
 import { downloadBlob, formatFileSize } from "@/lib/browser-files";
@@ -190,7 +191,6 @@ export function ImageCompressorWorkspace({ locale }: Props) {
   const [busy, setBusy] = useState(false);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState("");
-  const [isDragging, setIsDragging] = useState(false);
   const [zipBusy, setZipBusy] = useState(false);
 
   useEffect(() => {
@@ -407,32 +407,13 @@ export function ImageCompressorWorkspace({ locale }: Props) {
     setItems([]);
   };
 
+  useGlobalFileDrop((files) => {
+    void add(files);
+  }, !busy && !adding);
+
   return (
     <div className="workspace-card image-workspace">
-      <label
-        className={`pdf-upload image-compressor-upload${isDragging ? " is-dragging" : ""}`}
-        onDragEnterCapture={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          if (!busy && !adding) setIsDragging(true);
-        }}
-        onDragOverCapture={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          if (!busy && !adding) event.dataTransfer.dropEffect = "copy";
-        }}
-        onDragLeave={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-            setIsDragging(false);
-        }}
-        onDropCapture={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          setIsDragging(false);
-          if (!busy && !adding && event.dataTransfer.files.length)
-            void add(event.dataTransfer.files);
-        }}
-      >
+      <label className="pdf-upload">
         <FilePlus2 size={26} />
         <strong>{t("upload")}</strong>
         <span>{t("hint")}</span>

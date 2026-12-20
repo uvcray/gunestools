@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any -- pdf-lib low-level PDF object APIs are dynamically typed; inputs are validated before use. */
 import { useRef, useState } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import {
   FILE_LIMITS,
   validatePdfMetadata,
@@ -190,6 +191,13 @@ export function PdfCompressorWorkspace({ locale }: Props) {
   const [result, setResult] = useState<Blob | null>(null);
   const [report, setReport] = useState("");
   const [error, setError] = useState("");
+  useGlobalFileDrop((files) => {
+    if (!files[0]) return;
+    setFile(files[0]);
+    setResult(null);
+    setReport("");
+    setError("");
+  }, !busy);
   const run = async () => {
     if (!file || busy) return;
     cancelRef.current = false;

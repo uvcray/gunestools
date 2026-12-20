@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, type PointerEvent } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
@@ -55,6 +56,9 @@ export function PdfAdvancedWorkspace({ locale }: Props) {
       setError(t("error"));
     }
   };
+  useGlobalFileDrop((files) => {
+    if (files[0] && !busy) void load(files[0]);
+  }, !busy);
   const move = (i: number, delta: number) =>
     setOrder((prev) => {
       const next = [...prev],

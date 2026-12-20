@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { CloudUpload } from "lucide-react";
+import { dispatchGlobalFileDrop } from "@/lib/global-file-drop";
 export function GlobalFileDropzone() {
   const [active, setActive] = useState(false);
   const depth = useRef(0);
@@ -26,26 +27,9 @@ export function GlobalFileDropzone() {
       if (!hasFiles(event)) return;
       depth.current = 0;
       setActive(false);
-      const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest(".image-compressor-upload")) return;
       event.preventDefault();
       const files = Array.from(event.dataTransfer?.files ?? []);
-      if (!files.length) return;
-      const labelled = target?.closest("label")?.querySelector('input[type="file"]');
-      const input = (
-        labelled instanceof HTMLInputElement && !labelled.disabled
-          ? labelled
-          : document.querySelector('input[type="file"]:not(:disabled)')
-      ) as HTMLInputElement | null;
-      if (!input) return;
-      try {
-        const transfer = new DataTransfer();
-        for (const file of input.multiple ? files : files.slice(0, 1)) transfer.items.add(file);
-        input.files = transfer.files;
-        input.dispatchEvent(new Event("change", { bubbles: true }));
-      } catch {
-        setActive(false);
-      }
+      if (files.length) dispatchGlobalFileDrop(files);
     };
     document.addEventListener("dragenter", enter);
     document.addEventListener("dragover", over);

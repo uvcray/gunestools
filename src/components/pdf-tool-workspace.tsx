@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
@@ -46,7 +47,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
   const [format, setFormat] = useState<"png" | "jpeg">("png");
   const [quality, setQuality] = useState(88);
   const total = files.reduce((n, f) => n + f.size, 0);
-  const addFiles = async (incoming: FileList | null) => {
+  const addFiles = async (incoming: FileList | readonly File[] | null) => {
     if (!incoming) return;
     setError("");
     setStatus("");
@@ -74,6 +75,9 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
     }
     setFiles(next);
   };
+  useGlobalFileDrop((incoming) => {
+    void addFiles(incoming);
+  }, !busy);
   const removeFile = (index: number) => {
     setFiles(files.filter((_, i) => i !== index));
     setResult(null);

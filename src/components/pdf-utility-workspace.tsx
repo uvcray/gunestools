@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import { Download, FilePlus2, LoaderCircle, Copy } from "lucide-react";
 import notoSansLatin from "@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2";
@@ -68,6 +69,20 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
       setBusy(false);
     }
   };
+  useGlobalFileDrop((files) => {
+    const incoming = files[0];
+    if (!incoming) return;
+    setError("");
+    if (slug === "pdf-text-extractor") {
+      setFile(incoming);
+      setPages([]);
+      setSelected(0);
+    } else if (incoming.type === "text/plain" || /\\.txt$/i.test(incoming.name)) {
+      void incoming.text().then(setText).catch(() => setError(t("error")));
+    } else {
+      setError(t("error"));
+    }
+  }, !busy);
   const create = async () => {
     if (!text.trim() || busy) return;
     setBusy(true);
