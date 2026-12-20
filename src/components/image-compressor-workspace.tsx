@@ -474,22 +474,8 @@ export function ImageCompressorWorkspace({ locale }: Props) {
 
   return (
     <div className="workspace-card image-workspace">
-      <div
-        role="button"
-        tabIndex={busy ? -1 : 0}
-        aria-label={t.upload}
-        aria-disabled={busy || adding}
+      <label
         className={`pdf-upload image-compressor-upload${isDragging ? " is-dragging" : ""}`}
-        onClick={(event) => {
-          if (!busy && !adding && !(event.target instanceof HTMLInputElement))
-            event.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.click();
-        }}
-        onKeyDown={(event) => {
-          if (!busy && !adding && (event.key === "Enter" || event.key === " ")) {
-            event.preventDefault();
-            event.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.click();
-          }
-        }}
         onDragEnterCapture={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -517,6 +503,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         <span>{t.hint}</span>
         <input
           type="file"
+          aria-label={t.upload}
           multiple
           accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.zip,application/zip,application/x-zip-compressed"
           disabled={busy || adding}
@@ -525,7 +512,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             event.currentTarget.value = "";
           }}
         />
-      </div>
+      </label>
       {adding ? (
         <p className="image-compressor-loading" role="status">
           <LoaderCircle className="spin" size={15} />
