@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, FileArchive, FilePlus2, LoaderCircle, Trash2, XCircle } from "lucide-react";
 import { downloadBlob, formatFileSize } from "@/lib/browser-files";
+import { findBestImageEncoding } from "@/tools/image-compressor/logic";
 import {
   FILE_LIMITS,
   hasCommonImageSignature,
@@ -378,41 +379,18 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             if (!bitmap) bitmap = await decode(item.file);
             return encode(bitmap, scale, quality, mime);
           };
-          let scale = 1;
-          let best: Blob | null = null;
-          const isPng = outputMime === "image/png";
-          for (let attempt = 0; attempt < 8 && !best && !cancelRef.current; attempt++) {
-            let low = 0.3;
-            let high = 0.95;
-            let candidate: Blob | null = null;
-            const iterations = isPng ? 1 : 7;
-            for (let iteration = 0; iteration < iterations && !cancelRef.current; iteration++) {
-              const quality = isPng ? 1 : (low + high) / 2;
-              const output = await encodeImage(scale, quality, outputMime);
-              updateEntry(item.id, {
-                progress: Math.min(
-                  96,
-                  Math.round(((attempt * iterations + iteration + 1) / (8 * iterations)) * 100),
-                ),
-              });
-              if (output.size <= targetBytes) {
-                candidate = output;
-                if (!isPng) low = quality;
-                else break;
-              } else if (!isPng) high = quality;
-            }
-            if (candidate) best = candidate;
-            else scale *= isPng ? 0.8 : 0.75;
-            if (scale < 0.08) break;
-          }
-          if (cancelRef.current) updateEntry(item.id, { status: t.cancelled, progress: 0 });
-          else {
-            let result = best;
-            let status = t.done;
-            if (!result) {
-              result = await encodeImage(Math.max(0.05, scale), isPng ? 1 : 0.3, outputMime);
-              status = t.small;
-            }
+          const encoding = await findBestImageEncoding({
+            targetBytes,
+            mime: outputMime,
+            encode: encodeImage,
+            isCancelled: () => cancelRef.current,
+            onProgress: (progress) => updateEntry(item.id, { progress }),
+          });
+          if (encoding.status === "cancelled") {
+            updateEntry(item.id, { status: t.cancelled, progress: 0 });
+          } else {
+            let result = encoding.blob;
+            const status = encoding.status === "small" ? t.small : t.done;
             if (!convertToJpeg && item.file.size <= targetBytes && result.size >= item.file.size)
               result = item.file;
             const originalName = safeName(item.file.name);
