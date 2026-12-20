@@ -368,6 +368,12 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           offscreenEncoder = await createOffscreenEncoder(bitmap);
           if (offscreenEncoder) bitmap = null;
           else bitmap = await decode(item.file);
+          const encodeImage = async (scale: number, quality: number, mime: string) => {
+            const output = await offscreenEncoder?.encode(scale, quality, mime);
+            if (output) return output;
+            if (!bitmap) bitmap = await decode(item.file);
+            return encode(bitmap, scale, quality, mime);
+          };
           let scale = 1;
           let best: Blob | null = null;
           const isPng = outputMime === "image/png";
@@ -378,9 +384,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             const iterations = isPng ? 1 : 7;
             for (let iteration = 0; iteration < iterations && !cancelRef.current; iteration++) {
               const quality = isPng ? 1 : (low + high) / 2;
-              const output =
-                (await offscreenEncoder?.encode(scale, quality, outputMime)) ??
-                (await encode(bitmap, scale, quality, outputMime));
+              const output = await encodeImage(scale, quality, outputMime);
               updateEntry(item.id, {
                 progress: Math.min(
                   96,
@@ -402,13 +406,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             let result = best;
             let status = t.done;
             if (!result) {
-              result =
-                (await offscreenEncoder?.encode(
-                  Math.max(0.05, scale),
-                  isPng ? 1 : 0.3,
-                  outputMime,
-                )) ??
-                (await encode(bitmap, Math.max(0.05, scale), isPng ? 1 : 0.3, outputMime));
+              result = await encodeImage(Math.max(0.05, scale), isPng ? 1 : 0.3, outputMime);
               status = t.small;
             }
             if (!convertToJpeg && item.file.size <= targetBytes && result.size >= item.file.size)
