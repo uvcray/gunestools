@@ -29,7 +29,7 @@ export function GlobalFileDropzone() {
       setActive(false);
       event.preventDefault();
       const files = Array.from(event.dataTransfer?.files ?? []);
-      if (files.length) dispatchGlobalFileDrop(files);
+      if (files.length) dispatchGlobalFileDrop(files, event.target);
     };
     document.addEventListener("dragenter", enter);
     document.addEventListener("dragover", over);
