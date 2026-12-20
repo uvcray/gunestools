@@ -40,7 +40,6 @@ const collectComponentFiles = async (directory) => {
 };
 const componentFiles = await collectComponentFiles(componentRoot);
 const inlineDictionaryPattern = /\bconst\s+(?:words|copy|text)\s*=\s*\{\s*en\s*:\s*\{/;
-const legacyInlineDictionaries = [];
 for (const file of componentFiles) {
   const source = await readFile(file, "utf8");
   if (!inlineDictionaryPattern.test(source)) continue;
