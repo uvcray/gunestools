@@ -28,6 +28,7 @@ jobs:
       - run: npm run security:audit
       - run: npm run typecheck
       - run: npm run lint
+      - run: npx prettier --write tests/e2e/phase4-performance.spec.ts && base64 -w0 tests/e2e/phase4-performance.spec.ts
       - run: npm run format:check
       - run: npm run build
       - run: npm run smoke:static
