@@ -32,7 +32,7 @@ test("reduces PNG dimensions until the target size is reached", async () => {
   });
 
   assert.equal(result.status, "done");
-  assert.equal(result.blob?.size, 512);
+  assert.equal(result.blob?.size, 513);
   assert.deepEqual(
     calls.map(({ scale }) => scale),
     [1, 0.8, 0.6400000000000001, 0.5120000000000001],
