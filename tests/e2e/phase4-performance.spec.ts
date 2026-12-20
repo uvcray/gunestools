@@ -428,9 +428,7 @@ test("[perf] Image Resizer and Converter large-image processing", async ({
   }
 });
 
-test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({
-  page,
-}, testInfo) => {
+test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
   test.skip(
     testInfo.project.name !== "chromium",
@@ -485,11 +483,12 @@ test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({
     return memory?.usedJSHeapSize ?? null;
   });
   const started = Date.now();
-  await page.getByRole("button", { name: "Görseli dönüştür" }).click();
-  await expect(page.getByRole("status")).toContainText("Görselin hazır.", {
-    timeout: 60_000,
-  });
-  const output = page.locator('img[alt="İşlenmiş sonuç"]');
+  await page.getByRole("button", { name: "Dönüştür ve temizle" }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "JPG oluşturuldu. Gömülü metadata aktarılmadı.",
+    { timeout: 60_000 },
+  );
+  const output = page.locator('img[alt="Cleaned JPG preview"]');
   await expect(output).toBeVisible({ timeout: 30_000 });
   await expect(output).toHaveJSProperty("naturalWidth", width);
   await expect(output).toHaveJSProperty("naturalHeight", height);
