@@ -11,6 +11,7 @@ import {
   hasCommonImageSignature,
 } from "@/lib/file-validation";
 import { Download, FilePlus2, FileText, LoaderCircle, Trash2 } from "lucide-react";
+import { downloadBlob, formatFileSize } from "@/lib/browser-files";
 
 type Props = { slug: string; locale: "en" | "tr" };
 const copy = {
@@ -90,19 +91,6 @@ const copy = {
 };
 const MAX_TOTAL = FILE_LIMITS.totalBytes,
   MAX_FILES = FILE_LIMITS.fileCount;
-function sizeLabel(bytes: number) {
-  return bytes < 1024 * 1024
-    ? `${(bytes / 1024).toFixed(1)} KB`
-    : `${(bytes / 1024 / 1024).toFixed(2)} MB`;
-}
-function downloadBlob(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
 async function canvasBlob(canvas: HTMLCanvasElement, type: string, quality: number) {
   return new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
@@ -369,14 +357,14 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
               {t.input} ({files.length})
             </strong>
             <span>
-              {t.total}: {sizeLabel(total)}
+              {t.total}: {formatFileSize(total)}
             </span>
           </div>
           {files.map((file, index) => (
             <div className="pdf-file-row" key={`${file.name}-${index}`}>
               <FileText size={17} />
               <span>{file.name}</span>
-              <small>{sizeLabel(file.size)}</small>
+              <small>{formatFileSize(file.size)}</small>
               <button
                 type="button"
                 disabled={busy}

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   FILE_LIMITS,
   validateFileCount,
+  validateFileSize,
   validatePdfMetadata,
   hasPdfSignature,
   hasCommonImageSignature,
@@ -107,4 +108,12 @@ test("ZIP validation rejects negative and non-integer metadata", () => {
   assert.equal(validateZipMetadata({ size: 100 }, -1, 100).reason, "too-many");
   assert.equal(validateZipMetadata({ size: 100 }, 1, -1).reason, "too-large");
   assert.equal(validateZipMetadata({ size: 100 }, 1.5, 100).reason, "too-many");
+});
+
+test("validateFileSize enforces positive per-file byte limits", () => {
+  assert.deepEqual(validateFileSize(file("small.txt", 1024), 2048), { ok: true });
+  assert.equal(validateFileSize(file("empty.txt", 0), 2048).reason, "too-large");
+  assert.equal(validateFileSize(file("large.txt", 2049), 2048).reason, "too-large");
+  assert.equal(validateFileSize(file("small.txt", 1024), 0).reason, "invalid-type");
+  assert.equal(validateFileSize(file("small.txt", 1024), 1.5).reason, "invalid-type");
 });
