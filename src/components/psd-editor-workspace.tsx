@@ -141,9 +141,13 @@ function useLayerPreviewUrls(layers: Array<{ layer: PsdLayer }>) {
 
   useEffect(() => {
     let cancelled = false;
-    const canvases = layers
-      .map(({ layer }) => layer.canvas)
-      .filter((canvas): canvas is HTMLCanvasElement => Boolean(canvas));
+    const canvases = Array.from(
+      new Set(
+        layers
+          .map(({ layer }) => layer.canvas)
+          .filter((canvas): canvas is HTMLCanvasElement => Boolean(canvas)),
+      ),
+    );
     const active = new Set(canvases);
 
     for (const [canvas, url] of urlsRef.current) {
