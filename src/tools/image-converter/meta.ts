@@ -2,7 +2,7 @@ export const ImageConverterMeta = {
   slug: "image-converter",
   title: { en: "Image Converter", tr: "Görsel Format Dönüştürücü" },
   description: {
-    en: "Convert supported image formats with compatibility-aware output options.",
-    tr: "Desteklenen görsel formatlarını uyumlu çıktı seçenekleriyle dönüştür.",
+    en: "Convert PNG, JPEG, WebP, GIF, BMP, HEIC and HEIF images to JPEG or PNG in your browser.",
+    tr: "PNG, JPEG, WebP, GIF, BMP, HEIC ve HEIF görsellerini tarayıcında JPEG veya PNG formatına dönüştür.",
   },
 } as const;
