@@ -147,7 +147,6 @@ test("[perf] PDF worker merges two 40-page documents", async ({ page }, testInfo
   );
 });
 
-
 test("[perf] PDF Compressor large embedded image processing", async ({ page }, testInfo) => {
   test.setTimeout(90_000);
   test.skip(
