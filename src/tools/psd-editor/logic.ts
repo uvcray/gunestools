@@ -1,6 +1,6 @@
-import type { Layer } from "ag-psd";
+import type { Psd } from "ag-psd";
 
-export type PsdLayer = Layer;
+export type PsdLayer = NonNullable<Psd["children"]>[number];
 export type FlattenedPsdLayer = { layer: PsdLayer; depth: number };
 
 export function flattenLayers(
