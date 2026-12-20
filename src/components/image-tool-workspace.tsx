@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useTranslations } from "next-intl";
 import {
   FILE_LIMITS,
   hasCommonImageSignature,
@@ -13,78 +14,7 @@ import { normalizeCropRectangle } from "@/tools/image-cropper/logic";
 import { heightForWidth, widthForHeight } from "@/tools/image-resizer/logic";
 
 type Props = { slug: string; locale: "en" | "tr" };
-const text = {
-  en: {
-    upload: "Choose an image",
-    uploadHint:
-      "PNG, JPEG, WebP, GIF or BMP. GIF and BMP can be converted to JPEG. Animated GIFs use the first frame. Maximum file size 20 MB.",
-    input: "Image",
-    output: "Processed image",
-    dimensions: "Dimensions",
-    fileSize: "File size",
-    width: "Width (px)",
-    height: "Height (px)",
-    keepRatio: "Keep aspect ratio",
-    quality: "Quality",
-    format: "Output format",
-    compress: "Compress image",
-    convert: "Convert image",
-    process: "Process image",
-    download: "Download image",
-    processing: "Processing…",
-    replace: "Choose another image",
-    errorType: "Choose a PNG, JPEG, WebP, GIF or BMP image.",
-    errorSize: "The image must be smaller than 20 MB and 40 megapixels.",
-    errorProcess: "The image could not be processed. Try another format or image.",
-    success: "Your image is ready.",
-    cropX: "Crop X",
-    cropY: "Crop Y",
-    cropWidth: "Crop width",
-    cropHeight: "Crop height",
-    pickColor: "Click the image to pick a color.",
-    hex: "HEX",
-    rgb: "RGB",
-    copy: "Copy",
-    copied: "Copied",
-    local: "Your image is processed locally in this browser. It is not uploaded.",
-    cropHint: "Crop values are measured in pixels from the image's top-left corner.",
-  },
-  tr: {
-    upload: "Görsel seç",
-    uploadHint:
-      "PNG, JPEG, WebP, GIF veya BMP. GIF ve BMP JPEG formatına dönüştürülebilir. Animasyonlu GIF'lerde yalnızca ilk kare kullanılır. En fazla 20 MB.",
-    input: "Görsel",
-    output: "İşlenmiş görsel",
-    dimensions: "Boyutlar",
-    fileSize: "Dosya boyutu",
-    width: "Genişlik (px)",
-    height: "Yükseklik (px)",
-    keepRatio: "En-boy oranını koru",
-    quality: "Kalite",
-    format: "Çıktı formatı",
-    compress: "Görseli sıkıştır",
-    convert: "Görseli dönüştür",
-    process: "Görseli işle",
-    download: "Görseli indir",
-    processing: "İşleniyor…",
-    replace: "Başka görsel seç",
-    errorType: "PNG, JPEG, WebP, GIF veya BMP formatında bir görsel seç.",
-    errorSize: "Görsel 20 MB ve 40 megapiksel sınırlarının altında olmalı.",
-    errorProcess: "Görsel işlenemedi. Başka bir format veya görsel dene.",
-    success: "Görselin hazır.",
-    cropX: "Kırpma X",
-    cropY: "Kırpma Y",
-    cropWidth: "Kırpma genişliği",
-    cropHeight: "Kırpma yüksekliği",
-    pickColor: "Renk seçmek için görselin üzerine tıkla.",
-    hex: "HEX",
-    rgb: "RGB",
-    copy: "Kopyala",
-    copied: "Kopyalandı",
-    local: "Görselin bu tarayıcıda yerel olarak işlenir. Sunucuya yüklenmez.",
-    cropHint: "Kırpma değerleri görselin sol üst köşesinden itibaren piksel cinsindendir.",
-  },
-};
+
 const allowed = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/bmp"]);
 const formats = {
   PNG: { mime: "image/png", ext: "png" },
@@ -221,7 +151,7 @@ function CropPreview({
   );
 }
 export function ImageToolWorkspace({ slug, locale }: Props) {
-  const t = text[locale];
+  const t = useTranslations("ImageToolWorkspace");
   const [src, setSrc] = useState("");
   const [name, setName] = useState("image");
   const [size, setSize] = useState(0);
@@ -262,11 +192,11 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
     setCopied("");
     if (!file) return;
     if (!allowed.has(file.type) || !validateFileSize(file, FILE_LIMITS.imageBytes).ok) {
-      setError(file.size > FILE_LIMITS.imageBytes ? t.errorSize : t.errorType);
+      setError(file.size > FILE_LIMITS.imageBytes ? t("errorSize") : t("errorType"));
       return;
     }
     if (!(await hasCommonImageSignature(file))) {
-      setError(t.errorType);
+      setError(t("errorType"));
       return;
     }
     const url = URL.createObjectURL(file);
@@ -274,7 +204,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
     image.onload = () => {
       if (!validateImageDimensions(image.naturalWidth, image.naturalHeight).ok) {
         URL.revokeObjectURL(url);
-        setError(t.errorSize);
+        setError(t("errorSize"));
         return;
       }
       setSrc(url);
@@ -285,11 +215,11 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
       setTargetWidth(image.naturalWidth);
       setTargetHeight(image.naturalHeight);
       setCrop({ x: 0, y: 0, w: image.naturalWidth, h: image.naturalHeight });
-      setStatus(t.success);
+      setStatus(t("success"));
     };
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      setError(t.errorType);
+      setError(t("errorType"));
     };
     image.src = url;
   };
@@ -350,9 +280,9 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
       const url = URL.createObjectURL(blob);
       setOutput(url);
       setOutputSize(blob.size);
-      setStatus(t.success);
+      setStatus(t("success"));
     } catch {
-      setError(t.errorProcess);
+      setError(t("errorProcess"));
     } finally {
       setBusy(false);
     }
@@ -393,7 +323,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
       setCopied(key);
       window.setTimeout(() => setCopied(""), 1400);
     } catch {
-      setError(t.errorProcess);
+      setError(t("errorProcess"));
     }
   };
   const download = () => {
@@ -410,8 +340,8 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
       {!src ? (
         <label className="image-upload">
           <ImagePlus size={27} />
-          <strong>{t.upload}</strong>
-          <span>{t.uploadHint}</span>
+          <strong>{t("upload")}</strong>
+          <span>{t("uploadHint")}</span>
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
@@ -429,7 +359,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
               {width} × {height} px · {fileSize(size)}
             </small>
             <label className="image-replace">
-              {t.replace}
+              {t("replace")}
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/gif"
@@ -442,9 +372,14 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           </div>
           {slug === "image-resizer" ? (
             <div className="image-controls">
-              <NumberField label={t.width} value={targetWidth} onChange={updateWidth} max={12000} />
               <NumberField
-                label={t.height}
+                label={t("width")}
+                value={targetWidth}
+                onChange={updateWidth}
+                max={12000}
+              />
+              <NumberField
+                label={t("height")}
                 value={targetHeight}
                 onChange={updateHeight}
                 max={12000}
@@ -455,14 +390,14 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
                   checked={keepRatio}
                   onChange={(e) => setKeepRatio(e.target.checked)}
                 />
-                {t.keepRatio}
+                {t("keepRatio")}
               </label>
             </div>
           ) : null}
           {slug === "image-compressor" || slug === "image-converter" ? (
             <div className="image-controls">
               <label className="image-field">
-                <span>{t.format}</span>
+                <span>{t("format")}</span>
                 <select
                   value={format}
                   disabled={busy}
@@ -479,7 +414,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
               {slug === "image-compressor" ? (
                 <label className="image-field">
                   <span>
-                    {t.quality}: {quality}%
+                    {t("quality")}: {quality}%
                   </span>
                   <input
                     type="range"
@@ -497,37 +432,37 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
             <>
               <div className="image-controls four-fields">
                 <NumberField
-                  label={t.cropX}
+                  label={t("cropX")}
                   value={crop.x}
                   onChange={(v) => setCrop((p) => ({ ...p, x: v }))}
                   max={width}
                 />
                 <NumberField
-                  label={t.cropY}
+                  label={t("cropY")}
                   value={crop.y}
                   onChange={(v) => setCrop((p) => ({ ...p, y: v }))}
                   max={height}
                 />
                 <NumberField
-                  label={t.cropWidth}
+                  label={t("cropWidth")}
                   value={crop.w}
                   onChange={(v) => setCrop((p) => ({ ...p, w: v }))}
                   max={width}
                 />
                 <NumberField
-                  label={t.cropHeight}
+                  label={t("cropHeight")}
                   value={crop.h}
                   onChange={(v) => setCrop((p) => ({ ...p, h: v }))}
                   max={height}
                 />
               </div>
-              <p className="image-hint">{t.cropHint}</p>
+              <p className="image-hint">{t("cropHint")}</p>
             </>
           ) : null}
-          {slug === "color-picker" ? <p className="image-hint">{t.pickColor}</p> : null}
+          {slug === "color-picker" ? <p className="image-hint">{t("pickColor")}</p> : null}
           <div className="image-preview-grid">
             <div>
-              <span className="workspace-label">{t.input}</span>
+              <span className="workspace-label">{t("input")}</span>
               <div className="image-preview-frame">
                 {slug === "image-cropper" ? (
                   <CropPreview
@@ -551,7 +486,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
             </div>
             {output ? (
               <div>
-                <span className="workspace-label">{t.output}</span>
+                <span className="workspace-label">{t("output")}</span>
                 <div className="image-preview-frame">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -567,19 +502,19 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           {slug === "color-picker" && color ? (
             <div className="color-values">
               <div>
-                <span>{t.hex}</span>
+                <span>{t("hex")}</span>
                 <strong>{color.hex}</strong>
                 <button onClick={() => copyValue(color.hex, "hex")}>
                   {copied === "hex" ? <Check size={14} /> : <Copy size={14} />}{" "}
-                  {copied === "hex" ? t.copied : t.copy}
+                  {copied === "hex" ? t("copied") : t("copy")}
                 </button>
               </div>
               <div>
-                <span>{t.rgb}</span>
+                <span>{t("rgb")}</span>
                 <strong>{color.rgb}</strong>
                 <button onClick={() => copyValue(color.rgb, "rgb")}>
                   {copied === "rgb" ? <Check size={14} /> : <Copy size={14} />}{" "}
-                  {copied === "rgb" ? t.copied : t.copy}
+                  {copied === "rgb" ? t("copied") : t("copy")}
                 </button>
               </div>
             </div>
@@ -588,17 +523,17 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
             <div className="image-actions">
               <button className="primary-button" onClick={process} disabled={busy}>
                 {slug === "image-compressor"
-                  ? t.compress
+                  ? t("compress")
                   : slug === "image-converter"
-                    ? t.convert
+                    ? t("convert")
                     : busy
-                      ? t.processing
-                      : t.process}
+                      ? t("processing")
+                      : t("process")}
               </button>
               {output ? (
                 <button className="primary-button" onClick={download}>
                   <Download size={15} />
-                  {t.download}
+                  {t("download")}
                 </button>
               ) : null}
             </div>
@@ -615,7 +550,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           {status}
         </p>
       ) : null}
-      <p className="calc-local-note">{t.local}</p>
+      <p className="calc-local-note">{t("local")}</p>
     </div>
   );
 }
