@@ -83,7 +83,10 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
       setError(t("error"));
       return;
     }
-    void incoming.text().then(setText).catch(() => setError(t("error")));
+    void incoming
+      .text()
+      .then(setText)
+      .catch(() => setError(t("error")));
   };
   useGlobalFileDrop(handleGlobalFileDrop, !busy);
   const create = async () => {
