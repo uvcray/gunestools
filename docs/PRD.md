@@ -31,7 +31,7 @@ The primary job to be done is: “Help me complete this small task safely, witho
 
 ## 4. Revised tool scope
 
-The target catalog contains **35 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth.
+The target catalog contains **34 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth.
 
 | Category | Count |
 |---|---:|
