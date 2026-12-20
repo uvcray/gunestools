@@ -10,6 +10,18 @@ test("[core] localized home pages render with the correct document language", as
   }
 });
 
+test("[text] text diff runs asynchronously and enforces input limits", async ({ page }) => {
+  await page.goto("/tr/tools/text-diff");
+  const inputs = page.locator("textarea.tool-textarea");
+  await expect(inputs).toHaveCount(2);
+  await inputs.nth(0).fill("one\ntwo");
+  await inputs.nth(1).fill("one\nthree");
+  await expect(page.locator(".diff-result")).toContainText("three");
+
+  await inputs.nth(0).fill("x".repeat(200_001));
+  await expect(page.getByRole("alert")).toContainText("200.000");
+});
+
 test("[core] primary tool categories are reachable", async ({ page }) => {
   for (const href of [
     "/tr/pdf",
@@ -228,6 +240,37 @@ test("[images] image compressor accepts dropped images and ZIP archives and prod
   expect(Object.keys(resultArchive.files).some((name) => name.endsWith(".png"))).toBe(true);
 });
 
+test("[images] image compressor falls back when Web Workers are unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "Worker", { configurable: true, value: undefined });
+  });
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2;
+    canvas.height = 2;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#3366ff";
+    context.fillRect(0, 0, 2, 2);
+    const blob = await new Promise<Blob>((resolve) =>
+      canvas.toBlob((value) => resolve(value!), "image/png"),
+    );
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+
+  await page.goto("/tr/images/image-compressor");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "fallback.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png),
+  });
+  await expect(page.locator(".pdf-file-row")).toHaveCount(1);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Sıkıştırmayı başlat" }).click();
+  await expect(page.locator(".pdf-file-row").filter({ hasText: "Tamamlandı" })).toHaveCount(1, {
+    timeout: 30_000,
+  });
+});
+
 test("[images] image compressor ignores unrelated files in ZIP archives", async ({ page }) => {
   await page.goto("/tr/images/image-compressor");
   const png = Buffer.from(
@@ -310,6 +353,33 @@ test("[core] the tools directory searches the current grouped catalog", async ({
   await expect(cards).not.toHaveCount(0);
   await search.fill("");
   await expect(cards).toHaveCount(41);
+});
+
+test("[pdf] PDF merger falls back when Web Workers are unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "Worker", { configurable: true, value: undefined });
+  });
+  const makePdf = async (label: string) => {
+    const pdf = await PDFDocument.create();
+    pdf.addPage([300, 300]).drawText(label);
+    return Buffer.from(await pdf.save());
+  };
+  await page.goto("/tr/pdf/pdf-merger");
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: "fallback-first.pdf", mimeType: "application/pdf", buffer: await makePdf("First") },
+    { name: "fallback-second.pdf", mimeType: "application/pdf", buffer: await makePdf("Second") },
+  ]);
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const result = await PDFDocument.load(Buffer.concat(chunks));
+  expect(result.getPageCount()).toBe(2);
 });
 
 test("[pdf] global drag-and-drop adds a PDF to the active file tool", async ({ page }) => {

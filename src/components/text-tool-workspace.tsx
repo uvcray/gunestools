@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Copy, RotateCcw } from "lucide-react";
-import { diffLines } from "@/tools/text-diff/logic";
+import { validateDiffInput, type DiffRow } from "@/tools/text-diff/logic";
 import { convertCase, type CaseMode } from "@/tools/case-converter/logic";
 import { countTextStats } from "@/tools/word-counter/logic";
 
@@ -27,6 +27,7 @@ const copy = {
     title: "Title Case",
     sentence: "Sentence case",
     changed: "Changed lines are highlighted below.",
+    diffLimit: "Comparison is limited to 200,000 characters in total and 1,000 lines per input.",
     empty: "Your result will appear here.",
     slugHint: "Use the result in page URLs, filenames or content management systems.",
     find: "Find",
@@ -56,6 +57,7 @@ const copy = {
     title: "Başlık Biçimi",
     sentence: "Cümle biçimi",
     changed: "Değişen satırlar aşağıda vurgulanır.",
+    diffLimit: "Karşılaştırma toplam 200.000 karakter ve her girdi için 1.000 satırla sınırlıdır.",
     empty: "Sonuç burada görünecek.",
     slugHint: "Sonucu sayfa URL'lerinde, dosya adlarında veya içerik yönetim sistemlerinde kullan.",
     find: "Aranacak metin",
@@ -94,6 +96,10 @@ export function TextToolWorkspace({ slug, locale }: Props) {
   const [replaceText, setReplaceText] = useState("");
   const [descending, setDescending] = useState(false);
   const [reverseMode, setReverseMode] = useState<"characters" | "words" | "lines">("characters");
+  const [diff, setDiff] = useState<DiffRow[]>([]);
+  const diffWorkerRef = useRef<Worker | null>(null);
+  const diffRequestRef = useRef(0);
+  const diffLimitExceeded = slug === "text-diff" && !validateDiffInput(value, second).ok;
   const stats = useMemo(() => countTextStats(value), [value]);
   const result = useMemo(() => {
     if (slug === "case-converter") return convertCase(value, mode, locale);
@@ -129,7 +135,29 @@ export function TextToolWorkspace({ slug, locale }: Props) {
     }
     return value;
   }, [slug, value, mode, locale, findText, replaceText, descending, reverseMode]);
-  const diff = useMemo(() => diffLines(value, second), [value, second]);
+  useEffect(() => {
+    if (slug !== "text-diff") return;
+    const worker = new Worker(new URL("../workers/text-diff.worker.ts", import.meta.url), {
+      type: "module",
+    });
+    diffWorkerRef.current = worker;
+    worker.onmessage = (event: MessageEvent<{ id: number; rows?: DiffRow[]; error?: boolean }>) => {
+      if (event.data.id !== diffRequestRef.current) return;
+      setDiff(event.data.rows ?? []);
+    };
+    worker.onerror = () => setDiff([]);
+    return () => {
+      worker.terminate();
+      if (diffWorkerRef.current === worker) diffWorkerRef.current = null;
+    };
+  }, [slug]);
+
+  useEffect(() => {
+    if (slug !== "text-diff") return;
+    const id = ++diffRequestRef.current;
+    diffWorkerRef.current?.postMessage({ id, leftText: value, rightText: second });
+  }, [slug, value, second]);
+
   const handleCopy = async () => {
     const text =
       slug === "text-diff"
@@ -192,6 +220,11 @@ export function TextToolWorkspace({ slug, locale }: Props) {
             placeholder={t.secondPlaceholder}
             spellCheck={false}
           />
+          {diffLimitExceeded ? (
+            <p className="tool-hint" role="alert">
+              {t.diffLimit}
+            </p>
+          ) : null}
           <div className="diff-result">
             {diff.map((row, index) => (
               <div className={`diff-row diff-${row.kind}`} key={index}>

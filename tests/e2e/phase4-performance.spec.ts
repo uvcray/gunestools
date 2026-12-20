@@ -1,0 +1,148 @@
+import { expect, test } from "@playwright/test";
+import { PDFDocument } from "pdf-lib";
+
+test("[perf] Text Diff large-input responsiveness", async ({ page }, testInfo) => {
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Performance benchmark runs on desktop Chromium only",
+  );
+  await page.goto("/tr/tools/text-diff");
+  const left = Array.from({ length: 450 }, (_, i) => `row-${i}: ${"alpha".repeat(42)}`).join("\n");
+  const right = left
+    .replace("row-225:", "row-225-updated:")
+    .replace("row-300:", "row-300-updated:");
+  await page.evaluate(() => {
+    const state = window as Window & { __ticks?: number; __timer?: number };
+    state.__ticks = 0;
+    state.__timer = window.setInterval(() => state.__ticks!++, 10);
+  });
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const started = Date.now();
+  const inputs = page.locator("textarea.tool-textarea");
+  await inputs.nth(0).fill(left);
+  await inputs.nth(1).fill(right);
+  await expect(page.locator(".diff-result")).toContainText("updated", { timeout: 30_000 });
+  const elapsedMs = Date.now() - started;
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const ticks = await page.evaluate(() => {
+    const state = window as Window & { __ticks?: number; __timer?: number };
+    clearInterval(state.__timer);
+    return state.__ticks ?? 0;
+  });
+  console.log(
+    JSON.stringify({
+      benchmark: "text-diff",
+      chars: left.length + right.length,
+      elapsedMs,
+      heartbeatTicks: ticks,
+      mainHeapDeltaBytes:
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
+    }),
+  );
+  expect(ticks).toBeGreaterThan(0);
+});
+
+test("[perf] Image Compressor large-image worker processing", async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Performance benchmark runs on desktop Chromium only",
+  );
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2400;
+    canvas.height = 2400;
+    const context = canvas.getContext("2d")!;
+    const gradient = context.createLinearGradient(0, 0, 2400, 2400);
+    gradient.addColorStop(0, "#174b8a");
+    gradient.addColorStop(0.5, "#d9a441");
+    gradient.addColorStop(1, "#6b327e");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 2400, 2400);
+    const blob = await new Promise<Blob>((resolve) =>
+      canvas.toBlob((value) => resolve(value!), "image/png"),
+    );
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  await page.goto("/tr/images/image-compressor");
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles({ name: "large-gradient.png", mimeType: "image/png", buffer: Buffer.from(png) });
+  await page.getByRole("checkbox").check();
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const started = Date.now();
+  await page.getByRole("button", { name: "Sıkıştırmayı başlat" }).click();
+  await expect(page.locator(".pdf-file-row").filter({ hasText: "Tamamlandı" })).toHaveCount(1, {
+    timeout: 60_000,
+  });
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  console.log(
+    JSON.stringify({
+      benchmark: "image-compressor",
+      width: 2400,
+      height: 2400,
+      inputBytes: png.length,
+      elapsedMs: Date.now() - started,
+      mainHeapDeltaBytes:
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
+    }),
+  );
+});
+
+test("[perf] PDF worker merges two 40-page documents", async ({ page }, testInfo) => {
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Performance benchmark runs on desktop Chromium only",
+  );
+  const makePdf = async (prefix: string) => {
+    const document = await PDFDocument.create();
+    for (let i = 0; i < 40; i++) document.addPage([595, 842]).drawText(`${prefix} page ${i + 1}`);
+    return Buffer.from(await document.save());
+  };
+  const first = await makePdf("first");
+  const second = await makePdf("second");
+  await page.goto("/tr/pdf/pdf-merger");
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: "large-a.pdf", mimeType: "application/pdf", buffer: first },
+    { name: "large-b.pdf", mimeType: "application/pdf", buffer: second },
+  ]);
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const started = Date.now();
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 60_000 });
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  console.log(
+    JSON.stringify({
+      benchmark: "pdf-merge",
+      pages: 80,
+      inputBytes: first.length + second.length,
+      elapsedMs: Date.now() - started,
+      mainHeapDeltaBytes:
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
+    }),
+  );
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Eye, EyeOff, FilePlus2, Save, ZoomIn, ZoomOut } from "lucide-react";
 import { readPsd, writePsd } from "ag-psd";
 import { downloadBlob as download } from "@/lib/browser-files";
@@ -135,6 +135,59 @@ async function validatePsdHeader(file: File) {
   );
 }
 
+function useLayerPreviewUrls(layers: Array<{ layer: PsdLayer }>) {
+  const [urls, setUrls] = useState<Map<HTMLCanvasElement, string>>(() => new Map());
+  const urlsRef = useRef(new Map<HTMLCanvasElement, string>());
+
+  useEffect(() => {
+    let cancelled = false;
+    const canvases = Array.from(
+      new Set(
+        layers
+          .map(({ layer }) => layer.canvas)
+          .filter((canvas): canvas is HTMLCanvasElement => Boolean(canvas)),
+      ),
+    );
+    const active = new Set(canvases);
+
+    for (const [canvas, url] of urlsRef.current) {
+      if (!active.has(canvas)) {
+        URL.revokeObjectURL(url);
+        urlsRef.current.delete(canvas);
+      }
+    }
+
+    const missing = canvases.filter((canvas) => !urlsRef.current.has(canvas));
+    const createMissingUrls = async () => {
+      await Promise.resolve();
+      for (const canvas of missing) {
+        if (cancelled) return;
+        const blob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, "image/png"),
+        );
+        if (cancelled) return;
+        if (blob) urlsRef.current.set(canvas, URL.createObjectURL(blob));
+      }
+      if (!cancelled) setUrls(new Map(urlsRef.current));
+    };
+    void createMissingUrls();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [layers]);
+
+  useEffect(
+    () => () => {
+      urlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+      urlsRef.current.clear();
+    },
+    [],
+  );
+
+  return urls;
+}
+
 export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   const t = words[locale];
   const [psd, setPsd] = useState<PsdDocument | null>(null);
@@ -146,6 +199,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
   const [form, setForm] = useState({ x: 0, y: 0, width: 1, height: 1, rotation: 0 });
   const layers = useMemo(() => flatten(psd?.children), [psd]);
+  const previewUrls = useLayerPreviewUrls(layers);
 
   const chooseFile = async (file?: File) => {
     if (!file) return;
@@ -415,7 +469,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                     >
                       <span className="psd-layer-thumb">
                         {layer.canvas ? (
-                          <img src={layer.canvas.toDataURL("image/png")} alt="" />
+                          <img src={previewUrls.get(layer.canvas)} alt="" />
                         ) : (
                           <span />
                         )}
@@ -462,7 +516,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                       .map(({ layer }, index) => (
                         <img
                           key={index}
-                          src={layer.canvas!.toDataURL("image/png")}
+                          src={previewUrls.get(layer.canvas!)}
                           alt=""
                           draggable={false}
                           style={{
