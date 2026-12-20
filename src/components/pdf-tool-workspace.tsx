@@ -106,6 +106,8 @@ function isPdf(bytes: Uint8Array) {
 export function PdfToolWorkspace({ slug, locale }: Props) {
   const t = copy[locale];
   const cancelRef = useRef(false);
+  const pdfWorkerRef = useRef<Worker | null>(null);
+  const pdfWorkerRequestRef = useRef(0);
   const imageMode = slug === "image-to-pdf";
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
@@ -159,13 +161,18 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
     setResult(null);
     try {
       const { PDFDocument, degrees } = await import("pdf-lib");
+      const usePdfWorker =
+        typeof Worker !== "undefined" &&
+        ["pdf-merger", "pdf-splitter", "pdf-rotate"].includes(slug);
       if (!imageMode) {
         for (const file of files) {
           if (cancelRef.current) throw new Error("cancelled");
           if (!validatePdfMetadata(file).ok || !(await hasPdfSignature(file)))
             throw new Error("format");
-          const inspected = await PDFDocument.load(await file.arrayBuffer());
-          if (!validatePdfPageCount(inspected.getPageCount()).ok) throw new Error("pages");
+          if (!usePdfWorker) {
+            const inspected = await PDFDocument.load(await file.arrayBuffer());
+            if (!validatePdfPageCount(inspected.getPageCount()).ok) throw new Error("pages");
+          }
         }
       } else {
         for (const file of files) {
@@ -176,9 +183,76 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
           if (!valid.ok) throw new Error("pages");
         }
       }
-      let blob: Blob;
+      let blob: Blob | null = null;
       let filename = "";
-      if (slug === "pdf-merger") {
+      let workerProcessed = false;
+
+      if (usePdfWorker) {
+        let worker: Worker | null = null;
+        try {
+          worker = new Worker(new URL("../workers/pdf-transform.worker.ts", import.meta.url), {
+            type: "module",
+          });
+        } catch {
+          worker = null;
+        }
+
+        if (worker) {
+          const requestId = ++pdfWorkerRequestRef.current;
+          pdfWorkerRef.current = worker;
+          try {
+            const buffers = await Promise.all(files.map((file) => file.arrayBuffer()));
+            blob = await new Promise<Blob>((resolve, reject) => {
+              worker!.onmessage = (
+                event: MessageEvent<
+                  | { id: number; type: "result"; blob: Blob }
+                  | { id: number; type: "cancelled" }
+                  | { id: number; type: "error"; message: string }
+                >,
+              ) => {
+                const response = event.data;
+                if (response.id !== requestId) return;
+                if (response.type === "result") resolve(response.blob);
+                else if (response.type === "cancelled") reject(new Error("cancelled"));
+                else reject(new Error(response.message));
+              };
+              worker!.onerror = () => reject(new Error("worker-failed"));
+              worker!.onmessageerror = () => reject(new Error("worker-failed"));
+              worker!.postMessage(
+                {
+                  type: "process",
+                  id: requestId,
+                  slug,
+                  files: files.map((file, index) => ({ name: file.name, buffer: buffers[index] })),
+                  angle,
+                  pdfPagesLimit: FILE_LIMITS.pdfPages,
+                  zipEntriesLimit: FILE_LIMITS.zipEntries,
+                },
+                buffers,
+              );
+            });
+            if (slug === "pdf-merger") {
+              filename = `${files[0].name.replace(/\\.pdf$/i, "")}-merged.pdf`;
+            } else if (!workerProcessed && slug === "pdf-splitter") {
+              filename = `${files[0].name.replace(/\\.pdf$/i, "")}${files.length > 1 ? `-and-${files.length - 1}-more` : ""}-split-pages.zip`;
+            } else {
+              filename = `${files[0].name.replace(/\\.pdf$/i, "")}-rotated.pdf`;
+            }
+            workerProcessed = true;
+          } catch (workerError) {
+            const message = workerError instanceof Error ? workerError.message : "";
+            if (cancelRef.current || message === "cancelled") throw new Error("cancelled");
+            if (message !== "worker-failed" && !(workerError instanceof DOMException && workerError.name === "DataCloneError")) {
+              throw workerError;
+            }
+          } finally {
+            if (pdfWorkerRef.current === worker) pdfWorkerRef.current = null;
+            worker.terminate();
+          }
+        }
+      }
+
+      if (!workerProcessed && slug === "pdf-merger") {
         if (files.length < 2) throw new Error("files");
         const merged = await PDFDocument.create();
         let mergedPageCount = 0;
@@ -187,6 +261,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
           const bytes = new Uint8Array(await file.arrayBuffer());
           if (!isPdf(bytes)) throw new Error("format");
           const source = await PDFDocument.load(bytes);
+          if (!validatePdfPageCount(source.getPageCount()).ok) throw new Error("pages");
           mergedPageCount += source.getPageCount();
           if (mergedPageCount > FILE_LIMITS.pdfPages) throw new Error("pages");
           const pages = await merged.copyPages(source, source.getPageIndices());
@@ -204,6 +279,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
           const bytes = new Uint8Array(await files[f].arrayBuffer());
           if (!isPdf(bytes)) throw new Error("format");
           const source = await PDFDocument.load(bytes);
+          if (!validatePdfPageCount(source.getPageCount()).ok) throw new Error("pages");
           for (let i = 0; i < source.getPageCount(); i++) {
             if (cancelRef.current) throw new Error("cancelled");
             splitPageCount++;
@@ -217,11 +293,12 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
         }
         blob = await zip.generateAsync({ type: "blob" });
         filename = `${files[0].name.replace(/\.pdf$/i, "")}${files.length > 1 ? `-and-${files.length - 1}-more` : ""}-split-pages.zip`;
-      } else if (slug === "pdf-rotate") {
+      } else if (!workerProcessed && slug === "pdf-rotate") {
         if (files.length !== 1) throw new Error("files");
         const bytes = new Uint8Array(await files[0].arrayBuffer());
         if (!isPdf(bytes)) throw new Error("format");
         const doc = await PDFDocument.load(bytes);
+        if (!validatePdfPageCount(doc.getPageCount()).ok) throw new Error("pages");
         doc
           .getPages()
           .forEach((page) =>
@@ -230,7 +307,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
         const out = await doc.save({ useObjectStreams: true });
         blob = new Blob([out.slice().buffer as ArrayBuffer], { type: "application/pdf" });
         filename = `${files[0].name.replace(/\.pdf$/i, "")}-rotated.pdf`;
-      } else if (slug === "pdf-to-image") {
+      } else if (!workerProcessed && slug === "pdf-to-image") {
         if (files.length !== 1) throw new Error("files");
         const bytes = new Uint8Array(await files[0].arrayBuffer());
         if (!isPdf(bytes)) throw new Error("format");
@@ -277,7 +354,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
         if (cancelRef.current) throw new Error("cancelled");
         blob = await zip.generateAsync({ type: "blob" });
         filename = `${files[0].name.replace(/\.pdf$/i, "")}-pages-${format}.zip`;
-      } else if (slug === "image-to-pdf") {
+      } else if (!workerProcessed && slug === "image-to-pdf") {
         const doc = await PDFDocument.create();
         for (const file of files) {
           if (cancelRef.current) throw new Error("cancelled");
@@ -316,7 +393,8 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
         const out = await doc.save({ useObjectStreams: true });
         blob = new Blob([out.slice().buffer as ArrayBuffer], { type: "application/pdf" });
         filename = `${files[0].name.replace(/\.[^.]+$/, "")}-converted.pdf`;
-      } else throw new Error("tool");
+      } else if (!workerProcessed) throw new Error("tool");
+      if (!blob) throw new Error("process");
       if (cancelRef.current) {
         setStatus(t.cancelled);
         return;
@@ -430,6 +508,10 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
             className="secondary-button"
             onClick={() => {
               cancelRef.current = true;
+              pdfWorkerRef.current?.postMessage({
+                type: "cancel",
+                id: pdfWorkerRequestRef.current,
+              });
             }}
           >
             {t.cancel}
