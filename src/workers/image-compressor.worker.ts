@@ -1,4 +1,4 @@
-type InitRequest = { id: number; type: "init"; file: Blob };
+type InitRequest = { id: number; type: "init"; bitmap: ImageBitmap };
 type EncodeRequest = {
   id: number;
   type: "encode";
@@ -27,7 +27,7 @@ scope.onmessage = async (event) => {
   try {
     if (request.type === "init") {
       bitmap?.close();
-      bitmap = await createImageBitmap(request.file);
+      bitmap = request.bitmap;
       scope.postMessage({ id: request.id, type: "ready" });
       return;
     }
