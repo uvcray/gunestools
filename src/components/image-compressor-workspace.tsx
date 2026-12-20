@@ -139,10 +139,12 @@ type ImageWorkerResponse =
   | { id: number; type: "encoded"; blob: Blob }
   | { id: number; type: "error"; message: string };
 
-type ImageWorkerRequest =
-  | { id: number; type: "init"; bitmap: ImageBitmap }
-  | { id: number; type: "encode"; scale: number; quality: number; mime: string }
-  | { id: number; type: "close" };
+type ImageWorkerPayload =
+  | { type: "init"; bitmap: ImageBitmap }
+  | { type: "encode"; scale: number; quality: number; mime: string }
+  | { type: "close" };
+
+type ImageWorkerRequest = ImageWorkerPayload & { id: number };
 
 type OffscreenEncoder = {
   encode: (scale: number, quality: number, mime: string) => Promise<Blob | null>;
@@ -183,7 +185,7 @@ async function createOffscreenEncoder(bitmap: ImageBitmap): Promise<OffscreenEnc
     worker.terminate();
   };
 
-  const send = (message: Omit<ImageWorkerRequest, "id">, transfer: Transferable[] = []) =>
+  const send = (message: ImageWorkerPayload, transfer: Transferable[] = []) =>
     new Promise<ImageWorkerResponse>((resolve, reject) => {
       if (failed) {
         reject(new Error("image-worker-failed"));
