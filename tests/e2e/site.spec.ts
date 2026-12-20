@@ -178,7 +178,7 @@ test("[developer] QR generation falls back to the main thread when Web Workers a
   await page.goto("/tr/developer/qr-code-tools");
   await page.getByRole("tab", { name: "Oluştur" }).click();
   await page.locator("textarea").fill("fallback-check");
-  await page.locator("button.primary-button").click();
+  await page.getByRole("button", { name: "Oluştur" }).click();
   await expect(page.locator("img.qr-preview")).toBeVisible();
 });
 
