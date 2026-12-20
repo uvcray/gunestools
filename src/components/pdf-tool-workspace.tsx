@@ -436,7 +436,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
           </button>
         ) : null}
         {result ? (
-          <button className="primary-button" onClick={() => downloadBlob(result, resultName)}>
+          <button className="primary-button" onClick={() => downloadBlob(result, resultName, 1500)}>
             <Download size={15} />
             {t.download}
           </button>
