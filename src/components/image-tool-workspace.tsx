@@ -179,7 +179,8 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           targetHeight < 1 ||
           targetWidth > 12000 ||
           targetHeight > 12000
-        ) throw new Error("size");
+        )
+          throw new Error("size");
         canvas.width = targetWidth;
         canvas.height = targetHeight;
         if (!validateImageDimensions(canvas.width, canvas.height).ok) {
@@ -235,7 +236,9 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
         <>
           <div className="image-file-summary">
             <span>{name}</span>
-            <small>{width} × {height} px · {formatFileSize(size)}</small>
+            <small>
+              {width} × {height} px · {formatFileSize(size)}
+            </small>
             <label className="image-replace">
               {t("replace")}
               <input
@@ -290,7 +293,9 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
               </label>
               {slug === "image-compressor" ? (
                 <label className="image-field">
-                  <span>{t("quality")}: {quality}%</span>
+                  <span>
+                    {t("quality")}: {quality}%
+                  </span>
                   <input
                     type="range"
                     min="10"
@@ -308,10 +313,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
               <span className="workspace-label">{t("input")}</span>
               <div className="image-preview-frame">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={src}
-                  alt={locale === "tr" ? "Seçilen görsel" : "Selected image"}
-                />
+                <img src={src} alt={locale === "tr" ? "Seçilen görsel" : "Selected image"} />
               </div>
             </div>
             {output ? (
@@ -319,10 +321,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
                 <span className="workspace-label">{t("output")}</span>
                 <div className="image-preview-frame">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={output}
-                    alt={locale === "tr" ? "İşlenmiş sonuç" : "Processed result"}
-                  />
+                  <img src={output} alt={locale === "tr" ? "İşlenmiş sonuç" : "Processed result"} />
                 </div>
                 <small className="image-output-size">{formatFileSize(outputSize)}</small>
               </div>
@@ -345,8 +344,16 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           </div>
         </>
       )}
-      {error ? <p className="image-error" role="alert">{error}</p> : null}
-      {status ? <p className="image-status" role="status">{status}</p> : null}
+      {error ? (
+        <p className="image-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {status ? (
+        <p className="image-status" role="status">
+          {status}
+        </p>
+      ) : null}
       <p className="calc-local-note">{t("local")}</p>
     </div>
   );
