@@ -77,7 +77,7 @@ export function PdfUtilityWorkspace({ slug, locale }: Props) {
       setFile(incoming);
       setPages([]);
       setSelected(0);
-    } else if (incoming.type === "text/plain" || /\\.txt$/i.test(incoming.name)) {
+    } else if (incoming.type === "text/plain" || /\.txt$/i.test(incoming.name)) {
       void incoming.text().then(setText).catch(() => setError(t("error")));
     } else {
       setError(t("error"));
