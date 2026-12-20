@@ -379,12 +379,6 @@
     "cancelled": "İşlem iptal edildi."
   },
   "FinancialCalculatorsWorkspace": {
-    "tabs": [
-      "Yüzde",
-      "İndirim",
-      "KDV",
-      "Bahşiş"
-    ],
     "amount": "Tutar",
     "rate": "Oran (%)",
     "people": "Kişi sayısı",
@@ -402,7 +396,11 @@
     "tip": "Bahşiş tutarı",
     "perPerson": "Kişi başı",
     "local": "Hesaplamalar tarayıcında yapılır.",
-    "invalid": "Geçerli değerler gir."
+    "invalid": "Geçerli değerler gir.",
+    "tabPercentage": "Yüzde",
+    "tabDiscount": "İndirim",
+    "tabVat": "KDV",
+    "tabTip": "Bahşiş"
   },
   "QrScannerWorkspace": {
     "upload": "Görsel seç",
