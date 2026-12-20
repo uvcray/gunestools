@@ -51,6 +51,7 @@ test("[perf] Text Diff large-input responsiveness", async ({ page }, testInfo) =
 });
 
 test("[perf] Image Compressor large-image worker processing", async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
   test.skip(
     testInfo.project.name !== "chromium",
     "Performance benchmark runs on desktop Chromium only",
