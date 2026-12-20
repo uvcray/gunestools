@@ -131,6 +131,7 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
       value,
       toJson ? "converted.json" : "converted.csv",
       toJson ? "application/json;charset=utf-8" : "text/csv;charset=utf-8",
+      15000,
     );
   };
 
