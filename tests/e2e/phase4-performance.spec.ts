@@ -428,7 +428,9 @@ test("[perf] Image Resizer and Converter large-image processing", async ({
   }
 });
 
-test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({ page }, testInfo) => {
+test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({
+  page,
+}, testInfo) => {
   test.setTimeout(120_000);
   test.skip(
     testInfo.project.name !== "chromium",
