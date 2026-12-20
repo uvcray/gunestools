@@ -24,6 +24,11 @@ export function downloadBlob(blob: Blob, filename: string, revokeDelayMs = 1000)
   window.setTimeout(() => URL.revokeObjectURL(url), revokeDelayMs);
 }
 
-export function downloadText(value: string, filename: string, mimeType: string, revokeDelayMs = 1000): void {
+export function downloadText(
+  value: string,
+  filename: string,
+  mimeType: string,
+  revokeDelayMs = 1000,
+): void {
   downloadBlob(new Blob([value], { type: mimeType }), filename, revokeDelayMs);
 }
