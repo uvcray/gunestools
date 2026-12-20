@@ -42,7 +42,9 @@ test("[perf] Text Diff large-input responsiveness", async ({ page }, testInfo) =
       elapsedMs,
       heartbeatTicks: ticks,
       mainHeapDeltaBytes:
-        heapBeforeBytes !== null && heapAfterBytes !== null ? heapAfterBytes - heapBeforeBytes : null,
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
     }),
   );
   expect(ticks).toBeGreaterThan(0);
@@ -95,7 +97,9 @@ test("[perf] Image Compressor large-image worker processing", async ({ page }, t
       inputBytes: png.length,
       elapsedMs: Date.now() - started,
       mainHeapDeltaBytes:
-        heapBeforeBytes !== null && heapAfterBytes !== null ? heapAfterBytes - heapBeforeBytes : null,
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
     }),
   );
 });
@@ -135,7 +139,9 @@ test("[perf] PDF worker merges two 40-page documents", async ({ page }, testInfo
       inputBytes: first.length + second.length,
       elapsedMs: Date.now() - started,
       mainHeapDeltaBytes:
-        heapBeforeBytes !== null && heapAfterBytes !== null ? heapAfterBytes - heapBeforeBytes : null,
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
     }),
   );
 });
