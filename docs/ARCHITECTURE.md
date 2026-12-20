@@ -25,7 +25,6 @@ src/
     tools/
     calculators/
     images/
-    pdf/
     developer/
     about/
     privacy/
@@ -47,35 +46,50 @@ src/
     routing.ts
     request.ts
     navigation.ts
-  lib/
-    file-validation.ts
-    seo.ts
   messages/
     en.json
     tr.json
+  tools/
+    catalog.ts
+    registry.ts
+    <tool-name>/
+      meta.ts
+      workspace.tsx
+      logic.ts (where applicable)
+  lib/
+    file-validation.ts
+    global-file-drop.ts
+    seo.ts
 ```
 
-## Tool inventory
+The tree above is a conceptual map, not an exhaustive file listing. Tool-specific modules vary with each tool's complexity.
 
-The five registries in `src/config/*-tools.ts` define tool slugs, localized titles and descriptions. Counts are derived from those registries.
+## Tool inventory and registry
 
-Target inventory: **41 tools** across PDF & Documents (9), Images (9), Text (4), Calculators (8) and Developer Tools (11).
+The category metadata collections in the catalog/config layer define tool slugs and localized metadata. `src/tools/registry.ts` composes those collections with typed, lazy workspace imports. Route lookup and category listings are derived from the composed registry. The current target inventory is **41 tools** across PDF & Documents (9), Images (9), Text (4), Calculators (8) and Developer Tools (11).
+
+Keep catalog metadata, workspace entry points and route behavior aligned. Do not introduce runtime plugin discovery for this fixed catalog.
 
 ## Rendering and execution
 
 - Prefer Server Components for static content, metadata and localized guidance.
 - Use Client Components only for interactive workspaces.
-- Mount the shared `GlobalFileDropzone` at the locale layout so file-capable workspaces share the same drag-and-drop interaction.
-- Dynamically import large processing libraries only when the corresponding tool runs.
-- Move CPU-heavy work to Web Workers where practical.
+- Dynamically load large processing libraries only when the corresponding tool runs.
 - Keep file bytes in browser memory; do not upload files to application routes by default.
 - Apply shared file, PDF page, image pixel and ZIP expansion limits before expensive processing.
 - Revoke Blob URLs and release object references when no longer needed.
 - Handle cancellation, malformed files and browser capability gaps explicitly.
+- Keep complex workspaces modular around cohesive responsibilities; avoid splitting small tools without a maintenance or testability benefit.
+
+## Global file handoff
+
+The locale-level global dropzone dispatches an explicit `File[]` payload through the shared contract in `src/lib/global-file-drop.ts`. File-capable workspaces subscribe using `useGlobalFileDrop` and pass received files through their own validation and processing paths. The optional target reference distinguishes workflows such as opening a document versus inserting pages into an existing document.
+
+The handoff does not discover inputs through global DOM selectors and does not assign synthetic `DataTransfer` objects to input elements. See [ADR 0004](adr/0004-explicit-global-file-handoff.md).
 
 ## Localization and routing
 
-Supported locale routes are `en` and `tr`. Every active page, tool title, description and workspace interface must use the selected locale. No additional locale resources or routes should be introduced without an explicit product decision.
+Supported locale routes are `en` and `tr`. Translation resources are centralized in `src/messages/en.json` and `src/messages/tr.json`; routing and navigation are centralized in `src/i18n/`. Every active page, tool title, description and workspace interface must use the selected locale. No additional locale resources or routes should be introduced without an explicit product decision.
 
 The root HTML element must carry the active locale in `lang`. Locale switching should preserve equivalent routes only when the target page exists.
 
@@ -109,3 +123,13 @@ Before a commit is release-ready:
 8. Representative browser workflows, mobile, keyboard and accessibility checks are completed.
 
 CI uses Node.js 22, a committed npm lockfile and `npm ci` for deterministic installation.
+
+## Architecture decision records
+
+The following records explain the major architectural choices and their trade-offs:
+
+- [ADR 0001: Tool catalog and lazy workspace registry](adr/0001-tool-registry-and-lazy-workspaces.md)
+- [ADR 0002: Modular PSD Editor workspace](adr/0002-modular-psd-editor.md)
+- [ADR 0003: Centralized English and Turkish localization](adr/0003-centralized-localization.md)
+- [ADR 0004: Explicit global file-drop handoff](adr/0004-explicit-global-file-handoff.md)
+- [ADR 0005: Measurement-driven Web Worker strategy](adr/0005-measurement-driven-worker-strategy.md)
