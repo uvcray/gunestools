@@ -112,8 +112,10 @@ test("ZIP validation rejects negative and non-integer metadata", () => {
 
 test("validateFileSize enforces positive per-file byte limits", () => {
   assert.deepEqual(validateFileSize(file("small.txt", 1024), 2048), { ok: true });
+  assert.deepEqual(validateFileSize(file("limit.txt", 2048), 2048), { ok: true });
   assert.equal(validateFileSize(file("empty.txt", 0), 2048).reason, "too-large");
   assert.equal(validateFileSize(file("large.txt", 2049), 2048).reason, "too-large");
+  assert.equal(validateFileSize(file("fractional.txt", 1.5), 2048).reason, "too-large");
   assert.equal(validateFileSize(file("small.txt", 1024), 0).reason, "invalid-type");
   assert.equal(validateFileSize(file("small.txt", 1024), 1.5).reason, "invalid-type");
 });
