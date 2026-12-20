@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { PDFDocument } from "pdf-lib";
 import { writePsd } from "ag-psd";
@@ -518,6 +519,74 @@ test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({
       benchmark: "image-metadata-cleaner",
       width,
       height,
+      inputBytes: input.length,
+      elapsedMs,
+      heartbeatTicks,
+      mainHeapDeltaBytes:
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
+    }),
+  );
+  expect(heartbeatTicks).toBeGreaterThan(0);
+});
+
+test("[perf] HEIC to JPG conversion of a tiled 12 MP image", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Performance benchmark runs on desktop Chromium only",
+  );
+
+  const response = await page.request.get(
+    "https://heic.fyi/samples/grid-12mp-512px-tiles.heic",
+  );
+  expect(response.ok()).toBeTruthy();
+  const input = await response.body();
+  expect(createHash("sha256").update(input).digest("hex")).toBe(
+    "ed14b6e639fc61ce19b933163579ea23f226aa2f0a78cb757753628bcee0e55e",
+  );
+
+  await page.goto("/tr/images/heic-to-jpg");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "grid-12mp-512px-tiles.HEIC",
+    mimeType: "image/heic",
+    buffer: input,
+  });
+  await page.evaluate(() => {
+    const state = window as Window & { __ticks?: number; __timer?: number };
+    state.__ticks = 0;
+    state.__timer = window.setInterval(() => state.__ticks!++, 10);
+  });
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const started = Date.now();
+  await page.getByRole("button", { name: "Dönüştür ve temizle" }).click();
+  await expect(page.getByRole("status")).toContainText("JPG oluşturuldu.", {
+    timeout: 60_000,
+  });
+  const output = page.locator('img[alt="Cleaned JPG preview"]');
+  await expect(output).toBeVisible({ timeout: 30_000 });
+  await expect(output).toHaveJSProperty("naturalWidth", 4032);
+  await expect(output).toHaveJSProperty("naturalHeight", 3024);
+  const elapsedMs = Date.now() - started;
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const heartbeatTicks = await page.evaluate(() => {
+    const state = window as Window & { __ticks?: number; __timer?: number };
+    clearInterval(state.__timer);
+    return state.__ticks ?? 0;
+  });
+
+  console.log(
+    JSON.stringify({
+      benchmark: "heic-to-jpg",
+      width: 4032,
+      height: 3024,
       inputBytes: input.length,
       elapsedMs,
       heartbeatTicks,
