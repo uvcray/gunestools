@@ -3,6 +3,7 @@
 @import "@fontsource/noto-sans/500.css";
 @import "@fontsource/noto-sans/600.css";
 @import "@fontsource/noto-sans/700.css";
+
 :root {
   --bg: #f5f4f1;
   --surface: #fffefa;
