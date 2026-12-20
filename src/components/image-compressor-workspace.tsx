@@ -347,7 +347,11 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           item.blob!,
         ),
       );
-      downloadBlob(await archive.generateAsync({ type: "blob" }), "raykit-compressed-images.zip", 15000);
+      downloadBlob(
+        await archive.generateAsync({ type: "blob" }),
+        "raykit-compressed-images.zip",
+        15000,
+      );
     } catch {
       setError(t.error);
     } finally {
