@@ -232,11 +232,11 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
               );
             });
             if (slug === "pdf-merger") {
-              filename = `${files[0].name.replace(/\\.pdf$/i, "")}-merged.pdf`;
-            } else if (!workerProcessed && slug === "pdf-splitter") {
-              filename = `${files[0].name.replace(/\\.pdf$/i, "")}${files.length > 1 ? `-and-${files.length - 1}-more` : ""}-split-pages.zip`;
+              filename = `${files[0].name.replace(/\.pdf$/i, "")}-merged.pdf`;
+            } else if (slug === "pdf-splitter") {
+              filename = `${files[0].name.replace(/\.pdf$/i, "")}${files.length > 1 ? `-and-${files.length - 1}-more` : ""}-split-pages.zip`;
             } else {
-              filename = `${files[0].name.replace(/\\.pdf$/i, "")}-rotated.pdf`;
+              filename = `${files[0].name.replace(/\.pdf$/i, "")}-rotated.pdf`;
             }
             workerProcessed = true;
           } catch (workerError) {
@@ -270,7 +270,7 @@ export function PdfToolWorkspace({ slug, locale }: Props) {
         const bytes = await merged.save({ useObjectStreams: true });
         blob = new Blob([bytes.slice().buffer as ArrayBuffer], { type: "application/pdf" });
         filename = `${files[0].name.replace(/\.pdf$/i, "")}-merged.pdf`;
-      } else if (slug === "pdf-splitter") {
+      } else if (!workerProcessed && slug === "pdf-splitter") {
         const JSZip = (await import("jszip")).default;
         const zip = new JSZip();
         let splitPageCount = 0;
