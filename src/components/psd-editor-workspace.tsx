@@ -185,7 +185,8 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       setPsd(parsed);
       setFilename(file.name.replace(/\.psd$/i, "") || "design");
       setCanvasSize({ width: parsed.width, height: parsed.height });
-      const firstLayer = flattenLayers(parsed.children).find((item) => item.layer.canvas)?.layer ?? null;
+      const firstLayer = flattenLayers(parsed.children).find((item) => item.layer.canvas)?.layer ??
+        null;
       setSelected(firstLayer);
       if (firstLayer) {
         setForm({
