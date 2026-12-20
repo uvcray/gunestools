@@ -16,8 +16,6 @@ type Locale = "en" | "tr";
 type Tab = FinancialTab;
 type Result = [FinancialResultKey, number];
 
-
-
 export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
   const t = useTranslations("FinancialCalculatorsWorkspace");
   const tabLabels: Record<FinancialTab, string> = {
@@ -75,7 +73,11 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
       <div className="calc-fields">
         <label className="calc-field">
           <span>
-            {tab === "vat" && vatMode === "extract" ? t("gross") : tab === "vat" ? t("net") : t("amount")}
+            {tab === "vat" && vatMode === "extract"
+              ? t("gross")
+              : tab === "vat"
+                ? t("net")
+                : t("amount")}
           </span>
           <input
             type="number"
