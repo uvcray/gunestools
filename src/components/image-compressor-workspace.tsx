@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Download, FileArchive, FilePlus2, LoaderCircle, Trash2, XCircle } from "lucide-react";
 import { downloadBlob, formatFileSize } from "@/lib/browser-files";
 import { findBestImageEncoding } from "@/tools/image-compressor/logic";
@@ -23,50 +24,7 @@ type Entry = {
 };
 type Props = { locale: "en" | "tr" };
 
-const words = {
-  en: {
-    upload: "Drop images or a ZIP file here, or click to choose",
-    adding: "Loading files into your browser…",
-    hint: "JPEG and PNG keep their format. WebP, GIF and BMP images are converted to JPEG. ZIP archives are supported.",
-    target: "Target size",
-    force: "Process files already below the target",
-    start: "Start compression",
-    cancel: "Cancel processing",
-    zip: "Download all as ZIP",
-    clear: "Clear list",
-    wait: "Processing…",
-    pending: "Waiting",
-    done: "Done",
-    small: "Smallest result; target not reached",
-    failed: "Could not process this image",
-    cancelled: "Cancelled",
-    download: "Download",
-    remove: "Remove",
-    local: "All processing happens in your browser. Files are never uploaded.",
-    error: "Could not read this file or ZIP archive. Check its format and size.",
-  },
-  tr: {
-    upload: "Görselleri veya ZIP dosyasını buraya bırak ya da seç",
-    adding: "Dosyalar tarayıcıya yükleniyor…",
-    hint: "JPEG ve PNG biçimleri korunur. WebP, GIF ve BMP görselleri JPEG formatına dönüştürülür. ZIP arşivleri desteklenir.",
-    target: "Hedef boyut",
-    force: "Hedef boyutun altındaki dosyaları da işle",
-    start: "Sıkıştırmayı başlat",
-    cancel: "İşlemi iptal et",
-    zip: "Tümünü ZIP indir",
-    clear: "Listeyi temizle",
-    wait: "İşleniyor…",
-    pending: "Bekliyor",
-    done: "Tamamlandı",
-    small: "En düşük boyut elde edildi; hedefe ulaşılamadı",
-    failed: "Görsel işlenemedi",
-    cancelled: "İptal edildi",
-    download: "İndir",
-    remove: "Kaldır",
-    local: "Tüm işlemler tarayıcında yapılır. Dosyalar sunucuya yüklenmez.",
-    error: "Dosya veya ZIP arşivi okunamadı. Formatını ve boyutunu kontrol et.",
-  },
-};
+
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp"]);
 const imageMimeByExtension: Record<string, string> = {
   jpg: "image/jpeg",
@@ -224,7 +182,7 @@ async function createOffscreenEncoder(bitmap: ImageBitmap): Promise<OffscreenEnc
 }
 
 export function ImageCompressorWorkspace({ locale }: Props) {
-  const t = words[locale];
+  const t = useTranslations("ImageCompressorWorkspace");
   const [items, setItems] = useState<Entry[]>([]);
   const itemsRef = useRef<Entry[]>([]);
   const cancelRef = useRef(false);
@@ -296,7 +254,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
               id: crypto.randomUUID(),
               file: extracted,
               url: URL.createObjectURL(extracted),
-              status: t.pending,
+              status: t("pending"),
               progress: 0,
             });
           }
@@ -314,7 +272,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             id: crypto.randomUUID(),
             file: normalizedFile,
             url: URL.createObjectURL(normalizedFile),
-            status: t.pending,
+            status: t("pending"),
             progress: 0,
           });
         }
@@ -327,7 +285,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
       setItems((current) => [...current, ...pending]);
     } catch {
       pending.forEach((item) => URL.revokeObjectURL(item.url));
-      setError(t.error);
+      setError(t("error"));
     } finally {
       setAdding(false);
     }
@@ -348,7 +306,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
       for (const item of queue) {
         if (cancelRef.current) break;
         if (item.blob) continue;
-        updateEntry(item.id, { status: t.wait, progress: 0 });
+        updateEntry(item.id, { status: t("wait"), progress: 0 });
         let bitmap: ImageBitmap | null = null;
         let offscreenEncoder: OffscreenEncoder | null = null;
         try {
@@ -359,7 +317,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
 
           if (item.file.size <= targetBytes && !force && !convertToJpeg) {
             updateEntry(item.id, {
-              status: t.done,
+              status: t("done"),
               blob: item.file,
               outName: safeName(item.file.name),
               progress: 100,
@@ -387,10 +345,10 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             onProgress: (progress) => updateEntry(item.id, { progress }),
           });
           if (encoding.status === "cancelled") {
-            updateEntry(item.id, { status: t.cancelled, progress: 0 });
+            updateEntry(item.id, { status: t("cancelled"), progress: 0 });
           } else {
             let result = encoding.blob;
-            const status = encoding.status === "small" ? t.small : t.done;
+            const status = encoding.status === "small" ? t("small") : t("done");
             if (!convertToJpeg && item.file.size <= targetBytes && result.size >= item.file.size)
               result = item.file;
             const originalName = safeName(item.file.name);
@@ -404,7 +362,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             });
           }
         } catch {
-          updateEntry(item.id, { status: t.failed, progress: 0 });
+          updateEntry(item.id, { status: t("failed"), progress: 0 });
         } finally {
           offscreenEncoder?.close();
           bitmap?.close();
@@ -434,7 +392,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         15000,
       );
     } catch {
-      setError(t.error);
+      setError(t("error"));
     } finally {
       setZipBusy(false);
     }
@@ -477,11 +435,11 @@ export function ImageCompressorWorkspace({ locale }: Props) {
         }}
       >
         <FilePlus2 size={26} />
-        <strong>{t.upload}</strong>
-        <span>{t.hint}</span>
+        <strong>{t("upload")}</strong>
+        <span>{t("hint")}</span>
         <input
           type="file"
-          aria-label={t.upload}
+          aria-label={t("upload")}
           multiple
           accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.zip,application/zip,application/x-zip-compressed"
           disabled={busy || adding}
@@ -494,12 +452,12 @@ export function ImageCompressorWorkspace({ locale }: Props) {
       {adding ? (
         <p className="image-compressor-loading" role="status">
           <LoaderCircle className="spin" size={15} />
-          {t.adding}
+          {t("adding")}
         </p>
       ) : null}
       <div className="pdf-settings">
         <label>
-          {t.target} (MB)
+          {t("target")} (MB)
           <input
             type="number"
             min="0.2"
@@ -517,7 +475,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             disabled={busy || adding}
             onChange={(event) => setForce(event.target.checked)}
           />
-          {t.force}
+          {t("force")}
         </label>
       </div>
       {items.map((item) => (
@@ -545,7 +503,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             <button
               type="button"
               onClick={() => downloadBlob(item.blob!, item.outName || "image", 15000)}
-              aria-label={t.download}
+              aria-label={t("download")}
             >
               <Download size={15} />
             </button>
@@ -554,7 +512,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             type="button"
             disabled={busy || adding}
             onClick={() => removeItem(item.id)}
-            aria-label={t.remove}
+            aria-label={t("remove")}
           >
             <Trash2 size={15} />
           </button>
@@ -569,10 +527,10 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           {busy ? (
             <>
               <LoaderCircle className="spin" size={15} />
-              {t.wait}
+              {t("wait")}
             </>
           ) : (
-            t.start
+            t("start")
           )}
         </button>
         {busy ? (
@@ -583,7 +541,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
             }}
           >
             <XCircle size={15} />
-            {t.cancel}
+            {t("cancel")}
           </button>
         ) : null}
         <button
@@ -594,12 +552,12 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           {zipBusy ? (
             <>
               <LoaderCircle className="spin" size={15} />
-              {t.wait}
+              {t("wait")}
             </>
           ) : (
             <>
               <FileArchive size={15} />
-              {t.zip}
+              {t("zip")}
             </>
           )}
         </button>
@@ -608,7 +566,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           disabled={!items.length || busy || adding}
           onClick={clear}
         >
-          {t.clear}
+          {t("clear")}
         </button>
       </div>
       {error ? (
@@ -616,7 +574,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           {error}
         </p>
       ) : null}
-      <p className="calc-local-note">{t.local}</p>
+      <p className="calc-local-note">{t("local")}</p>
     </div>
   );
 }
