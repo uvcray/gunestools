@@ -2,24 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Eye, EyeOff, FilePlus2, Save, ZoomIn, ZoomOut } from "lucide-react";
-import { readPsd, writePsd } from "ag-psd";
+import { readPsd, writePsd, type Psd } from "ag-psd";
+import { flattenLayers, patchLayerTree, type PsdLayer } from "@/tools/psd-editor/logic";
 import { downloadBlob as download } from "@/lib/browser-files";
 import { validateFileSize } from "@/lib/file-validation";
 
 type Locale = "en" | "tr";
-type PsdLayer = {
-  name?: string;
-  left?: number;
-  top?: number;
-  right?: number;
-  bottom?: number;
-  opacity?: number;
-  hidden?: boolean;
-  canvas?: HTMLCanvasElement;
-  children?: PsdLayer[];
-};
-type PsdDocument = { width: number; height: number; children?: PsdLayer[]; [key: string]: unknown };
-
 const words = {
   en: {
     open: "Open PSD",
@@ -81,38 +69,6 @@ const words = {
   },
 };
 
-function flatten(
-  layers: PsdLayer[] | undefined,
-  depth = 0,
-): Array<{ layer: PsdLayer; depth: number }> {
-  return (layers ?? []).flatMap((layer) => [
-    { layer, depth },
-    ...flatten(layer.children, depth + 1),
-  ]);
-}
-function patchLayerTree(
-  items: PsdLayer[] | undefined,
-  target: PsdLayer,
-  patch: Partial<PsdLayer>,
-): { layers: PsdLayer[]; selected: PsdLayer | null } {
-  let selected: PsdLayer | null = null;
-  const layers = (items ?? []).map((layer) => {
-    if (layer === target) {
-      selected = { ...layer, ...patch };
-      return selected;
-    }
-    if (layer.children) {
-      const nested = patchLayerTree(layer.children, target, patch);
-      if (nested.selected) {
-        selected = nested.selected;
-        return { ...layer, children: nested.layers };
-      }
-      return layer;
-    }
-    return layer;
-  });
-  return { layers, selected };
-}
 const MAX_PSD_PIXELS = 40_000_000;
 const MAX_PSD_DIMENSION = 30_000;
 
@@ -190,7 +146,7 @@ function useLayerPreviewUrls(layers: Array<{ layer: PsdLayer }>) {
 
 export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   const t = words[locale];
-  const [psd, setPsd] = useState<PsdDocument | null>(null);
+  const [psd, setPsd] = useState<Psd | null>(null);
   const [filename, setFilename] = useState("design");
   const [selected, setSelected] = useState<PsdLayer | null>(null);
   const [zoom, setZoom] = useState(0.6);
@@ -198,7 +154,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
   const [error, setError] = useState("");
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
   const [form, setForm] = useState({ x: 0, y: 0, width: 1, height: 1, rotation: 0 });
-  const layers = useMemo(() => flatten(psd?.children), [psd]);
+  const layers = useMemo(() => flattenLayers(psd?.children), [psd]);
   const previewUrls = useLayerPreviewUrls(layers);
 
   const chooseFile = async (file?: File) => {
@@ -217,7 +173,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       const parsed = readPsd(await file.arrayBuffer(), {
         skipThumbnail: true,
         logMissingFeatures: false,
-      }) as unknown as PsdDocument;
+      });
       if (
         !parsed.width ||
         !parsed.height ||
@@ -229,7 +185,8 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
       setPsd(parsed);
       setFilename(file.name.replace(/\.psd$/i, "") || "design");
       setCanvasSize({ width: parsed.width, height: parsed.height });
-      const firstLayer = flatten(parsed.children).find((item) => item.layer.canvas)?.layer ?? null;
+      const firstLayer =
+        flattenLayers(parsed.children).find((item) => item.layer.canvas)?.layer ?? null;
       setSelected(firstLayer);
       if (firstLayer) {
         setForm({
@@ -326,7 +283,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
     setBusy(true);
     setError("");
     try {
-      const bytes = writePsd(psd as never);
+      const bytes = writePsd(psd);
       download(new Blob([bytes], { type: "image/vnd.adobe.photoshop" }), filename + "-edited.psd");
     } catch {
       setError(t.error);
