@@ -1,7 +1,10 @@
 import type { Psd } from "ag-psd";
 
 export type PsdLayer = NonNullable<Psd["children"]>[number];
-export type FlattenedPsdLayer = { layer: PsdLayer; depth: number };
+export type FlattenedPsdLayer = {
+  layer: PsdLayer;
+  depth: number;
+};
 
 export function flattenLayers(
   layers: PsdLayer[] | undefined,
@@ -17,7 +20,10 @@ export function patchLayerTree(
   items: PsdLayer[] | undefined,
   target: PsdLayer,
   patch: Partial<PsdLayer>,
-): { layers: PsdLayer[]; selected: PsdLayer | null } {
+): {
+  layers: PsdLayer[];
+  selected: PsdLayer | null;
+} {
   let selected: PsdLayer | null = null;
 
   const layers = (items ?? []).map((layer) => {
