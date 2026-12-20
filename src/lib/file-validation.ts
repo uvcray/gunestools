@@ -30,8 +30,13 @@ export function validateFileSize(
   file: Pick<File, "size">,
   maxBytes: number,
 ): ValidationResult {
-  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) return { ok: false, reason: "invalid-type" };
-  if (!Number.isSafeInteger(file.size) || file.size <= 0 || file.size > maxBytes)
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1)
+    return { ok: false, reason: "invalid-type" };
+  if (
+    !Number.isSafeInteger(file.size) ||
+    file.size <= 0 ||
+    file.size > maxBytes
+  )
     return { ok: false, reason: "too-large" };
   return { ok: true };
 }
