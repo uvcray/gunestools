@@ -2,7 +2,7 @@
 
 ## Completed engineering phases
 
-- [x] Establish the revised 41-tool catalog and remove retired or consolidated tool entries.
+- [x] Establish the revised 36-tool catalog and remove retired or consolidated tool entries.
 - [x] Centralize tool metadata and compose the typed runtime registry with lazy workspace imports.
 - [x] Modularize the PSD Editor as the pilot for complex tool workspaces.
 - [x] Centralize English and Turkish localization and add automated i18n validation.
