@@ -379,12 +379,6 @@
     "cancelled": "Processing cancelled."
   },
   "FinancialCalculatorsWorkspace": {
-    "tabs": [
-      "Percentage",
-      "Discount",
-      "VAT",
-      "Tip"
-    ],
     "amount": "Amount",
     "rate": "Rate (%)",
     "people": "People",
@@ -402,7 +396,11 @@
     "tip": "Tip amount",
     "perPerson": "Per person",
     "local": "Calculations run locally in your browser.",
-    "invalid": "Enter valid values."
+    "invalid": "Enter valid values.",
+    "tabPercentage": "Percentage",
+    "tabDiscount": "Discount",
+    "tabVat": "VAT",
+    "tabTip": "Tip"
   },
   "QrScannerWorkspace": {
     "upload": "Choose an image",
