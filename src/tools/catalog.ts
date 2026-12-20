@@ -11,7 +11,6 @@ import { ImageResizerMeta } from "./image-resizer/meta.ts";
 import { ImageConverterMeta } from "./image-converter/meta.ts";
 import { PsdEditorMeta } from "./psd-editor/meta.ts";
 import { ImageMetadataCleanerMeta } from "./image-metadata-cleaner/meta.ts";
-import { HeicToJpgMeta } from "./heic-to-jpg/meta.ts";
 import { WordCounterMeta } from "./word-counter/meta.ts";
 import { CaseConverterMeta } from "./case-converter/meta.ts";
 import { TextDiffMeta } from "./text-diff/meta.ts";
@@ -51,7 +50,6 @@ export const imageTools = [
   ImageConverterMeta,
   PsdEditorMeta,
   ImageMetadataCleanerMeta,
-  HeicToJpgMeta,
 ] as const;
 
 export const textTools = [
