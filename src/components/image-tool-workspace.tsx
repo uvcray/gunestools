@@ -99,7 +99,8 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
       return;
     }
     const extension = file.name.toLowerCase().split(".").pop() ?? "";
-    const isHeic = slug === "image-converter" &&
+    const isHeic =
+      slug === "image-converter" &&
       (heicExtensions.has(extension) || ["image/heic", "image/heif"].includes(file.type));
     if (!isHeic && !allowed.has(file.type)) {
       setError(t("errorType"));
@@ -123,7 +124,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           return;
         }
         setSrc(url);
-        setName(file.name.replace(/\\.[^.]+$/, "") || "image");
+        setName(file.name.replace(/\.[^.]+$/, "") || "image");
         setSize(file.size);
         setWidth(image.naturalWidth);
         setHeight(image.naturalHeight);
@@ -175,7 +176,9 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
         ) throw new Error("size");
         canvas.width = targetWidth;
         canvas.height = targetHeight;
-        if (!validateImageDimensions(canvas.width, canvas.height).ok) throw new Error("size");
+        if (!validateImageDimensions(canvas.width, canvas.height).ok) {
+          throw new Error("size");
+        }
       } else {
         canvas.width = width;
         canvas.height = height;
@@ -213,7 +216,11 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           <span>{t("uploadHint")}</span>
           <input
             type="file"
-            accept={slug === "image-converter" ? "image/png,image/jpeg,image/webp,image/gif,image/bmp,.heic,.heif,image/heic,image/heif" : "image/png,image/jpeg,image/webp,image/gif,image/bmp"}
+            accept={
+              slug === "image-converter"
+                ? "image/png,image/jpeg,image/webp,image/gif,image/bmp,.heic,.heif,image/heic,image/heif"
+                : "image/png,image/jpeg,image/webp,image/gif,image/bmp"
+            }
             disabled={busy}
             onChange={(event) => void onFile(event.target.files?.[0])}
           />
