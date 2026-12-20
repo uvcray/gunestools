@@ -1,40 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Download, FilePlus2, LoaderCircle } from "lucide-react";
 import { FILE_LIMITS, validateFileSize, validateImageDimensions } from "@/lib/file-validation";
 import { downloadBlob as save } from "@/lib/browser-files";
 type Locale = "en" | "tr";
 type Props = { slug: "image-metadata-cleaner" | "heic-to-jpg"; locale: Locale };
-const copy = {
-  en: {
-    choose: "Choose an image",
-    hint: "Images are decoded and re-encoded locally. EXIF, GPS and embedded metadata are not copied to the output.",
-    heicHint:
-      "HEIC/HEIF decoding depends on native browser support. Safari generally provides broader native support.",
-    run: "Convert and clean",
-    working: "Processing…",
-    download: "Download JPG",
-    local: "Your file stays in this browser.",
-    error: "This image could not be decoded. Check the format, size and browser support.",
-    success: "JPG created. Embedded metadata was not copied.",
-    limit: "Maximum input size: 20 MB and 40 megapixels.",
-  },
-  tr: {
-    choose: "Görsel seç",
-    hint: "Görsel tarayıcıda çözülüp yeniden kodlanır. EXIF, GPS ve gömülü metadata çıktıya aktarılmaz.",
-    heicHint:
-      "HEIC/HEIF çözümleme tarayıcının yerel desteğine bağlıdır. Safari genellikle daha geniş yerel destek sunar.",
-    run: "Dönüştür ve temizle",
-    working: "İşleniyor…",
-    download: "JPG indir",
-    local: "Dosyan tarayıcıda kalır.",
-    error: "Görsel çözümlenemedi. Formatı, boyutu ve tarayıcı desteğini kontrol et.",
-    success: "JPG oluşturuldu. Gömülü metadata aktarılmadı.",
-    limit: "Maksimum girdi: 20 MB ve 40 megapiksel.",
-  },
-};
+
 export function ImageMetadataWorkspace({ slug, locale }: Props) {
-  const t = copy[locale];
+  const t = useTranslations("ImageMetadataWorkspace");
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -79,7 +53,7 @@ export function ImageMetadataWorkspace({ slug, locale }: Props) {
         }
         setResult(blob);
         setPreview(URL.createObjectURL(blob));
-        setStatus(t.success);
+        setStatus(t("success"));
       } else {
         const bitmap = await createImageBitmap(file);
         try {
@@ -101,13 +75,13 @@ export function ImageMetadataWorkspace({ slug, locale }: Props) {
           canvas.height = 0;
           setResult(blob);
           setPreview(URL.createObjectURL(blob));
-          setStatus(t.success);
+          setStatus(t("success"));
         } finally {
           bitmap.close();
         }
       }
     } catch {
-      setError(t.error);
+      setError(t("error"));
     } finally {
       setBusy(false);
     }
@@ -116,8 +90,8 @@ export function ImageMetadataWorkspace({ slug, locale }: Props) {
     <div className="workspace-card image-workspace">
       <label className="image-upload">
         <FilePlus2 size={26} />
-        <strong>{file?.name ?? t.choose}</strong>
-        <span>{slug === "heic-to-jpg" ? t.heicHint : t.hint}</span>
+        <strong>{file?.name ?? t("choose")}</strong>
+        <span>{slug === "heic-to-jpg" ? t("heicHint") : t("hint")}</span>
         <input
           type="file"
           accept={
@@ -133,10 +107,10 @@ export function ImageMetadataWorkspace({ slug, locale }: Props) {
           }}
         />
       </label>
-      <p className="tool-hint">{t.limit}</p>
+      <p className="tool-hint">{t("limit")}</p>
       <button className="primary-button" disabled={!file || busy} onClick={run}>
         {busy ? <LoaderCircle className="spin" size={15} /> : null}
-        {t.run}
+        {t("run")}
       </button>
       {error ? (
         <p className="image-error" role="alert">
@@ -169,10 +143,10 @@ export function ImageMetadataWorkspace({ slug, locale }: Props) {
           }
         >
           <Download size={15} />
-          {t.download}
+          {t("download")}
         </button>
       ) : null}
-      <p className="calc-local-note">{t.local}</p>
+      <p className="calc-local-note">{t("local")}</p>
     </div>
   );
 }
