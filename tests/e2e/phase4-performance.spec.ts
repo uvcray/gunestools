@@ -333,7 +333,10 @@ test("[perf] Image Resizer, Converter and Cropper large-image processing", async
     }
     context.putImageData(pixels, 0, 0);
     const blob = await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob((value) => (value ? resolve(value) : reject(new Error("PNG generation failed"))), "image/png"),
+      canvas.toBlob(
+        (value) => (value ? resolve(value) : reject(new Error("PNG generation failed"))),
+        "image/png",
+      ),
     );
     return Array.from(new Uint8Array(await blob.arrayBuffer()));
   }, { width, height });
