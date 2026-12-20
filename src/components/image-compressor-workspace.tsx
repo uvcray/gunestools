@@ -8,6 +8,7 @@ import {
   hasCommonImageSignature,
   validateImageDimensions,
   validateZipMetadata,
+  validateFileSize,
 } from "@/lib/file-validation";
 
 type Entry = {
@@ -162,7 +163,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           file.name.toLowerCase().endsWith(".zip") ||
           ["application/zip", "application/x-zip-compressed"].includes(file.type);
         if (isZip) {
-          if (file.size <= 0 || file.size > FILE_LIMITS.zipBytes) throw new Error("zip-size");
+          if (!validateFileSize(file, FILE_LIMITS.zipBytes).ok) throw new Error("zip-size");
           const JSZip = (await import("jszip")).default;
           const archive = await JSZip.loadAsync(await file.arrayBuffer());
           // Match the simpler V5 import behavior: unrelated archive contents must not
@@ -189,8 +190,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           for (const entry of images) {
             const blob = await entry.async("blob");
             if (
-              blob.size <= 0 ||
-              blob.size > FILE_LIMITS.imageBytes ||
+              !validateFileSize(blob, FILE_LIMITS.imageBytes).ok ||
               !(await hasCommonImageSignature(blob))
             )
               throw new Error("image-signature");
@@ -212,7 +212,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           }
         } else {
           const resolvedType = imageMime(file);
-          if (!resolvedType || file.size <= 0 || file.size > FILE_LIMITS.imageBytes)
+          if (!resolvedType || !validateFileSize(file, FILE_LIMITS.imageBytes).ok)
             throw new Error("image-type-or-size");
           if (!(await hasCommonImageSignature(file))) throw new Error("image-signature");
           const bitmap = await decode(file);
