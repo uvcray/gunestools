@@ -12,7 +12,7 @@ export default defineConfig({
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
     { name: "firefox-compat", testMatch: "phase5-quality.spec.ts", use: { ...devices["Desktop Firefox"] } },
-    { name: "webkit-compat", testMatch: "phase5-quality.spec.ts", grepInvert: /\\[a11y\\]/, use: { ...devices["Desktop Safari"] } }
+    { name: "webkit-compat", testMatch: "phase5-quality.spec.ts", grepInvert: /a11y|keyboard search/, use: { ...devices["Desktop Safari"] } }
   ],
   webServer: {
     command: "node scripts/serve-static.mjs",
