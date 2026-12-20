@@ -20,10 +20,7 @@ export function patchLayerTree(
   items: PsdLayer[] | undefined,
   target: PsdLayer,
   patch: Partial<PsdLayer>,
-): {
-  layers: PsdLayer[];
-  selected: PsdLayer | null;
-} {
+): { layers: PsdLayer[]; selected: PsdLayer | null } {
   let selected: PsdLayer | null = null;
 
   const layers = (items ?? []).map((layer) => {
