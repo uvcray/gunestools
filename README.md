@@ -96,6 +96,7 @@ Manual browser testing is tracked in [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md
 - `docs/QA_CHECKLIST.md`: manual test scenarios and release sign-off
 - `docs/TESTING.md`: unit, E2E and CI test instructions
 - `docs/ACCESSIBILITY.md`: automated accessibility coverage, browser matrix and manual review
+- `docs/PERFORMANCE.md`: file-processing limits, CI performance snapshot and worker decision criteria
 - `SECURITY.md`: vulnerability reporting and security-check scope
 
 ## Brand and domain
