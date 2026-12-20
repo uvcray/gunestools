@@ -37,16 +37,20 @@ export function PdfUtilityWorkspace(_props: Props) {
     setError("");
     setPages([]);
     try {
-      if (!validatePdfMetadata(file).ok || !(await hasPdfSignature(file))) throw new Error("pdf");
+      if (!validatePdfMetadata(file).ok || !(await hasPdfSignature(file))) {
+        throw new Error("pdf");
+      }
       const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
       pdfjs.GlobalWorkerOptions.workerSrc = new URL(
         "pdfjs-dist/legacy/build/pdf.worker.min.mjs",
         import.meta.url,
       ).toString();
-      const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) })
-        .promise;
-      if (!validatePdfPageCount(pdf.numPages).ok || pdf.numPages > FILE_LIMITS.pdfPages)
+      const pdf = await pdfjs.getDocument({
+        data: new Uint8Array(await file.arrayBuffer()),
+      }).promise;
+      if (!validatePdfPageCount(pdf.numPages).ok || pdf.numPages > FILE_LIMITS.pdfPages) {
         throw new Error("pages");
+      }
       const result: string[] = [];
       try {
         for (let index = 1; index <= pdf.numPages; index++) {
@@ -122,7 +126,10 @@ export function PdfUtilityWorkspace(_props: Props) {
         <>
           <label className="calc-field">
             <span>{t("page")}</span>
-            <select value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
+            <select
+              value={selected}
+              onChange={(event) => setSelected(Number(event.target.value))}
+            >
               {pages.map((_, index) => (
                 <option key={index} value={index}>
                   {t("page")} {index + 1}
@@ -133,7 +140,11 @@ export function PdfUtilityWorkspace(_props: Props) {
           <pre className="result-text">{pages[selected] || t("empty")}</pre>
         </>
       ) : null}
-      {error ? <p className="pdf-error" role="alert">{error}</p> : null}
+      {error ? (
+        <p className="pdf-error" role="alert">
+          {error}
+        </p>
+      ) : null}
       <p className="calc-local-note">{t("local")} {t("limit")}</p>
     </div>
   );
