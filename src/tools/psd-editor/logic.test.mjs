@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readPsd, writePsd } from "ag-psd";
 import { flattenLayers, patchLayerTree } from "./logic.ts";
 
 test("flattenLayers preserves layer order and nesting depth", () => {
@@ -45,4 +46,31 @@ test("patchLayerTree returns no selected layer when the target is absent", () =>
   assert.equal(result.selected, null);
   assert.deepEqual(result.layers, [existing]);
   assert.equal(result.layers[0], existing);
+});
+
+test("PSD documents survive a basic write/read round trip", () => {
+  const source = {
+    width: 8,
+    height: 6,
+    children: [
+      {
+        name: "Round-trip layer",
+        left: 0,
+        top: 0,
+        right: 8,
+        bottom: 6,
+      },
+    ],
+  };
+
+  const bytes = writePsd(source);
+  const restored = readPsd(bytes, {
+    skipLayerImageData: true,
+    skipCompositeImageData: true,
+    skipThumbnail: true,
+  });
+
+  assert.equal(restored.width, source.width);
+  assert.equal(restored.height, source.height);
+  assert.equal(restored.children?.[0]?.name, "Round-trip layer");
 });
