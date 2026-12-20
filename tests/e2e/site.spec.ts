@@ -355,6 +355,33 @@ test("[core] the tools directory searches the current grouped catalog", async ({
   await expect(cards).toHaveCount(41);
 });
 
+test("[pdf] PDF merger falls back when Web Workers are unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "Worker", { configurable: true, value: undefined });
+  });
+  const makePdf = async (label: string) => {
+    const pdf = await PDFDocument.create();
+    pdf.addPage([300, 300]).drawText(label);
+    return Buffer.from(await pdf.save());
+  };
+  await page.goto("/tr/pdf/pdf-merger");
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: "fallback-first.pdf", mimeType: "application/pdf", buffer: await makePdf("First") },
+    { name: "fallback-second.pdf", mimeType: "application/pdf", buffer: await makePdf("Second") },
+  ]);
+  await page.getByRole("button", { name: "Dosyaları işle" }).click();
+  await expect(page.getByText("Sonucun hazır")).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Sonucu indir" }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  expect(stream).not.toBeNull();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  const result = await PDFDocument.load(Buffer.concat(chunks));
+  expect(result.getPageCount()).toBe(2);
+});
+
 test("[pdf] global drag-and-drop adds a PDF to the active file tool", async ({ page }) => {
   const source = await PDFDocument.create();
   source.addPage([300, 300]).drawText("Dropped PDF content");
