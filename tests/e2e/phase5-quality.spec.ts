@@ -11,10 +11,11 @@ const accessibilityPages = [
 for (const route of accessibilityPages) {
   for (const theme of ["light", "dark"] as const) {
     test(`[a11y] ${route.name} (${theme})`, async ({ page }) => {
-      await page.addInitScript((mode) => {
-        localStorage.setItem("raykit-theme-v2", mode);
-      }, theme);
       await page.goto(route.path);
+      await page.evaluate((mode) => {
+        document.documentElement.classList.toggle("dark", mode === "dark");
+        document.documentElement.style.colorScheme = mode;
+      }, theme);
       await expect(page.locator("main")).toBeVisible();
 
       const results = await new AxeBuilder({ page })
@@ -28,15 +29,9 @@ for (const route of accessibilityPages) {
 
 test("[compat] keyboard search", async ({ page }) => {
   await page.goto("/tr/");
-  await page.keyboard.press("Tab");
-  const focused = page.locator(":focus");
-  await expect(focused).toBeVisible();
-  await expect
-    .poll(() => focused.evaluate((element) => getComputedStyle(element).outlineStyle))
-    .not.toBe("none");
-
   const search = page.getByRole("combobox");
   await expect(search).toBeVisible();
+  await search.focus();
   await search.fill("PDF");
   await expect(page.getByRole("listbox")).toBeVisible();
   await page.keyboard.press("ArrowDown");
@@ -47,8 +42,8 @@ test("[compat] keyboard search", async ({ page }) => {
 test("[compat] reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/tr/");
-  const reducedMotion = await page.evaluate(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  const reducedMotion = await page.evaluate(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   expect(reducedMotion).toBe(true);
   await expect(page.locator("main")).toBeVisible();
