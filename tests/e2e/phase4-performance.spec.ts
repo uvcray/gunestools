@@ -437,7 +437,9 @@ test("[perf] Image Resizer, Converter and Cropper large-image processing", async
   }
 });
 
-test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({ page }, testInfo) => {
+test("[perf] Image Metadata Cleaner large-image decode and re-encode", async ({
+  page,
+}, testInfo) => {
   test.setTimeout(120_000);
   test.skip(
     testInfo.project.name !== "chromium",
