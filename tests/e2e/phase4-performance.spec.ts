@@ -391,7 +391,9 @@ test(
         state.__timer = window.setInterval(() => state.__ticks!++, 10);
       });
       const heapBeforeBytes = await page.evaluate(() => {
-        const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+        const memory = (
+          performance as Performance & { memory?: { usedJSHeapSize: number } }
+        ).memory;
         return memory?.usedJSHeapSize ?? null;
       });
       const started = Date.now();
@@ -405,7 +407,9 @@ test(
       });
       const elapsedMs = Date.now() - started;
       const heapAfterBytes = await page.evaluate(() => {
-        const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+        const memory = (
+          performance as Performance & { memory?: { usedJSHeapSize: number } }
+        ).memory;
         return memory?.usedJSHeapSize ?? null;
       });
       const heartbeatTicks = await page.evaluate(() => {
