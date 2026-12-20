@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { toolRegistry, toolCategories } from "../tools/registry.ts";
 
-test("the registry contains the approved 36-tool category mix", () => {
-  assert.equal(toolRegistry.length, 36);
+test("the registry contains the approved 35-tool category mix", () => {
+  assert.equal(toolRegistry.length, 35);
   assert.deepEqual(
     toolCategories.map((category) => [
       category.id,
@@ -11,7 +11,7 @@ test("the registry contains the approved 36-tool category mix", () => {
     ]),
     [
       ["pdf", 8],
-      ["image", 7],
+      ["image", 6],
       ["text", 4],
       ["calculators", 7],
       ["developer", 10],

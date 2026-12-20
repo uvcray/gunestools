@@ -34,7 +34,7 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | PDF to Image | Render short and maximum-supported PDFs | ZIP contains correctly named page images | [ ] |
 | Image to PDF | Combine PNG, JPEG and WebP | Valid PDF with one page per image | [ ] |
 
-## Images (9)
+## Images (6)
 
 | Tool | Scenario | Expected result | Status |
 |---|---|---|---|
@@ -42,7 +42,6 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | Image Resizer | Portrait and landscape images with aspect ratio on/off | Exact dimensions and safe limits | [ ] |
 | Image Converter | Convert supported raster formats | BMP/GIF inputs convert to JPEG; only JPEG/PNG outputs with matching MIME and extension | [ ] |
 | PSD Editor | Edit layer visibility/order and dimensions | Exported PSD opens and retains supported layers | [ ] |
-| QR Code Scanner | Static image and live camera | Exact payload; permissions and unsupported APIs handled | [ ] |
 | Image Metadata Cleaner | Remove EXIF and GPS metadata | Exported image contains no location metadata | [ ] |
 | HEIC to JPG | Convert HEIC/HEIF photos | Valid JPG with correct extension and orientation | [ ] |
 
@@ -67,14 +66,14 @@ These automated checks do not complete the manual keyboard, screen-reader, physi
 | Loan | Zero interest, normal rate, zero term and large principal | Correct installment and invalid-input handling | [ ] |
 | Business Days | Weekend-only interval and same day | Weekdays counted correctly | [ ] |
 
-## Developer Tools (11)
+## Developer Tools (10)
 
 | Tool | Scenario | Expected result | Status |
 |---|---|---|---|
 | JSON Formatter | Nested, malformed and empty JSON | Valid formatting and clear parse errors | [ ] |
 | Base64 Encoder/Decoder | Turkish text, emoji and invalid input | UTF-8 round-trip; invalid input rejected | [ ] |
 | CSV ⇄ JSON | Quoted delimiters, embedded newlines and Unicode | Correct structure in both directions | [ ] |
-| QR Code Generator | URL and Unicode payloads | Downloadable QR scans to exact payload | [ ] |
+| QR Code Tools | Generate URL/Unicode payloads and scan image/live camera | Generated QR downloads and scanner returns the exact payload; permissions and unsupported APIs handled | [ ] |
 | Password Generator | Character group and length boundaries | Secure random output meets settings | [ ] |
 | UUID Generator | Generate 1 and 100 identifiers | UUID v4 format and no duplicates in sample | [ ] |
 | SHA-256 Hash | Text and file inputs | Output matches independent SHA-256 implementation | [ ] |

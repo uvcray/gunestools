@@ -19,7 +19,7 @@
     "privacyBadge": "Tasarımın merkezinde gizlilik",
     "footer": "Günlük işler için kullanışlı araçlar.",
     "comingSoon": "Yeni iyileştirmeler ve araçlar geliştirilmeye devam ediyor.",
-    "availableTools": "36 araç mevcut",
+    "availableTools": "35 araç mevcut",
     "privacyMeta": "Gizlilik odaklı yaklaşım",
     "noSearchResults": "Eşleşen araç bulunamadı.",
     "principlePrivacy": "Gizlilik öncelikli",
@@ -63,7 +63,7 @@
     "backHome": "Ana sayfaya dön",
     "eyebrow": "ARAÇ KUTUSU",
     "title": "Tüm araçları keşfet",
-    "description": "Beş kategorideki 36 kullanıma hazır araca göz at.",
+    "description": "Beş kategorideki 35 kullanıma hazır araca göz at.",
     "text": "Metin araçları",
     "calculators": "Hesap makineleri",
     "images": "Görsel araçları",
@@ -408,5 +408,9 @@
     "cameraError": "Kameraya erişilemedi. Tarayıcı izinlerini kontrol et ve HTTPS kullan.",
     "fileError": "20 MB ve 40 megapiksel sınırlarının altında geçerli bir görsel seç.",
     "local": "Görsel ve kamera akışı tarayıcında yerel olarak işlenir."
+  },
+  "QrToolsWorkspace": {
+    "generate": "Oluştur",
+    "scan": "Oku"
   }
 }

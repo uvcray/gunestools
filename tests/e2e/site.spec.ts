@@ -36,12 +36,12 @@ test("[core] primary tool categories are reachable", async ({ page }) => {
 });
 
 test("[core] tool detail pages expose localized metadata and structured data", async ({ page }) => {
-  await page.goto("/tr/developer/qr-code-generator");
-  await expect(page.locator("h1")).toContainText("QR Kod Oluşturucu");
+  await page.goto("/tr/developer/qr-code-tools");
+  await expect(page.locator("h1")).toContainText("QR Kod Araçları");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /QR kod/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    /gunestools\.vercel\.app\/tr\/developer\/qr-code-generator/,
+    /gunestools\.vercel\.app\/tr\/developer\/qr-code-tools/,
   );
   const structuredData = await page
     .locator('script[type="application/ld+json"]')
@@ -133,9 +133,10 @@ test("[developer] CSV to JSON converts data and downloads valid JSON", async ({ 
 });
 
 test("[developer] QR generation returns an image without leaving the browser", async ({ page }) => {
-  await page.goto("/tr/developer/qr-code-generator");
+  await page.goto("/tr/developer/qr-code-tools");
+  await page.getByRole("tab", { name: "Oluştur" }).click();
   await page.locator("textarea").fill("https://raykit.online");
-  await page.locator("button.primary-button").click();
+  await page.locator(".qr-generator-panel button.primary-button").click();
   const preview = page.locator("img.qr-preview");
   await expect(preview).toBeVisible();
   await expect(preview).toHaveAttribute("src", /^data:image\/(svg\+xml|png)/);
@@ -145,7 +146,8 @@ test("[images] QR scanner explains unsupported BarcodeDetector browsers", async 
   await page.addInitScript(() => {
     Object.defineProperty(window, "BarcodeDetector", { configurable: true, value: undefined });
   });
-  await page.goto("/tr/images/qr-code-scanner");
+  await page.goto("/tr/developer/qr-code-tools");
+  await page.getByRole("tab", { name: "Oku" }).click();
   await page.getByRole("button", { name: "Kamerayı başlat" }).click();
   await expect(page.locator(".image-error")).toContainText("Bu tarayıcı QR okumayı desteklemiyor");
 });
@@ -173,7 +175,8 @@ test("[developer] QR generation falls back to the main thread when Web Workers a
   await page.addInitScript(() => {
     Object.defineProperty(window, "Worker", { configurable: true, value: undefined });
   });
-  await page.goto("/tr/developer/qr-code-generator");
+  await page.goto("/tr/developer/qr-code-tools");
+  await page.getByRole("tab", { name: "Oluştur" }).click();
   await page.locator("textarea").fill("fallback-check");
   await page.locator("button.primary-button").click();
   await expect(page.locator("img.qr-preview")).toBeVisible();
@@ -344,7 +347,7 @@ test("[core] dark theme is the initial browser preference", async ({ page }) => 
 test("[core] the tools directory searches the current grouped catalog", async ({ page }) => {
   await page.goto("/tr/tools");
   const cards = page.locator(".tool-directory-card");
-  await expect(cards).toHaveCount(36);
+  await expect(cards).toHaveCount(35);
   const search = page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" });
   await search.fill("KDV");
   await expect(cards).toHaveCount(1);
@@ -352,7 +355,7 @@ test("[core] the tools directory searches the current grouped catalog", async ({
   await search.fill("PDF");
   await expect(cards).not.toHaveCount(0);
   await search.fill("");
-  await expect(cards).toHaveCount(41);
+  await expect(cards).toHaveCount(35);
 });
 
 test("[pdf] PDF merger falls back when Web Workers are unavailable", async ({ page }) => {

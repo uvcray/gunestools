@@ -11,15 +11,15 @@ A privacy-first collection of useful tools that process user inputs locally in t
 
 ## Current target tool inventory
 
-The revised catalog contains **36 tools across five categories**.
+The revised catalog contains **35 tools across five categories**.
 
 | Category | Count | Tools |
 |---|---:|---|
 | PDF & Documents | 8 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, Extract Text from PDF, PDF Rotate, PDF to Image, Image to PDF |
-| Images | 7 | Image Compressor, Image Resizer, Image Converter, PSD Editor, QR Code Scanner, Image Metadata Cleaner, HEIC to JPG |
+| Images | 6 | Image Compressor, Image Resizer, Image Converter, PSD Editor, Image Metadata Cleaner, HEIC to JPG |
 | Text | 4 | Word Counter, Case Converter, Text Diff, Text Cleaner |
 | Calculators | 7 | Financial Calculators, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days |
-| Developer Tools | 10 | JSON Formatter, Base64 Encoder/Decoder, CSV ⇄ JSON, QR Code Generator, Password Generator, UUID Generator, SHA-256 Hash, JWT Decoder, Timestamp Converter, Regex Tester |
+| Developer Tools | 10 | JSON Formatter, Base64 Encoder/Decoder, CSV ⇄ JSON, QR Code Tools, Password Generator, UUID Generator, SHA-256 Hash, JWT Decoder, Timestamp Converter, Regex Tester |
 
 The tool registries in `src/config/*-tools.ts` are the source of truth for tool slugs, titles and descriptions.
 

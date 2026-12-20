@@ -19,7 +19,7 @@
     "privacyBadge": "Privacy-first by design",
     "footer": "Useful tools for everyday work.",
     "comingSoon": "More improvements and utilities are in development.",
-    "availableTools": "36 tools available",
+    "availableTools": "35 tools available",
     "privacyMeta": "Privacy-first approach",
     "noSearchResults": "No matching tools found.",
     "principlePrivacy": "Privacy-first",
@@ -63,7 +63,7 @@
     "backHome": "Back to home",
     "eyebrow": "THE TOOLBOX",
     "title": "Explore all tools",
-    "description": "Browse all 36 available tools across five categories.",
+    "description": "Browse all 35 available tools across five categories.",
     "text": "Text tools",
     "calculators": "Calculators",
     "images": "Image tools",
@@ -408,5 +408,9 @@
     "cameraError": "Camera access failed. Check browser permissions and use HTTPS.",
     "fileError": "Choose a valid image smaller than 20 MB and 40 megapixels.",
     "local": "The image and camera stream are processed locally in your browser."
+  },
+  "QrToolsWorkspace": {
+    "generate": "Generate",
+    "scan": "Scan"
   }
 }
