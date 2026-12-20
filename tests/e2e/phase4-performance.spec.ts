@@ -306,7 +306,9 @@ test("[perf] PSD Editor layered document parsing and preview", async ({ page }, 
   expect(heartbeatTicks).toBeGreaterThan(0);
 });
 
-test("[perf] Image Resizer, Converter and Cropper large-image processing", async ({ page }, testInfo) => {
+test(
+  "[perf] Image Resizer, Converter and Cropper large-image processing",
+  async ({ page }, testInfo) => {
   test.setTimeout(180_000);
   test.skip(
     testInfo.project.name !== "chromium",
@@ -430,4 +432,5 @@ test("[perf] Image Resizer, Converter and Cropper large-image processing", async
     );
     expect(heartbeatTicks).toBeGreaterThan(0);
   }
-});
+  },
+);
