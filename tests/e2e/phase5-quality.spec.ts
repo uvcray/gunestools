@@ -11,10 +11,10 @@ const accessibilityPages = [
 for (const route of accessibilityPages) {
   for (const theme of ["light", "dark"] as const) {
     test(`[a11y] ${route.name} (${theme})`, async ({ page }) => {
-      await page.goto(route.path);
-      await page.evaluate((mode) => {
-        document.documentElement.classList.toggle("dark", mode === "dark");
+      await page.addInitScript((mode) => {
+        localStorage.setItem("raykit-theme-v2", mode);
       }, theme);
+      await page.goto(route.path);
       await expect(page.locator("main")).toBeVisible();
 
       const results = await new AxeBuilder({ page })
