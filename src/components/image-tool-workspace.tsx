@@ -16,6 +16,7 @@ import { heightForWidth, widthForHeight } from "@/tools/image-resizer/logic";
 type Props = { slug: string; locale: "en" | "tr" };
 
 const allowed = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/bmp"]);
+const heicExtensions = new Set(["heic", "heif"]);
 const formats = {
   PNG: { mime: "image/png", ext: "png" },
   JPEG: { mime: "image/jpeg", ext: "jpg" },
@@ -93,36 +94,51 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
     setStatus("");
     setOutput("");
     if (!file) return;
-    if (!allowed.has(file.type) || !validateFileSize(file, FILE_LIMITS.imageBytes).ok) {
-      setError(file.size > FILE_LIMITS.imageBytes ? t("errorSize") : t("errorType"));
+    if (!validateFileSize(file, FILE_LIMITS.imageBytes).ok) {
+      setError(t("errorSize"));
       return;
     }
-    if (!(await hasCommonImageSignature(file))) {
+    const extension = file.name.toLowerCase().split(".").pop() ?? "";
+    const isHeic = slug === "image-converter" &&
+      (heicExtensions.has(extension) || ["image/heic", "image/heif"].includes(file.type));
+    if (!isHeic && !allowed.has(file.type)) {
       setError(t("errorType"));
       return;
     }
-    const url = URL.createObjectURL(file);
-    const image = new Image();
-    image.onload = () => {
-      if (!validateImageDimensions(image.naturalWidth, image.naturalHeight).ok) {
-        URL.revokeObjectURL(url);
-        setError(t("errorSize"));
+    try {
+      let inputBlob: Blob = file;
+      if (isHeic) {
+        const { heicTo } = await import("heic-to/csp");
+        inputBlob = await heicTo({ blob: file, type: "image/jpeg", quality: 0.94 });
+      } else if (!(await hasCommonImageSignature(file))) {
+        setError(t("errorType"));
         return;
       }
-      setSrc(url);
-      setName(file.name.replace(/\.[^.]+$/, "") || "image");
-      setSize(file.size);
-      setWidth(image.naturalWidth);
-      setHeight(image.naturalHeight);
-      setTargetWidth(image.naturalWidth);
-      setTargetHeight(image.naturalHeight);
-      setStatus(t("success"));
-    };
-    image.onerror = () => {
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(inputBlob);
+      const image = new Image();
+      image.onload = () => {
+        if (!validateImageDimensions(image.naturalWidth, image.naturalHeight).ok) {
+          URL.revokeObjectURL(url);
+          setError(t("errorSize"));
+          return;
+        }
+        setSrc(url);
+        setName(file.name.replace(/\\.[^.]+$/, "") || "image");
+        setSize(file.size);
+        setWidth(image.naturalWidth);
+        setHeight(image.naturalHeight);
+        setTargetWidth(image.naturalWidth);
+        setTargetHeight(image.naturalHeight);
+        setStatus(t("success"));
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        setError(t("errorType"));
+      };
+      image.src = url;
+    } catch {
       setError(t("errorType"));
-    };
-    image.src = url;
+    }
   };
 
   useGlobalFileDrop((files) => {
@@ -197,7 +213,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
           <span>{t("uploadHint")}</span>
           <input
             type="file"
-            accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
+            accept={slug === "image-converter" ? "image/png,image/jpeg,image/webp,image/gif,image/bmp,.heic,.heif,image/heic,image/heif" : "image/png,image/jpeg,image/webp,image/gif,image/bmp"}
             disabled={busy}
             onChange={(event) => void onFile(event.target.files?.[0])}
           />
@@ -211,7 +227,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
               {t("replace")}
               <input
                 type="file"
-                accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
+                accept={slug === "image-converter" ? "image/png,image/jpeg,image/webp,image/gif,image/bmp,.heic,.heif,image/heic,image/heif" : "image/png,image/jpeg,image/webp,image/gif,image/bmp"}
                 disabled={busy}
                 onChange={(event) => void onFile(event.target.files?.[0])}
               />
