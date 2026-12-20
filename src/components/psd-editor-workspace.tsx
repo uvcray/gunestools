@@ -154,15 +154,16 @@ function useLayerPreviewUrls(layers: Array<{ layer: PsdLayer }>) {
     }
 
     const missing = canvases.filter((canvas) => !urlsRef.current.has(canvas));
-    Promise.all(
-      missing.map((canvas) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"))),
-    ).then((blobs) => {
-      if (cancelled) return;
-      blobs.forEach((blob, index) => {
-        if (blob) urlsRef.current.set(missing[index], URL.createObjectURL(blob));
-      });
-      setUrls(new Map(urlsRef.current));
-    });
+    const createMissingUrls = async () => {
+      for (const canvas of missing) {
+        if (cancelled) return;
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+        if (cancelled) return;
+        if (blob) urlsRef.current.set(canvas, URL.createObjectURL(blob));
+      }
+      if (!cancelled) setUrls(new Map(urlsRef.current));
+    };
+    void createMissingUrls();
 
     return () => {
       cancelled = true;
