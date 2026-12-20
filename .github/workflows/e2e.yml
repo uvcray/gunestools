@@ -23,7 +23,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run build
       - name: Core and navigation tests (desktop)
         run: npm run test:e2e -- --project=chromium --grep "\\[core\\]"
@@ -33,10 +33,16 @@ jobs:
         run: npm run test:e2e -- --project=chromium --grep "\\[images\\]"
       - name: Performance benchmarks (desktop)
         run: npm run test:e2e -- --project=chromium --grep "\\[perf\\]"
+      - name: Accessibility checks (Chromium)
+        run: npm run test:e2e -- --project=chromium tests/e2e/phase5-quality.spec.ts
       - name: Developer utilities (desktop)
         run: npm run test:e2e -- --project=chromium --grep "\\[developer\\]"
       - name: Mobile layout smoke tests
         run: npm run test:e2e -- --project=mobile-chromium --grep "\\[mobile\\]"
+      - name: Accessibility and browser compatibility (Firefox)
+        run: npm run test:e2e -- --project=firefox-compat
+      - name: Accessibility and browser compatibility (WebKit)
+        run: npm run test:e2e -- --project=webkit-compat
       - name: Upload Playwright failure artifacts
         if: always()
         uses: actions/upload-artifact@v4

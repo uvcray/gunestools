@@ -8,9 +8,9 @@
   --surface: #fffefa;
   --soft: #eeece6;
   --text: #202126;
-  --muted: #70737b;
+  --muted: #666a72;
   --line: #e2dfd7;
-  --blue: #b88d4d;
+  --blue: #86612f;
   --blue-soft: #f4ecdf;
   --header: rgba(245, 244, 241, 0.88);
 }
@@ -247,14 +247,17 @@ a {
 }
 .search-shell input::placeholder {
   color: var(--muted);
-  opacity: 0.85;
+  opacity: 1;
 }
 .search-shell kbd {
   padding: 5px 7px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  color: var(--muted);
+  color: #555b65;
   font-size: 10px;
+}
+.dark .search-shell kbd {
+  color: #aeb6c3;
 }
 .search-hint {
   color: var(--muted);
@@ -4025,7 +4028,7 @@ textarea {
 }
 .accent-red,
 .visual-card-link.accent-red {
-  --category-accent: #a85b64;
+  --category-accent: #873e48;
   --category-tint: #f7eaec;
 }
 .dark .accent-red,
@@ -4034,25 +4037,25 @@ textarea {
   --category-tint: #38262b;
 }
 .tools-accent-pdf {
-  --tool-accent: #a85b64;
+  --tool-accent: #873e48;
 }
 .dark .tools-accent-pdf {
   --tool-accent: #c77d86;
 }
 .pdf-tools-page .tool-list-icon {
   background: var(--pdf-tint, #f7eaec);
-  color: var(--pdf-accent, #a85b64);
+  color: var(--pdf-accent, #873e48);
 }
 .dark .pdf-tools-page .tool-list-icon {
   --pdf-tint: #38262b;
   --pdf-accent: #c77d86;
 }
 .pdf-tools-page .pdf-tool-card > svg {
-  color: var(--pdf-accent, #a85b64);
+  color: var(--pdf-accent, #873e48);
 }
 .pdf-tools-page .pdf-tool-card:hover {
-  border-color: color-mix(in srgb, var(--pdf-accent, #a85b64) 58%, var(--line));
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--pdf-accent, #a85b64) 12%, transparent);
+  border-color: color-mix(in srgb, var(--pdf-accent, #873e48) 58%, var(--line));
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--pdf-accent, #873e48) 12%, transparent);
 }
 .tools-accent-pdf h2 svg,
 .tools-accent-pdf .text-tool-card > svg {
@@ -5016,19 +5019,19 @@ textarea {
   color: var(--tool-accent, var(--blue));
 }
 .tools-accent-pdf {
-  --tool-accent: #a85b64;
+  --tool-accent: #873e48;
 }
 .tools-accent-image {
-  --tool-accent: #8065c9;
+  --tool-accent: #59428d;
 }
 .tools-accent-text {
-  --tool-accent: #278c9a;
+  --tool-accent: #006b76;
 }
 .tools-accent-calculators {
-  --tool-accent: #b47a2d;
+  --tool-accent: #805018;
 }
 .tools-accent-developer {
-  --tool-accent: #26815c;
+  --tool-accent: #176845;
 }
 .dark .tools-accent-pdf {
   --tool-accent: #c77d86;
@@ -5124,16 +5127,16 @@ textarea {
   font-weight: 750;
 }
 .featured-tool-card.accent-red {
-  --tool-accent: #a85b64;
+  --tool-accent: #873e48;
 }
 .featured-tool-card.accent-violet {
-  --tool-accent: #8065c9;
+  --tool-accent: #59428d;
 }
 .featured-tool-card.accent-green {
-  --tool-accent: #26815c;
+  --tool-accent: #176845;
 }
 .featured-tool-card.accent-amber {
-  --tool-accent: #b47a2d;
+  --tool-accent: #805018;
 }
 .dark .featured-tool-card.accent-red {
   --tool-accent: #c77d86;
@@ -5360,7 +5363,7 @@ textarea {
 }
 .showcase-sidebar-label {
   padding: 0 7px 8px;
-  color: #777a83;
+  color: #9ca3af;
   font-size: 7px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -5474,7 +5477,7 @@ textarea {
   letter-spacing: 0.13em;
 }
 .showcase-document-brand span {
-  color: #777a80;
+  color: #5b6068;
   font-size: 6px;
 }
 .showcase-document-title {

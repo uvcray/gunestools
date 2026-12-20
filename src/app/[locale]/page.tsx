@@ -96,12 +96,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <ToolSearch />
             </div>
           </div>
-          <div
-            className="hero-visual product-showcase"
-            aria-label={
-              locale === "tr" ? "Raykit araç arayüzü önizlemesi" : "Raykit tool interface preview"
-            }
-          >
+          <div className="hero-visual product-showcase" aria-hidden="true">
             <div className="showcase-orbit showcase-orbit-one" />
             <div className="showcase-orbit showcase-orbit-two" />
             <div className="showcase-window">

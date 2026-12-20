@@ -10,7 +10,9 @@ export default defineConfig({
   use: { baseURL: "http://127.0.0.1:4173", trace: "retain-on-failure", screenshot: "only-on-failure" },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } }
+    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
+    { name: "firefox-compat", testMatch: "phase5-quality.spec.ts", use: { ...devices["Desktop Firefox"] } },
+    { name: "webkit-compat", testMatch: "phase5-quality.spec.ts", grepInvert: /a11y|keyboard search/, use: { ...devices["Desktop Safari"] } }
   ],
   webServer: {
     command: "node scripts/serve-static.mjs",
