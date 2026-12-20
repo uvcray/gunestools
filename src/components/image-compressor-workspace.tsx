@@ -368,7 +368,10 @@ export function ImageCompressorWorkspace({ locale }: Props) {
           bitmap = await decode(item.file);
           offscreenEncoder = await createOffscreenEncoder(bitmap);
           if (offscreenEncoder) bitmap = null;
-          else bitmap = await decode(item.file);
+          else {
+            if (bitmap.width > 0 && bitmap.height > 0) bitmap.close();
+            bitmap = await decode(item.file);
+          }
           const encodeImage = async (scale: number, quality: number, mime: string) => {
             const output = await offscreenEncoder?.encode(scale, quality, mime);
             if (output) return output;
