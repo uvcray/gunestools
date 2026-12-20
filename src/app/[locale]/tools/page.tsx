@@ -39,9 +39,7 @@ export default async function AllToolsPage({ params }: { params: Promise<{ local
         empty: t("empty"),
         result: t("results"),
         back: t("backHome"),
-        eyebrow: t("eyebrow"),
         title: t("title"),
-        description: t("description"),
       }}
     />
   );
