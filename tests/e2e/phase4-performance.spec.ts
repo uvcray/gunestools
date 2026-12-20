@@ -146,3 +146,80 @@ test("[perf] PDF worker merges two 40-page documents", async ({ page }, testInfo
     }),
   );
 });
+
+test("[perf] PDF Compressor large embedded image processing", async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Performance benchmark runs on desktop Chromium only",
+  );
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2400;
+    canvas.height = 2400;
+    const context = canvas.getContext("2d")!;
+    const gradient = context.createLinearGradient(0, 0, 2400, 2400);
+    gradient.addColorStop(0, "#174b8a");
+    gradient.addColorStop(0.5, "#d9a441");
+    gradient.addColorStop(1, "#6b327e");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 2400, 2400);
+    const blob = await new Promise<Blob>((resolve) =>
+      canvas.toBlob((value) => resolve(value!), "image/png"),
+    );
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  const document = await PDFDocument.create();
+  const image = await document.embedPng(Buffer.from(png));
+  for (let index = 0; index < 4; index++) {
+    const pdfPage = document.addPage([595, 842]);
+    pdfPage.drawImage(image, { x: 0, y: 0, width: 595, height: 595 });
+  }
+  const pdf = Buffer.from(await document.save());
+
+  await page.goto("/tr/pdf/pdf-compressor");
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles({ name: "image-heavy.pdf", mimeType: "application/pdf", buffer: pdf });
+  await page.evaluate(() => {
+    const state = window as Window & { __ticks?: number; __timer?: number };
+    state.__ticks = 0;
+    state.__timer = window.setInterval(() => state.__ticks!++, 10);
+  });
+  const heapBeforeBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const started = Date.now();
+  await page.getByRole("button", { name: "Küçült" }).click();
+  await expect(page.locator(".pdf-status")).toContainText("görsel yeniden sıkıştırıldı", {
+    timeout: 60_000,
+  });
+  const elapsedMs = Date.now() - started;
+  const heapAfterBytes = await page.evaluate(() => {
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return memory?.usedJSHeapSize ?? null;
+  });
+  const heartbeatTicks = await page.evaluate(() => {
+    const state = window as Window & { __ticks?: number; __timer?: number };
+    clearInterval(state.__timer);
+    return state.__ticks ?? 0;
+  });
+
+  console.log(
+    JSON.stringify({
+      benchmark: "pdf-compressor",
+      pages: 4,
+      imageWidth: 2400,
+      imageHeight: 2400,
+      inputBytes: pdf.length,
+      elapsedMs,
+      heartbeatTicks,
+      mainHeapDeltaBytes:
+        heapBeforeBytes !== null && heapAfterBytes !== null
+          ? heapAfterBytes - heapBeforeBytes
+          : null,
+    }),
+  );
+  expect(heartbeatTicks).toBeGreaterThan(0);
+});
