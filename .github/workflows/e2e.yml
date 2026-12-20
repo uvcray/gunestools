@@ -31,6 +31,8 @@ jobs:
         run: npm run test:e2e -- --project=chromium --grep "\\[pdf\\]"
       - name: Image workflows (desktop)
         run: npm run test:e2e -- --project=chromium --grep "\\[images\\]"
+      - name: Performance benchmarks (desktop)
+        run: npm run test:e2e -- --project=chromium --grep "\\[perf\\]"
       - name: Developer utilities (desktop)
         run: npm run test:e2e -- --project=chromium --grep "\\[developer\\]"
       - name: Mobile layout smoke tests
