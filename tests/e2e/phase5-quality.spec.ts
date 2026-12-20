@@ -42,8 +42,8 @@ test("[compat] keyboard search", async ({ page }) => {
 test("[compat] reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/tr/");
-  const reducedMotion = await page.evaluate(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  const reducedMotion = await page.evaluate(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   expect(reducedMotion).toBe(true);
   await expect(page.locator("main")).toBeVisible();
