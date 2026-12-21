@@ -40,7 +40,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Home");
-  const c = await getTranslations("Categories");
   const lang = locale === "tr" ? "tr" : "en";
   const tr = locale === "tr";
   const featured = [
@@ -242,8 +241,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <div className="gt2-code-panel output">
                 <div className="gt2-code-tabs"><span>OUTPUT.JSON</span><i /><i /><i /></div>
                 <div><b>01</b><code>[</code></div>
-                <div><b>02</b><code>{"{"} <em>"name"</em>:</code></div>
-                <div><b>03</b><code> <em>"Desk lamp"</em></code></div>
+                <div><b>02</b><code>{"{"} <em>&quot;name&quot;</em>:</code></div>
+                <div><b>03</b><code> <em>&quot;Desk lamp&quot;</em></code></div>
                 <div><b>04</b><code>{"}"}</code></div>
               </div>
             </div>
