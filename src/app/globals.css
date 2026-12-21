@@ -6932,6 +6932,7 @@ a {
 .gt2-motion-ready .gt2-privacy-panel[data-reveal] {
   transition-duration: 720ms;
 }
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .gt2-workspace-card {
     transition:
