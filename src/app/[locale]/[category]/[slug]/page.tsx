@@ -45,6 +45,19 @@ export default async function ToolPage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: tool.namespace });
   const lang = locale === "tr" ? "tr" : "en";
+  const family = tool.category === "pdf" ? "pdf" : tool.category === "image" ? "visual" : "data";
+  const familyLabel =
+    locale === "tr"
+      ? family === "pdf"
+        ? "PDF ÇALIŞMA ALANI"
+        : family === "visual"
+          ? "GÖRSEL ÇALIŞMA ALANI"
+          : "VERİ ÇALIŞMA ALANI"
+      : family === "pdf"
+        ? "PDF WORKSPACE"
+        : family === "visual"
+          ? "VISUAL WORKSPACE"
+          : "DATA WORKSPACE";
 
   return (
     <>
@@ -55,12 +68,13 @@ export default async function ToolPage({
         path={`/${routePrefix}/${slug}`}
         category={tool.category === "developer" ? "DeveloperApplication" : "UtilitiesApplication"}
       />
-      <section className="tool-page section-wrap">
+      <section className={`tool-page section-wrap gt2-tool-page gt2-tool-${family}`}>
         <Link href={`/${routePrefix}`} className="back-link">
           <ArrowLeft size={15} />
           {t("back")}
         </Link>
         <div className="tool-page-heading">
+          <span className="gt2-tool-family">{familyLabel}</span>
           <span className="section-eyebrow">{t("category")}</span>
           <h1>{tool.title[lang]}</h1>
           <p>{tool.description[lang]}</p>

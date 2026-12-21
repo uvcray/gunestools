@@ -162,11 +162,33 @@ test("[core] calculator output reacts to input changes", async ({ page }) => {
 
 test("[mobile] mobile homepage has no horizontal document overflow", async ({ page }) => {
   await page.goto("/tr/");
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    content: document.documentElement.scrollWidth,
-  }));
-  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 1);
+  const dimensions = await page.evaluate(() => {
+    const viewport = document.documentElement.clientWidth;
+    const offenders = Array.from(document.querySelectorAll("body *"))
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return {
+          tag: element.tagName.toLowerCase(),
+          className: typeof element.className === "string" ? element.className : "",
+          left: Math.round(rect.left),
+          right: Math.round(rect.right),
+          width: Math.round(rect.width),
+          position: style.position,
+        };
+      })
+      .filter((element) => element.right > viewport + 1 || element.left < -1)
+      .sort((a, b) => b.right - a.right)
+      .slice(0, 20);
+    return {
+      viewport,
+      content: document.documentElement.scrollWidth,
+      offenders,
+    };
+  });
+  expect(dimensions.content, JSON.stringify(dimensions.offenders)).toBeLessThanOrEqual(
+    dimensions.viewport + 1,
+  );
 });
 
 test("[developer] QR generation falls back to the main thread when Web Workers are unavailable", async ({
