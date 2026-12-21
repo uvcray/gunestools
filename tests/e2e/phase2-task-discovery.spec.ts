@@ -1,0 +1,39 @@
+import { expect, test } from "@playwright/test";
+
+test("[core] Homepage exposes task-first shortcuts before the workspace showcase", async ({ page }) => {
+  await page.goto("/tr/");
+
+  const quickStart = page.locator(".gt2-task-start");
+  await expect(quickStart).toBeVisible();
+  await expect(quickStart.getByRole("link", { name: /PDF düzenle/i })).toHaveAttribute(
+    "href",
+    /pdf\/pdf-editor/,
+  );
+  await expect(quickStart.getByRole("link", { name: /Görsel sıkıştır/i })).toHaveAttribute(
+    "href",
+    /images\/image-compressor/,
+  );
+  await expect(
+    quickStart.getByRole("link", { name: /CSV'yi JSON'a dönüştür/i }),
+  ).toHaveAttribute("href", /developer\/csv-json-converter/);
+
+  await expect(quickStart).toHaveAttribute("aria-label", "Hızlı başlangıç");
+});
+
+test("[core] Homepage task shortcuts remain usable on narrow mobile screens", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/tr/");
+
+  const links = page.locator(".gt2-task-link");
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) {
+    await expect(link).toBeVisible();
+    await expect(link).toHaveCSS("min-height", "46px");
+  }
+
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    page: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.page).toBeLessThanOrEqual(dimensions.viewport);
+});
