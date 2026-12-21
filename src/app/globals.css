@@ -6875,3 +6875,13 @@ a {
 .gt2-privacy-stamp {
   color: #765a31;
 }
+
+.gt2-section-intro .gt2-overline,
+.gt2-privacy .gt2-overline,
+.gt2-workspace-card-copy > div {
+  color: #765a31;
+}
+.dark .gt2-section-intro .gt2-overline,
+.dark .gt2-privacy .gt2-overline {
+  color: #d2b47f;
+}
