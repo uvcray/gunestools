@@ -1,4 +1,4 @@
-# Raykit
+# gunestools
 
 A privacy-first collection of useful tools that process user inputs locally in the browser.
 
@@ -35,7 +35,7 @@ The revised catalog contains **34 tools across five categories**.
 - Web Crypto API for SHA-256
 - Vercel static hosting target
 
-No application API routes, database, account system or server-side file processing are used. User files and text are processed in the browser and are not uploaded to a Raykit application server. Hosting infrastructure still handles ordinary connection metadata.
+No application API routes, database, account system or server-side file processing are used. User files and text are processed in the browser and are not uploaded to a gunestools application server. Hosting infrastructure still handles ordinary connection metadata.
 
 ## Development
 
@@ -100,7 +100,7 @@ Manual browser testing is tracked in [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md
 
 ## Brand and domain
 
-The public brand used in the application is **Raykit**. Verify domain ownership, trademark availability and legal requirements before broader commercial use.
+The public brand used in the application is **gunestools**. 
 
 ## Canonical domain
 

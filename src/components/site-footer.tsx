@@ -6,10 +6,10 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <div className="brand footer-brand raykit-brand">
+        <div className="brand footer-brand gunestools-brand">
           <Image
-            src="/raykit-logo.svg"
-            alt="Raykit"
+            src="/gunestools-logo.svg"
+            alt="gunestools"
             width={56}
             height={35}
             className="brand-logo-image"
@@ -21,7 +21,7 @@ export function SiteFooter() {
           <Link href="/privacy">{t("footerPrivacy")}</Link>
           <Link href="/terms">{t("footerTerms")}</Link>
         </nav>
-        <span className="footer-copyright">© {new Date().getFullYear()} Raykit</span>
+        <span className="footer-copyright">© {new Date().getFullYear()} gunestools</span>
       </div>
     </footer>
   );

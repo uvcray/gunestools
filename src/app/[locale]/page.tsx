@@ -102,8 +102,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="showcase-window">
               <div className="showcase-window-top">
                 <div className="showcase-brand">
-                  <Image src="/raykit-logo.svg" alt="" width={25} height={25} />
-                  <span>raykit</span>
+                  <Image src="/gunestools-logo.svg" alt="" width={25} height={25} />
+                  <span>gunestools</span>
                 </div>
                 <div className="showcase-window-controls">
                   <i />
@@ -155,7 +155,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     </div>
                     <div className="showcase-document">
                       <div className="showcase-document-brand">
-                        RAYKIT <span>DOCUMENT</span>
+                        GUNESTOOLS <span>DOCUMENT</span>
                       </div>
                       <div className="showcase-document-title" />
                       <div className="showcase-document-line long" />
@@ -241,7 +241,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       \n{" "}
       <section
         className="privacy-section section-wrap"
-        aria-label={locale === "tr" ? "Raykit kullanım ilkeleri" : "Raykit principles"}
+        aria-label={locale === "tr" ? "gunestools kullanım ilkeleri" : "gunestools principles"}
       >
         <div className="privacy-panel privacy-panel-v2 principles-panel">
           <article className="principle-item">

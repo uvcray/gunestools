@@ -40,9 +40,9 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link href="/" className="brand raykit-brand" aria-label={t("home")}>
+        <Link href="/" className="brand gunestools-brand" aria-label={t("home")}>
           <Image
-            src="/raykit-logo.svg"
+            src="/gunestools-logo.svg"
             alt=""
             aria-hidden="true"
             width={64}

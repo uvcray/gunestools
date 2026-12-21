@@ -24,7 +24,7 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
         {t("backHome")}
       </Link>
       <div className="tool-page-heading">
-        <span className="section-eyebrow">RAYKIT</span>
+        <span className="section-eyebrow">GUNESTOOLS</span>
         <h1>{title}</h1>
         <p>{intro}</p>
       </div>
