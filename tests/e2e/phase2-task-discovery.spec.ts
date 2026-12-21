@@ -3,6 +3,10 @@ import { expect, test } from "@playwright/test";
 test("[core] Homepage exposes task-first shortcuts before the workspace showcase", async ({ page }) => {
   await page.goto("/tr/");
 
+  const toolsNavigation = page.getByRole("navigation", { name: "Ana navigasyon" });
+  await expect(toolsNavigation.getByRole("link", { name: "Araçlar", exact: true })).toBeVisible();
+  await expect(toolsNavigation.getByRole("link", { name: "Araçları keşfet", exact: true })).toHaveCount(0);
+
   const quickStart = page.locator(".gt2-task-start");
   await expect(quickStart).toBeVisible();
   await expect(quickStart.getByRole("link", { name: /PDF düzenle/i })).toHaveAttribute(
