@@ -6839,3 +6839,35 @@ a {
     min-height: 210px;
   }
 }
+
+/* Ggtools 2.0 — WCAG contrast refinements */
+.gt2-preview-micro {
+  color: #68665f;
+}
+.gt2-visual-controls span {
+  color: #5d5e55;
+}
+.gt2-code-panel > div > b {
+  color: #aab5a5;
+}
+.gt2-featured-number {
+  color: #a7a99f;
+}
+.gt2-privacy-stamp {
+  color: #d2b47f;
+}
+.dark .gt2-section-intro h2 {
+  color: #f5f1e9;
+}
+.dark .gt2-workspace-card {
+  color: #f5f1e9;
+}
+.dark .gt2-workspace-card-copy > div {
+  color: #d2b47f;
+}
+.dark .gt2-privacy-copy h2 {
+  color: #f5f1e9;
+}
+.dark .gt2-privacy-stamp {
+  color: #d2b47f;
+}
