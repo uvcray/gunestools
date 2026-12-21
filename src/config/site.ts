@@ -1,4 +1,4 @@
-export const SITE_NAME = "Raykit";
+export const SITE_NAME = "gunestools";
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
