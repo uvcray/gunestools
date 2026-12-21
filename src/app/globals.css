@@ -5639,8 +5639,7 @@ a {
   font-weight: 700;
 }
 .gt2-hero h1 em,
-.gt2-section-intro h2 em,
-.gt2-discover h2 em {
+.gt2-section-intro h2 em {
   color: #c9a66b;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
@@ -6002,8 +6001,7 @@ a {
   gap: 35px;
   margin-bottom: 42px;
 }
-.gt2-section-intro h2,
-.gt2-discover h2 {
+.gt2-section-intro h2 {
   margin: 17px 0 0;
   font-size: clamp(38px, 4.5vw, 58px);
   line-height: 1.06;
@@ -6365,98 +6363,6 @@ a {
 .gt2-workspace-card:hover .gt2-card-link svg {
   transform: translateX(4px);
 }
-.gt2-discover {
-  padding: 88px 0;
-  color: #f3f0e8;
-  background: #252822;
-}
-.gt2-discover-inner {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  align-items: center;
-  gap: 70px;
-}
-.gt2-discover h2 {
-  margin-bottom: 20px;
-}
-.gt2-discover-copy > p {
-  max-width: 390px;
-  color: #b9b8b0;
-  font-size: 12px;
-  line-height: 1.85;
-}
-.gt2-primary-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  padding: 13px 17px;
-  color: #22251f;
-  background: #d2b47f;
-  font-size: 10px;
-  font-weight: 800;
-}
-.gt2-primary-link:hover {
-  background: #e1c797;
-}
-.gt2-featured-list {
-  border-top: 1px solid #4b4e45;
-}
-.gt2-featured-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 17px 4px;
-  border-bottom: 1px solid #4b4e45;
-  transition: padding 0.2s;
-}
-.gt2-featured-row:hover {
-  padding-left: 10px;
-}
-.gt2-featured-number {
-  color: #85877c;
-  font:
-    9px ui-monospace,
-    monospace;
-}
-.gt2-featured-icon {
-  display: grid;
-  place-items: center;
-  width: 39px;
-  height: 39px;
-  color: #d2b47f;
-  border: 1px solid #626457;
-}
-.gt2-featured-icon.image {
-  color: #b8b2a0;
-}
-.gt2-featured-icon.developer {
-  color: #a9c0a4;
-}
-.gt2-featured-icon.calculators {
-  color: #d4a98a;
-}
-.gt2-featured-copy {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-}
-.gt2-featured-copy b {
-  color: #f3f0e8;
-  font-size: 12px;
-}
-.gt2-featured-copy small {
-  overflow: hidden;
-  color: #aaa99f;
-  font-size: 9px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.gt2-featured-arrow {
-  color: #c9a66b;
-}
 .gt2-privacy {
   padding-top: 78px;
   padding-bottom: 90px;
@@ -6554,9 +6460,6 @@ a {
     gap: 4px;
     padding: 8px;
   }
-  .gt2-discover-inner {
-    gap: 40px;
-  }
 }
 @media (max-width: 760px) {
   .gt2-hero-inner {
@@ -6601,8 +6504,7 @@ a {
     gap: 18px;
     margin-bottom: 30px;
   }
-  .gt2-section-intro h2,
-  .gt2-discover h2 {
+  .gt2-section-intro h2 {
     font-size: clamp(38px, 8vw, 52px);
   }
   .gt2-workspace-grid {
@@ -6628,13 +6530,6 @@ a {
   }
   .gt2-workspace-card-copy p {
     min-height: 0;
-  }
-  .gt2-discover {
-    padding: 70px 0;
-  }
-  .gt2-discover-inner {
-    grid-template-columns: 1fr;
-    gap: 35px;
   }
   .gt2-privacy {
     padding-top: 55px;
