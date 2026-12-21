@@ -93,7 +93,8 @@
     gap: 4px;
   }
 
-  .header .actionControl {
+  .header .actionControl,
+  .header .actions :global(.theme-toggle) {
     width: 36px;
     height: 36px;
     min-width: 36px;
