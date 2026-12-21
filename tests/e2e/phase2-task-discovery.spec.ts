@@ -29,6 +29,9 @@ test("[core] Homepage task shortcuts remain usable on narrow mobile screens", as
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/tr/");
 
+  const mobileNavigation = page.getByRole("navigation", { name: "Ana navigasyon" });
+  await expect(mobileNavigation.getByRole("link", { name: "Araçlar", exact: true })).toBeVisible();
+
   const links = page.locator(".gt2-task-link");
   await expect(links).toHaveCount(3);
   for (const link of await links.all()) {
