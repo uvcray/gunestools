@@ -2,7 +2,7 @@
   height: 76px;
 }
 
-.header.header .headerInner {
+.header.site-header .headerInner {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -10,13 +10,13 @@
   min-height: 76px;
 }
 
-.header.header .brand {
+.header.site-header .brand {
   justify-self: start;
   min-width: 0;
   transform: none;
 }
 
-.header.header .navigation {
+.header.site-header .navigation {
   display: flex;
   justify-self: center;
   align-items: center;
@@ -26,7 +26,7 @@
   transform: none;
 }
 
-.header.header .actions {
+.header.site-header .actions {
   display: flex;
   justify-self: end;
   align-items: center;
@@ -35,7 +35,7 @@
   transform: none;
 }
 
-.header.header .navigationLink {
+.header.site-header .navigationLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -48,7 +48,7 @@
     height: 66px;
   }
 
-  .header.header .headerInner {
+  .header.site-header .headerInner {
     grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
     gap: 8px;
     min-height: 66px;
@@ -56,45 +56,45 @@
     padding-right: 16px;
   }
 
-  .header.header .navigation {
+  .header.site-header .navigation {
     gap: 4px;
     justify-self: center;
   }
 
-  .header.header .navigationLink {
+  .header.site-header .navigationLink {
     min-height: 38px;
     padding: 0 9px;
     font-size: 11px;
   }
 
-  .header.header .actions {
+  .header.site-header .actions {
     gap: 6px;
   }
 }
 
 @media (max-width: 480px) {
-  .header.header .headerInner {
+  .header.site-header .headerInner {
     gap: 4px;
     padding-left: 12px;
     padding-right: 12px;
   }
 
-  .header.header .brandLogo {
+  .header.site-header .brandLogo {
     width: 54px;
     height: auto;
   }
 
-  .header.header .navigationLink {
+  .header.site-header .navigationLink {
     padding: 0 7px;
     font-size: 10px;
   }
 
-  .header.header .actions {
+  .header.site-header .actions {
     gap: 4px;
   }
 
-  .header.header .actionControl,
-  .header.header .actions :global(.theme-toggle) {
+  .header.site-header .actionControl,
+  .header.site-header .actions :global(.theme-toggle) {
     width: 36px;
     height: 36px;
     min-width: 36px;
@@ -103,7 +103,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header.header .navigationLink {
+  .header.site-header .navigationLink {
     transition: none;
   }
 }
