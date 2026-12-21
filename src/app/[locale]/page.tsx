@@ -229,6 +229,30 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <section className="gt2-task-start section-wrap" aria-label={tr ? "Hızlı başlangıç" : "Quick start"}>
+        <div className="gt2-task-start-label">
+          <span className="gt2-task-start-line" />
+          {tr ? "NE YAPMAK İSTİYORSUN?" : "WHAT WOULD YOU LIKE TO DO?"}
+        </div>
+        <div className="gt2-task-start-links">
+          <Link href="/pdf/pdf-editor" className="gt2-task-link">
+            <FileText size={17} />
+            <span>{tr ? "PDF düzenle" : "Edit a PDF"}</span>
+            <ArrowUpRight size={15} />
+          </Link>
+          <Link href="/images/image-compressor" className="gt2-task-link">
+            <ImageIcon size={17} />
+            <span>{tr ? "Görsel sıkıştır" : "Compress an image"}</span>
+            <ArrowUpRight size={15} />
+          </Link>
+          <Link href="/developer/csv-json-converter" className="gt2-task-link">
+            <Braces size={17} />
+            <span>{tr ? "CSV'yi JSON'a dönüştür" : "Convert CSV to JSON"}</span>
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </section>
+
       <section className="gt2-workspaces section-wrap" id="workspaces">
         <div className="gt2-section-intro" data-reveal>
           <div>
