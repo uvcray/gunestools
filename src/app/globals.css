@@ -2198,7 +2198,6 @@ a {
     left: calc(25% + 4px);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .hero-enter,
   .visual-orbit,
