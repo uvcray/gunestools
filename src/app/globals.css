@@ -5860,3 +5860,33 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .gt2-workspace-card, .gt2-card-link svg, .gt2-featured-row { transition: none; }
 }
+
+/* Ggtools 2.0 — purpose-built tool page shells */
+.gt2-tool-page { padding-top: 42px; }
+.gt2-tool-page > .back-link { margin-bottom: 27px; }
+.gt2-tool-page .tool-page-heading { max-width: 1120px; margin: 0 auto 30px; text-align: left; }
+.gt2-tool-family { display: block; margin-bottom: 10px; color: #987443; font: 800 9px ui-monospace, monospace; letter-spacing: .16em; }
+.gt2-tool-page .tool-page-heading h1 { margin-top: 8px; font-size: clamp(34px, 4vw, 49px); }
+.gt2-tool-page .tool-page-heading > p { max-width: 680px; }
+.gt2-tool-page .local-badge { margin-top: 13px; border-radius: 2px; }
+.gt2-tool-page .workspace-card { border-radius: 3px; box-shadow: 0 12px 38px #20251a0a; }
+.gt2-tool-pdf .pdf-workspace { max-width: 1120px; padding: 25px; }
+.gt2-tool-pdf .pdf-workspace .workspace-heading { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.gt2-tool-pdf .pdf-workspace .workspace-label { letter-spacing: .02em; }
+.gt2-tool-visual .image-workspace { max-width: 1120px; padding: 25px; }
+.gt2-tool-visual .image-preview-grid { gap: 18px; align-items: stretch; }
+.gt2-tool-visual .image-preview-frame { min-height: 290px; background: var(--soft); border: 1px solid var(--line); }
+.gt2-tool-visual .image-controls { gap: 16px; padding: 15px; border: 1px solid var(--line); background: var(--bg); }
+.gt2-tool-data .gen-workspace { max-width: 1120px; padding: 25px; }
+.gt2-tool-data .gen-workspace .tool-textarea { min-height: 275px; border-radius: 2px; background: var(--bg); }
+.gt2-tool-data .gen-workspace .result-text { max-height: 430px; border-radius: 2px; }
+.gt2-tool-data .gen-workspace .gen-actions { gap: 8px; }
+.gt2-tool-data .gen-workspace .primary-button { border-radius: 2px; }
+.gt2-tool-data .gen-workspace .text-button { border-radius: 2px; }
+.gt2-tool-page .workspace-card :focus-visible { outline: 2px solid #a7834e; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .gt2-tool-page { padding-top: 28px; }
+  .gt2-tool-page .tool-page-heading { margin-bottom: 23px; }
+  .gt2-tool-pdf .pdf-workspace, .gt2-tool-visual .image-workspace, .gt2-tool-data .gen-workspace { padding: 15px; }
+  .gt2-tool-visual .image-preview-frame { min-height: 210px; }
+}
