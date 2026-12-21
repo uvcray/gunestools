@@ -136,12 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </div>
 
-          <div
-            className="gt2-hero-art"
-            aria-label={
-              tr ? "Üç farklı çalışma alanı önizlemesi" : "Preview of three workspace types"
-            }
-          >
+          <div className="gt2-hero-art" aria-hidden="true">
             <div className="gt2-art-label">
               <span /> GUNESTOOLS / WORKSPACES
             </div>
