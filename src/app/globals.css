@@ -6030,15 +6030,11 @@ a {
   padding: 16px;
   border: 1px solid var(--line);
   background: var(--surface);
-  transition:
-    transform 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
+  transition: none;
 }
-.gt2-workspace-card:hover {
-  transform: translateY(-5px);
-  border-color: #b99a6c;
-  box-shadow: 0 18px 42px #25282012;
+.gt2-workspace-card:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
 }
 .gt2-workspace-card-top {
   display: flex;
@@ -6829,6 +6825,11 @@ a {
       transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
       border-color 320ms ease,
       box-shadow 320ms ease;
+  }
+  .gt2-workspace-card:hover {
+    transform: translateY(-5px);
+    border-color: #b99a6c;
+    box-shadow: 0 18px 42px #25282012;
   }
   .gt2-featured-row {
     transition:
