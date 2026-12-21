@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/config/site";
 
 export const dynamic = "force-static";
-export const alt = "Raykit, useful browser-based tools";
+export const alt = "gunestools, useful browser-based tools";
 const siteDomain = new URL(SITE_URL).host;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -57,7 +57,7 @@ export default function OpenGraphImage() {
               }}
             />
           </div>
-          <div style={{ fontSize: "46px", fontWeight: 800, letterSpacing: "-2px" }}>Raykit</div>
+          <div style={{ fontSize: "46px", fontWeight: 800, letterSpacing: "-2px" }}>gunestools</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "930px" }}>
           <div
