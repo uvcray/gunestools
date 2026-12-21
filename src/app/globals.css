@@ -6007,8 +6007,7 @@ a {
   line-height: 1.06;
   letter-spacing: -0.075em;
 }
-.gt2-section-intro h2 em,
-.gt2-discover h2 em {
+.gt2-section-intro h2 em {
   color: #9b7744;
 }
 .gt2-section-intro > p {
@@ -6764,10 +6763,6 @@ a {
   .gt2-hero-noise {
     display: none;
   }
-  .gt2-discover-inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .gt2-discover-inner > *,
   .gt2-featured-list,
   .gt2-featured-row {
     min-width: 0;
