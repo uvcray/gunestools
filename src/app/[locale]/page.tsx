@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ToolSearch } from "@/components/tool-search";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { pdfTools } from "@/config/pdf-tools";
 import { imageTools } from "@/config/image-tools";
 import { developerTools } from "@/config/developer-tools";
@@ -83,6 +84,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      <ScrollReveal />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -90,10 +92,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         }}
       />
 
-      <section className="gt2-hero">
+      <section className="gt2-hero" data-reveal="hero">
         <div className="gt2-hero-noise" aria-hidden="true" />
         <div className="gt2-hero-inner">
-          <div className="gt2-hero-copy">
+          <div className="gt2-hero-copy" data-reveal="hero-copy">
             <div className="gt2-kicker">
               <span className="gt2-kicker-mark">
                 <Sparkles size={13} />
@@ -136,7 +138,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </div>
 
-          <div className="gt2-hero-art" aria-hidden="true">
+          <div className="gt2-hero-art" aria-hidden="true" data-reveal="hero-art">
             <div className="gt2-art-label">
               <span /> GUNESTOOLS / WORKSPACES
             </div>
@@ -228,7 +230,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="gt2-workspaces section-wrap" id="workspaces">
-        <div className="gt2-section-intro">
+        <div className="gt2-section-intro" data-reveal>
           <div>
             <span className="gt2-overline">
               {tr ? "ÜÇ ODAK. TEK DENEYİM." : "THREE FOCUSES. ONE EXPERIENCE."}
@@ -257,7 +259,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
 
         <div className="gt2-workspace-grid">
-          <Link href="/pdf/pdf-editor" className="gt2-workspace-card gt2-pdf-card">
+          <Link href="/pdf/pdf-editor" className="gt2-workspace-card gt2-pdf-card" data-reveal>
             <div className="gt2-workspace-card-top">
               <span>01 / DOCUMENTS</span>
               <ArrowUpRight size={18} />
@@ -308,7 +310,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </Link>
 
-          <Link href="/images/image-compressor" className="gt2-workspace-card gt2-visual-card">
+          <Link
+            href="/images/image-compressor"
+            className="gt2-workspace-card gt2-visual-card"
+            data-reveal
+          >
             <div className="gt2-workspace-card-top">
               <span>02 / VISUALS</span>
               <ArrowUpRight size={18} />
@@ -357,7 +363,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </Link>
 
-          <Link href="/developer/csv-json-converter" className="gt2-workspace-card gt2-data-card">
+          <Link
+            href="/developer/csv-json-converter"
+            className="gt2-workspace-card gt2-data-card"
+            data-reveal
+          >
             <div className="gt2-workspace-card-top">
               <span>03 / DATA</span>
               <ArrowUpRight size={18} />
@@ -447,7 +457,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="gt2-discover">
         <div className="section-wrap gt2-discover-inner">
-          <div className="gt2-discover-copy">
+          <div className="gt2-discover-copy" data-reveal>
             <span className="gt2-overline">
               {tr ? "İHTİYACIN OLANI BUL" : "FIND WHAT YOU NEED"}
             </span>
@@ -475,7 +485,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {tr ? "Tüm araçları keşfet" : "Explore all tools"} <ArrowUpRight size={16} />
             </Link>
           </div>
-          <div className="gt2-featured-list">
+          <div className="gt2-featured-list" data-reveal>
             {featured.map(({ tool, href, category, number }) => (
               <Link href={href} key={tool.slug} className="gt2-featured-row">
                 <span className="gt2-featured-number">{number}</span>
@@ -502,7 +512,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="gt2-privacy section-wrap">
-        <div className="gt2-privacy-panel">
+        <div className="gt2-privacy-panel" data-reveal>
           <div className="gt2-privacy-mark">
             <ShieldCheck size={25} />
           </div>
