@@ -6959,3 +6959,93 @@ a {
     transition: none;
   }
 }
+
+/* Phase 2: task-first entry points directly below the homepage hero. */
+.gt2-task-start {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.72fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 28px;
+  padding-top: 24px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.gt2-task-start-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+}
+.gt2-task-start-line {
+  width: 22px;
+  height: 1px;
+  flex: 0 0 22px;
+  background: var(--gunestools-accent, var(--blue));
+}
+.gt2-task-start-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.gt2-task-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.gt2-task-link > svg:first-child {
+  flex: 0 0 auto;
+  color: var(--gunestools-accent-strong, var(--blue));
+}
+.gt2-task-link > span {
+  min-width: 0;
+  flex: 1;
+}
+.gt2-task-link > svg:last-child {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gt2-task-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--gunestools-accent, var(--blue));
+    background: var(--soft);
+  }
+}
+.gt2-task-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .gt2-task-start {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 20px;
+    padding-bottom: 22px;
+  }
+  .gt2-task-start-links {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .gt2-task-link {
+    min-height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt2-task-link {
+    transition: none;
+  }
+}
