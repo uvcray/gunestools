@@ -5,6 +5,7 @@
 @import "@fontsource/noto-sans/700.css";
 @import "./styles/design-tokens.css";
 @import "./styles/typography.css";
+@import "./styles/motion.css";
 
 * {
   box-sizing: border-box;
