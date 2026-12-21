@@ -10,6 +10,30 @@ test("[core] localized home pages render with the correct document language", as
   }
 });
 
+test("[core] header tools label and homepage autocomplete layout are clear in both locales", async ({
+  page,
+}) => {
+  for (const [locale, label] of [
+    ["tr", "Araçlar"],
+    ["en", "Tools"],
+  ]) {
+    await page.goto("/" + locale + "/");
+    await expect(page.locator(".nav-link-discover")).toHaveText(label);
+  }
+
+  await page.goto("/tr/");
+  const search = page.getByRole("combobox", { name: "Ne yapmak istiyorsun?" });
+  await search.fill("pdf");
+  const results = page.locator(".search-results");
+  const trust = page.locator(".gt2-hero-trust");
+  await expect(results).toBeVisible();
+  const resultsBox = await results.boundingBox();
+  const trustBox = await trust.boundingBox();
+  expect(resultsBox).not.toBeNull();
+  expect(trustBox).not.toBeNull();
+  expect(resultsBox!.y + resultsBox!.height).toBeLessThanOrEqual(trustBox!.y);
+});
+
 test("[text] text diff runs asynchronously and enforces input limits", async ({ page }) => {
   await page.goto("/tr/tools/text-diff");
   const inputs = page.locator("textarea.tool-textarea");
