@@ -6941,7 +6941,9 @@ a {
       box-shadow 320ms ease;
   }
   .gt2-featured-row {
-    transition: padding 260ms ease, background-color 260ms ease;
+    transition:
+      padding 260ms ease,
+      background-color 260ms ease;
   }
 }
 @media (prefers-reduced-motion: reduce) {
