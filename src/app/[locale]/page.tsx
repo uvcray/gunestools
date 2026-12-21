@@ -310,7 +310,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </Link>
 
-          <Link href="/images/image-compressor" className="gt2-workspace-card gt2-visual-card" data-reveal>
+          <Link
+            href="/images/image-compressor"
+            className="gt2-workspace-card gt2-visual-card"
+            data-reveal
+          >
             <div className="gt2-workspace-card-top">
               <span>02 / VISUALS</span>
               <ArrowUpRight size={18} />
@@ -359,7 +363,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </Link>
 
-          <Link href="/developer/csv-json-converter" className="gt2-workspace-card gt2-data-card" data-reveal>
+          <Link
+            href="/developer/csv-json-converter"
+            className="gt2-workspace-card gt2-data-card"
+            data-reveal
+          >
             <div className="gt2-workspace-card-top">
               <span>03 / DATA</span>
               <ArrowUpRight size={18} />
