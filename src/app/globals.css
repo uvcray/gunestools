@@ -5685,7 +5685,7 @@ a {
   display: none;
 }
 .gt2-search .search-results {
-  top: 70px;
+  top: auto;
   border: 1px solid #57594f;
   border-radius: 3px;
   background: #292c27;
