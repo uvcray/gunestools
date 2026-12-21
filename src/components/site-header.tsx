@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeToggle } from "./theme-toggle";
+import styles from "./site-header.module.css";
 
 const languages = [
   { code: "en", name: "English" },
@@ -38,9 +39,9 @@ export function SiteHeader() {
   const onHome = pathname === "/",
     onTools = pathname === "/tools";
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Link href="/" className="brand gunestools-brand" aria-label={t("home")}>
+    <header className={`${styles.header} site-header`}>
+      <div className={`${styles.headerInner} header-inner`}>
+        <Link href="/" className={`${styles.brand} brand gunestools-brand`} aria-label={t("home")}>
           <Image
             src="/gunestools-logo.svg"
             alt=""
@@ -48,29 +49,29 @@ export function SiteHeader() {
             width={64}
             height={40}
             priority
-            className="brand-logo-image"
+            className={`${styles.brandLogo} brand-logo-image`}
           />
         </Link>
         <nav
-          className="desktop-nav"
+          className={`${styles.navigation} desktop-nav`}
           aria-label={locale === "tr" ? "Ana navigasyon" : "Main navigation"}
         >
           <Link
             href="/"
-            className={`nav-link nav-link-home${onHome ? " active" : ""}`}
+            className={`${styles.navigationLink} nav-link nav-link-home${onHome ? " active" : ""}`}
             aria-current={onHome ? "page" : undefined}
           >
             {t("home")}
           </Link>
           <Link
             href="/tools"
-            className={`nav-link nav-link-discover${onTools ? " active" : ""}`}
+            className={`${styles.navigationLink} nav-link nav-link-discover${onTools ? " active" : ""}`}
             aria-current={onTools ? "page" : undefined}
           >
             {t("allTools")}
           </Link>
         </nav>
-        <div className="header-actions">
+        <div className={`${styles.actions} header-actions`}>
           <details
             className="language-menu"
             onKeyDown={(event) => {
@@ -78,7 +79,7 @@ export function SiteHeader() {
             }}
           >
             <summary
-              className="language-switch language-switch-button"
+              className={`${styles.actionControl} language-switch language-switch-button`}
               aria-label={locale === "tr" ? "Dil seç" : "Choose language"}
             >
               <span className="language-switch-flag">
