@@ -38,3 +38,14 @@ test("[core] Homepage task shortcuts remain usable on narrow mobile screens", as
   }));
   expect(dimensions.page).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+
+test("[core] Homepage keeps three distinct workspace destinations", async ({ page }) => {
+  await page.goto("/tr/");
+
+  const workspaces = page.locator(".gt2-workspace-card");
+  await expect(workspaces).toHaveCount(3);
+  await expect(workspaces.nth(0)).toHaveAttribute("href", /pdf\/pdf-editor/);
+  await expect(workspaces.nth(1)).toHaveAttribute("href", /images\/image-compressor/);
+  await expect(workspaces.nth(2)).toHaveAttribute("href", /developer\/csv-json-converter/);
+});
