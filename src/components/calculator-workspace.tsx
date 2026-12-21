@@ -6,7 +6,6 @@ import { businessDaysBetween } from "@/tools/business-days-calculator/logic";
 import { compoundInterest, type Frequency } from "@/tools/compound-interest-calculator/logic";
 import { dateDifference } from "@/tools/date-difference-calculator/logic";
 import { loanResult } from "@/tools/loan-calculator/logic";
-import { timeDuration } from "@/tools/time-duration-calculator/logic";
 type Props = { slug: string; locale: "en" | "tr" };
 const labels = {
   en: {
@@ -39,10 +38,6 @@ const labels = {
     monthlyPayment: "Monthly installment",
     totalPayment: "Total repayment",
     totalInterest: "Total interest",
-    startTime: "Start time",
-    endTime: "End time",
-    hours: "Hours",
-    minutes: "Minutes",
     businessDays: "Business days",
     calendarDays: "Calendar days",
   },
@@ -76,10 +71,6 @@ const labels = {
     monthlyPayment: "Aylık taksit",
     totalPayment: "Toplam geri ödeme",
     totalInterest: "Toplam faiz",
-    startTime: "Başlangıç saati",
-    endTime: "Bitiş saati",
-    hours: "Saat",
-    minutes: "Dakika",
     businessDays: "İş günü",
     calendarDays: "Takvim günü",
   },
@@ -137,9 +128,7 @@ export function CalculatorWorkspace({ slug, locale }: Props) {
     [frequency, setFrequency] = useState<Frequency>("monthly"),
     [birth, setBirth] = useState(""),
     [asOf, setAsOf] = useState(new Date().toISOString().slice(0, 10)),
-    [loanMonths, setLoanMonths] = useState("12"),
-    [startTime, setStartTime] = useState("09:00"),
-    [endTime, setEndTime] = useState("17:00");
+    [loanMonths, setLoanMonths] = useState("12");
   const fmt = (n: number) =>
     Number.isFinite(n)
       ? new Intl.NumberFormat(locale === "tr" ? "tr-TR" : "en-US", {
@@ -216,20 +205,8 @@ export function CalculatorWorkspace({ slug, locale }: Props) {
           }
         : { valid: false, items: [] };
     }
-    if (slug === "time-duration-calculator") {
-      const r = timeDuration(startTime, endTime);
-      return r
-        ? {
-            valid: true,
-            items: [
-              ["hours", r.hours],
-              ["minutes", r.minutes],
-            ],
-          }
-        : { valid: false, items: [] };
-    }
     return { valid: false, items: [] };
-  }, [slug, a, b, start, end, years, frequency, birth, asOf, loanMonths, startTime, endTime]);
+  }, [slug, a, b, start, end, years, frequency, birth, asOf, loanMonths]);
   const field = (key: string) => t[key as keyof typeof t] ?? key;
   return (
     <div className="workspace-card calculator-card">
@@ -285,18 +262,6 @@ export function CalculatorWorkspace({ slug, locale }: Props) {
               min={1}
               step="1"
             />
-          </>
-        ) : null}
-        {slug === "time-duration-calculator" ? (
-          <>
-            <label className="calc-field">
-              <span>{t.startTime}</span>
-              <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
-            </label>
-            <label className="calc-field">
-              <span>{t.endTime}</span>
-              <input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
-            </label>
           </>
         ) : null}
       </div>

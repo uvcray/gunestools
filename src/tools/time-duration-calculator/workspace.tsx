@@ -1,7 +1,0 @@
-"use client";
-
-import { CalculatorWorkspace as BaseWorkspace } from "@/components/calculator-workspace";
-
-export function TimeDurationCalculatorWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <BaseWorkspace locale={locale} slug="time-duration-calculator" />;
-}

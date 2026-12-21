@@ -19,7 +19,7 @@
     "privacyBadge": "Tasarımın merkezinde gizlilik",
     "footer": "Günlük işler için kullanışlı araçlar.",
     "comingSoon": "Yeni iyileştirmeler ve araçlar geliştirilmeye devam ediyor.",
-    "availableTools": "41 araç kullanıma hazır",
+    "availableTools": "34 araç mevcut",
     "privacyMeta": "Gizlilik odaklı yaklaşım",
     "noSearchResults": "Eşleşen araç bulunamadı.",
     "principlePrivacy": "Gizlilik öncelikli",
@@ -61,9 +61,8 @@
   },
   "AllToolsPage": {
     "backHome": "Ana sayfaya dön",
-    "eyebrow": "ARAÇ KUTUSU",
     "title": "Tüm araçları keşfet",
-    "description": "Beş kategorideki 41 kullanıma hazır araca göz at.",
+    "description": "Beş kategorideki 34 kullanıma hazır araca göz at.",
     "text": "Metin araçları",
     "calculators": "Hesap makineleri",
     "images": "Görsel araçları",
@@ -87,7 +86,7 @@
     "backHome": "Ana sayfaya dön",
     "category": "PDF VE BELGELER",
     "title": "PDF araçları",
-    "description": "PDF'leri birleştir, böl ve düzenle; sayfa sayfa metin çıkar veya düz metinden PDF oluştur. Dosyaların tarayıcında kalır.",
+    "description": "PDF'leri birleştir, böl ve düzenle; sayfa sayfa metin çıkar. Dosyaların tarayıcında kalır.",
     "localBadge": "PDF dosyaları tarayıcında yerel olarak işlenir"
   },
   "DeveloperPage": {
@@ -166,23 +165,11 @@
     "extract": "Metni çıkar",
     "download": "TXT indir",
     "copy": "Tümünü kopyala",
-    "text": "Düz metin",
-    "chooseTextFile": "TXT dosyası yükle",
-    "placeholder": "Metnini buraya yaz veya yapıştır…",
-    "create": "PDF oluştur",
     "working": "İşleniyor…",
     "local": "Dosyalar tarayıcında yerel olarak işlenir.",
     "error": "Dosya geçersiz, şifreli, hasarlı veya desteklenen sınırları aşıyor.",
     "empty": "Seçilebilir metin bulunamadı. Taranmış PDF'ler OCR gerektirir ve bu özellik henüz dahil değildir.",
     "page": "Sayfa",
-    "size": "Sayfa boyutu",
-    "a4": "A4",
-    "letter": "Letter",
-    "orientation": "Yön",
-    "portrait": "Dikey",
-    "landscape": "Yatay",
-    "fontSize": "Yazı boyutu",
-    "margin": "Kenar boşluğu (mm)",
     "limit": "PDF sınırı: 50 MB ve 500 sayfa."
   },
   "PsdEditorWorkspace": {
@@ -237,7 +224,7 @@
   },
   "ImageToolWorkspace": {
     "upload": "Görsel seç",
-    "uploadHint": "PNG, JPEG, WebP, GIF veya BMP. GIF ve BMP JPEG formatına dönüştürülebilir. Animasyonlu GIF'lerde yalnızca ilk kare kullanılır. En fazla 20 MB.",
+    "uploadHint": "PNG, JPEG, WebP, GIF, BMP, HEIC veya HEIF. HEIC/HEIF fotoğrafları tarayıcıda yerel olarak çözülür. GIF ve BMP JPEG formatına dönüştürülebilir. Animasyonlu GIF'lerde yalnızca ilk kare kullanılır. En fazla 20 MB.",
     "input": "Görsel",
     "output": "İşlenmiş görsel",
     "dimensions": "Boyutlar",
@@ -253,26 +240,15 @@
     "download": "Görseli indir",
     "processing": "İşleniyor…",
     "replace": "Başka görsel seç",
-    "errorType": "PNG, JPEG, WebP, GIF veya BMP formatında bir görsel seç.",
+    "errorType": "PNG, JPEG, WebP, GIF, BMP, HEIC veya HEIF formatında bir görsel seç.",
     "errorSize": "Görsel 20 MB ve 40 megapiksel sınırlarının altında olmalı.",
     "errorProcess": "Görsel işlenemedi. Başka bir format veya görsel dene.",
     "success": "Görselin hazır.",
-    "cropX": "Kırpma X",
-    "cropY": "Kırpma Y",
-    "cropWidth": "Kırpma genişliği",
-    "cropHeight": "Kırpma yüksekliği",
-    "pickColor": "Renk seçmek için görselin üzerine tıkla.",
-    "hex": "HEX",
-    "rgb": "RGB",
-    "copy": "Kopyala",
-    "copied": "Kopyalandı",
-    "local": "Görselin bu tarayıcıda yerel olarak işlenir. Sunucuya yüklenmez.",
-    "cropHint": "Kırpma değerleri görselin sol üst köşesinden itibaren piksel cinsindendir."
+    "local": "Görselin bu tarayıcıda yerel olarak işlenir. Sunucuya yüklenmez."
   },
   "ImageMetadataWorkspace": {
     "choose": "Görsel seç",
     "hint": "Görsel tarayıcıda çözülüp yeniden kodlanır. EXIF, GPS ve gömülü metadata çıktıya aktarılmaz.",
-    "heicHint": "HEIC/HEIF çözümleme tarayıcının yerel desteğine bağlıdır. Safari genellikle daha geniş yerel destek sunar.",
     "run": "Dönüştür ve temizle",
     "working": "İşleniyor…",
     "download": "JPG indir",
@@ -414,5 +390,9 @@
     "cameraError": "Kameraya erişilemedi. Tarayıcı izinlerini kontrol et ve HTTPS kullan.",
     "fileError": "20 MB ve 40 megapiksel sınırlarının altında geçerli bir görsel seç.",
     "local": "Görsel ve kamera akışı tarayıcında yerel olarak işlenir."
+  },
+  "QrToolsWorkspace": {
+    "generate": "Oluştur",
+    "scan": "Oku"
   }
 }

@@ -31,16 +31,16 @@ The primary job to be done is: “Help me complete this small task safely, witho
 
 ## 4. Revised tool scope
 
-The target catalog contains **41 tools** in five categories. The registries in `src/config/*-tools.ts` are the source of truth.
+The target catalog contains **34 tools** in five categories. `src/tools/catalog.ts` is the source of truth; `src/tools/registry.ts` composes metadata with lazy workspace loaders.
 
 | Category | Count |
 |---|---:|
-| PDF & Documents | 9 |
-| Images | 9 |
+| PDF & Documents | 8 |
+| Images | 5 |
 | Text | 4 |
-| Calculators | 8 |
-| Developer Tools | 11 |
-| **Total** | **41** |
+| Calculators | 7 |
+| Developer Tools | 10 |
+| **Total** | **34** |
 
 ## 5. Functional requirements
 
@@ -85,7 +85,6 @@ Percentage, discount, VAT and tip calculations share one tabbed workspace. Valid
 ## 6. Known product limitations
 
 - PDF text extraction does not perform OCR.
-- Plain-text PDF generation does not preserve rich formatting from office documents.
 - PDF compression only recompresses eligible embedded images.
 - HEIC decoding uses a dedicated browser-side decoder loaded only when needed.
 - QR live scanning depends on browser support for the Barcode Detection API.

@@ -11,17 +11,17 @@ A privacy-first collection of useful tools that process user inputs locally in t
 
 ## Current target tool inventory
 
-The revised catalog contains **41 tools across five categories**.
+The revised catalog contains **34 tools across five categories**.
 
 | Category | Count | Tools |
 |---|---:|---|
-| PDF & Documents | 9 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, Extract Text from PDF, Plain Text to PDF, PDF Rotate, PDF to Image, Image to PDF |
-| Images | 9 | Image Compressor, Image Resizer, Image Converter, Image Cropper, PSD Editor, Color Picker, QR Code Scanner, Image Metadata Cleaner, HEIC to JPG |
+| PDF & Documents | 8 | PDF Merger, PDF Splitter, PDF Compressor, PDF Editor, Extract Text from PDF, PDF Rotate, PDF to Image, Image to PDF |
+| Images | 5 | Image Compressor, Image Resizer, Image Converter (including HEIC/HEIF), PSD Editor, Image Metadata Cleaner |
 | Text | 4 | Word Counter, Case Converter, Text Diff, Text Cleaner |
-| Calculators | 8 | Financial Calculators, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days, Time Duration |
-| Developer Tools | 11 | JSON Formatter, Base64 Encoder/Decoder, URL Encoder/Decoder, CSV ⇄ JSON, QR Code Generator, Password Generator, UUID Generator, SHA-256 Hash, JWT Decoder, Timestamp Converter, Regex Tester |
+| Calculators | 7 | Financial Calculators, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days |
+| Developer Tools | 10 | JSON Formatter, Base64 Encoder/Decoder, CSV ⇄ JSON, QR Code Tools, Password Generator, UUID Generator, SHA-256 Hash, JWT Decoder, Timestamp Converter, Regex Tester |
 
-The tool registries in `src/config/*-tools.ts` are the source of truth for tool slugs, titles and descriptions.
+`src/tools/catalog.ts` is the source of truth for tool slugs, titles and descriptions; `src/tools/registry.ts` connects metadata to lazy workspace loaders.
 
 ## Architecture and technology
 
@@ -72,7 +72,6 @@ Manual browser testing is tracked in [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md
 ## Known product limitations
 
 - PDF text extraction does not perform OCR. Scanned PDFs without a text layer return no selectable text.
-- Plain-text PDF generation does not preserve rich formatting from office documents.
 - PDF compression targets eligible embedded images and may not reduce every document's size.
 - HEIC decoding uses a dedicated browser-side WebAssembly decoder that is loaded only when the conversion runs.
 - QR live scanning depends on browser support for the Barcode Detection API.

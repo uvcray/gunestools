@@ -19,7 +19,7 @@
     "privacyBadge": "Privacy-first by design",
     "footer": "Useful tools for everyday work.",
     "comingSoon": "More improvements and utilities are in development.",
-    "availableTools": "41 tools available",
+    "availableTools": "34 tools available",
     "privacyMeta": "Privacy-first approach",
     "noSearchResults": "No matching tools found.",
     "principlePrivacy": "Privacy-first",
@@ -61,9 +61,8 @@
   },
   "AllToolsPage": {
     "backHome": "Back to home",
-    "eyebrow": "THE TOOLBOX",
     "title": "Explore all tools",
-    "description": "Browse all 41 available tools across five categories.",
+    "description": "Browse all 34 available tools across five categories.",
     "text": "Text tools",
     "calculators": "Calculators",
     "images": "Image tools",
@@ -87,7 +86,7 @@
     "backHome": "Back to home",
     "category": "PDF & DOCUMENTS",
     "title": "PDF tools",
-    "description": "Merge, split, edit and convert PDFs, extract page-by-page text or create PDFs from plain text. Files stay in your browser.",
+    "description": "Merge, split, edit and convert PDFs, extract page-by-page text. Files stay in your browser.",
     "localBadge": "PDFs are processed locally in your browser"
   },
   "DeveloperPage": {
@@ -166,23 +165,11 @@
     "extract": "Extract text",
     "download": "Download TXT",
     "copy": "Copy all",
-    "text": "Plain text",
-    "chooseTextFile": "Load a .txt file",
-    "placeholder": "Write or paste your text here…",
-    "create": "Create PDF",
     "working": "Processing…",
     "local": "Files are processed locally in your browser.",
     "error": "The file is invalid, encrypted, damaged or exceeds the supported limits.",
     "empty": "No selectable text was found. Scanned PDFs require OCR, which is not included.",
     "page": "Page",
-    "size": "Page size",
-    "a4": "A4",
-    "letter": "Letter",
-    "orientation": "Orientation",
-    "portrait": "Portrait",
-    "landscape": "Landscape",
-    "fontSize": "Font size",
-    "margin": "Margin (mm)",
     "limit": "PDF limit: 50 MB and 500 pages."
   },
   "PsdEditorWorkspace": {
@@ -237,7 +224,7 @@
   },
   "ImageToolWorkspace": {
     "upload": "Choose an image",
-    "uploadHint": "PNG, JPEG, WebP, GIF or BMP. GIF and BMP can be converted to JPEG. Animated GIFs use the first frame. Maximum file size 20 MB.",
+    "uploadHint": "PNG, JPEG, WebP, GIF, BMP, HEIC or HEIF. HEIC/HEIF photos are decoded locally. GIF and BMP can be converted to JPEG. Animated GIFs use the first frame. Maximum file size 20 MB.",
     "input": "Image",
     "output": "Processed image",
     "dimensions": "Dimensions",
@@ -253,26 +240,15 @@
     "download": "Download image",
     "processing": "Processing…",
     "replace": "Choose another image",
-    "errorType": "Choose a PNG, JPEG, WebP, GIF or BMP image.",
+    "errorType": "Choose a PNG, JPEG, WebP, GIF, BMP, HEIC or HEIF image.",
     "errorSize": "The image must be smaller than 20 MB and 40 megapixels.",
     "errorProcess": "The image could not be processed. Try another format or image.",
     "success": "Your image is ready.",
-    "cropX": "Crop X",
-    "cropY": "Crop Y",
-    "cropWidth": "Crop width",
-    "cropHeight": "Crop height",
-    "pickColor": "Click the image to pick a color.",
-    "hex": "HEX",
-    "rgb": "RGB",
-    "copy": "Copy",
-    "copied": "Copied",
-    "local": "Your image is processed locally in this browser. It is not uploaded.",
-    "cropHint": "Crop values are measured in pixels from the image's top-left corner."
+    "local": "Your image is processed locally in this browser. It is not uploaded."
   },
   "ImageMetadataWorkspace": {
     "choose": "Choose an image",
     "hint": "Images are decoded and re-encoded locally. EXIF, GPS and embedded metadata are not copied to the output.",
-    "heicHint": "HEIC/HEIF decoding depends on native browser support. Safari generally provides broader native support.",
     "run": "Convert and clean",
     "working": "Processing…",
     "download": "Download JPG",
@@ -414,5 +390,9 @@
     "cameraError": "Camera access failed. Check browser permissions and use HTTPS.",
     "fileError": "Choose a valid image smaller than 20 MB and 40 megapixels.",
     "local": "The image and camera stream are processed locally in your browser."
+  },
+  "QrToolsWorkspace": {
+    "generate": "Generate",
+    "scan": "Scan"
   }
 }

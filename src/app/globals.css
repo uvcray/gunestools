@@ -3,6 +3,7 @@
 @import "@fontsource/noto-sans/500.css";
 @import "@fontsource/noto-sans/600.css";
 @import "@fontsource/noto-sans/700.css";
+
 :root {
   --bg: #f5f4f1;
   --surface: #fffefa;
@@ -1321,9 +1322,6 @@ a {
   height: auto;
   object-fit: contain;
 }
-.image-clickable {
-  cursor: crosshair;
-}
 .image-output-size {
   display: block;
   margin-top: 7px;
@@ -1351,44 +1349,6 @@ a {
 .image-status {
   color: #27956b;
 }
-.color-values {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 15px;
-}
-.color-values > div {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 7px;
-  padding: 13px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--soft);
-}
-.color-values span {
-  grid-column: 1/-1;
-  color: var(--muted);
-  font-size: 10px;
-}
-.color-values strong {
-  font:
-    13px ui-monospace,
-    monospace;
-}
-.color-values button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 7px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 10px;
-  cursor: pointer;
-}
 @media (max-width: 640px) {
   .image-file-summary {
     flex-wrap: wrap;
@@ -1408,9 +1368,6 @@ a {
   }
   .image-field {
     min-width: calc(50% - 10px);
-  }
-  .color-values {
-    grid-template-columns: 1fr;
   }
   .image-actions {
     flex-wrap: wrap;
@@ -3327,59 +3284,6 @@ a {
   }
 }
 
-.crop-stage {
-  position: relative;
-  display: inline-block;
-  max-width: 100%;
-  line-height: 0;
-  touch-action: none;
-}
-.crop-stage > img {
-  display: block;
-  max-width: 100%;
-  max-height: 420px;
-  width: auto;
-  height: auto;
-  user-select: none;
-}
-.crop-selection {
-  position: absolute;
-  border: 2px solid #60a5fa;
-  background: rgba(96, 165, 250, 0.12);
-  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42);
-  cursor: move;
-  touch-action: none;
-}
-.crop-handle {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #3b82f6;
-  touch-action: none;
-}
-.crop-handle.nw {
-  left: -7px;
-  top: -7px;
-  cursor: nwse-resize;
-}
-.crop-handle.ne {
-  right: -7px;
-  top: -7px;
-  cursor: nesw-resize;
-}
-.crop-handle.sw {
-  left: -7px;
-  bottom: -7px;
-  cursor: nesw-resize;
-}
-.crop-handle.se {
-  right: -7px;
-  bottom: -7px;
-  cursor: nwse-resize;
-}
-
 /* Header language selector */
 .language-menu {
   position: relative;
@@ -4149,7 +4053,6 @@ textarea {
   .primary-button,
   .image-upload,
   .image-replace,
-  .color-values button,
   .pdf-tool-card,
   .tool-list-card,
   .principles-panel,

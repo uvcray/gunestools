@@ -27,9 +27,6 @@ const pdfWorkspaces = {
       (module) => module.PdfTextExtractorWorkspace,
     ),
   ),
-  "text-to-pdf": lazyWorkspace(() =>
-    import("@/tools/text-to-pdf/workspace").then((module) => module.TextToPdfWorkspace),
-  ),
   "pdf-rotate": lazyWorkspace(() =>
     import("@/tools/pdf-rotate/workspace").then((module) => module.PdfRotateWorkspace),
   ),
@@ -51,25 +48,13 @@ const imageWorkspaces = {
   "image-converter": lazyWorkspace(() =>
     import("@/tools/image-converter/workspace").then((module) => module.ImageConverterWorkspace),
   ),
-  "image-cropper": lazyWorkspace(() =>
-    import("@/tools/image-cropper/workspace").then((module) => module.ImageCropperWorkspace),
-  ),
   "psd-editor": lazyWorkspace(() =>
     import("@/tools/psd-editor/workspace").then((module) => module.PsdEditorWorkspace),
-  ),
-  "color-picker": lazyWorkspace(() =>
-    import("@/tools/color-picker/workspace").then((module) => module.ColorPickerWorkspace),
-  ),
-  "qr-code-scanner": lazyWorkspace(() =>
-    import("@/tools/qr-code-scanner/workspace").then((module) => module.QrCodeScannerWorkspace),
   ),
   "image-metadata-cleaner": lazyWorkspace(() =>
     import("@/tools/image-metadata-cleaner/workspace").then(
       (module) => module.ImageMetadataCleanerWorkspace,
     ),
-  ),
-  "heic-to-jpg": lazyWorkspace(() =>
-    import("@/tools/heic-to-jpg/workspace").then((module) => module.HeicToJpgWorkspace),
   ),
 } satisfies Record<(typeof imageTools)[number]["slug"], ToolWorkspace>;
 
@@ -103,11 +88,6 @@ const calculatorWorkspaces = {
       (module) => module.BusinessDaysCalculatorWorkspace,
     ),
   ),
-  "time-duration-calculator": lazyWorkspace(() =>
-    import("@/tools/time-duration-calculator/workspace").then(
-      (module) => module.TimeDurationCalculatorWorkspace,
-    ),
-  ),
 } satisfies Record<(typeof calculatorTools)[number]["slug"], ToolWorkspace>;
 
 const developerWorkspaces = {
@@ -119,18 +99,13 @@ const developerWorkspaces = {
       (module) => module.Base64EncoderDecoderWorkspace,
     ),
   ),
-  "url-encoder-decoder": lazyWorkspace(() =>
-    import("@/tools/url-encoder-decoder/workspace").then(
-      (module) => module.UrlEncoderDecoderWorkspace,
-    ),
-  ),
   "csv-json-converter": lazyWorkspace(() =>
     import("@/tools/csv-json-converter/workspace").then(
       (module) => module.CsvJsonConverterWorkspace,
     ),
   ),
-  "qr-code-generator": lazyWorkspace(() =>
-    import("@/tools/qr-code-generator/workspace").then((module) => module.QrCodeGeneratorWorkspace),
+  "qr-code-tools": lazyWorkspace(() =>
+    import("@/tools/qr-code-tools/workspace").then((module) => module.QrToolsWorkspace),
   ),
   "password-generator": lazyWorkspace(() =>
     import("@/tools/password-generator/workspace").then(
