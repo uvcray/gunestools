@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GlobalFileDropzone } from "@/components/global-file-dropzone";
 import "../globals.css";
+import "../premium-utility.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
