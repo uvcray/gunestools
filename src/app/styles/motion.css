@@ -1,0 +1,247 @@
+/* Ggtools 2.0 — motion system
+   Keep motion purposeful, short and transform/opacity-led. */
+
+@keyframes gt-motion-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gt-motion-soft-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gt-motion-art-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gt-motion-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes gt-motion-glint {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gt-motion-line-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* First impression: staged entrance, with no blocking overlay or splash screen. */
+.gt2-hero .gt2-hero-copy > * {
+  animation: gt-motion-rise-in 680ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+.gt2-hero .gt2-hero-copy > :nth-child(1) { animation-delay: 70ms; }
+.gt2-hero .gt2-hero-copy > :nth-child(2) { animation-delay: 150ms; }
+.gt2-hero .gt2-hero-copy > :nth-child(3) { animation-delay: 230ms; }
+.gt2-hero .gt2-hero-copy > :nth-child(4) { animation-delay: 310ms; }
+.gt2-hero .gt2-hero-copy > :nth-child(5) { animation-delay: 390ms; }
+.gt2-hero .gt2-hero-art {
+  animation: gt-motion-art-arrive 900ms cubic-bezier(0.2, 0.72, 0.2, 1) 180ms both;
+}
+.gt2-hero .gt2-art-note-top {
+  animation: gt-motion-soft-in 650ms ease-out 620ms both;
+}
+.gt2-hero .gt2-art-note-bottom {
+  animation: gt-motion-soft-in 650ms ease-out 760ms both;
+}
+.gt2-hero .gt2-art-stage {
+  transform-origin: 50% 50%;
+}
+.gt2-hero .gt2-art-note-icon {
+  animation: gt-motion-glint 3.8s ease-in-out 1.2s infinite;
+}
+.gt2-hero .gt2-hero-bottom {
+  animation: gt-motion-soft-in 700ms ease-out 520ms both;
+}
+
+/* Scroll reveals use the native view timeline where supported. */
+@supports (animation-timeline: view()) {
+  .gt2-section-intro,
+  .gt2-workspace-card,
+  .gt2-discover-copy,
+  .gt2-featured-row,
+  .gt2-privacy-panel {
+    animation: gt-motion-rise-in 720ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+  .gt2-workspace-card:nth-child(2) { animation-range: entry 0% entry 38%; }
+  .gt2-workspace-card:nth-child(3) { animation-range: entry 0% entry 44%; }
+  .gt2-featured-row:nth-child(2) { animation-range: entry 0% entry 36%; }
+  .gt2-featured-row:nth-child(3) { animation-range: entry 0% entry 40%; }
+  .gt2-featured-row:nth-child(4) { animation-range: entry 0% entry 44%; }
+}
+
+/* Workspace preview details move independently from their surrounding cards. */
+.gt2-workspace-card {
+  will-change: transform;
+}
+.gt2-workspace-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.gt2-workspace-card:hover .gt2-card-link svg,
+.gt2-featured-row:hover .gt2-featured-arrow {
+  transform: translate3d(3px, -2px, 0);
+}
+.gt2-card-link svg,
+.gt2-featured-arrow {
+  transition: transform 240ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.gt2-visual-photo {
+  transition: transform 700ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.gt2-workspace-card:hover .gt2-visual-photo {
+  transform: scale(1.035);
+}
+.gt2-pdf-page,
+.gt2-code-panel {
+  transition: transform 360ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.gt2-workspace-card:hover .gt2-pdf-page {
+  transform: translateY(-3px);
+}
+.gt2-workspace-card:hover .gt2-code-panel {
+  transform: translateY(-2px);
+}
+.gt2-visual-preview .gt2-sun {
+  animation: gt-motion-glint 5s ease-in-out infinite;
+}
+.gt2-data-arrow svg {
+  animation: gt-motion-float 3.4s ease-in-out infinite;
+}
+
+/* Tool pages enter cleanly; controls and workspaces retain their own feedback. */
+.gt2-tool-page {
+  animation: gt-motion-rise-in 520ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+.gt2-tool-page .tool-page-heading {
+  animation: gt-motion-soft-in 620ms ease-out 70ms both;
+}
+.gt2-tool-page .workspace-card {
+  animation: gt-motion-rise-in 700ms cubic-bezier(0.2, 0.72, 0.2, 1) 120ms both;
+}
+.gt2-tool-page .mode-button,
+.gt2-tool-page .text-button,
+.gt2-tool-page .primary-button {
+  transition:
+    transform 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.gt2-tool-page .mode-button:hover,
+.gt2-tool-page .text-button:hover,
+.gt2-tool-page .primary-button:hover {
+  transform: translateY(-1px);
+}
+.gt2-tool-page .primary-button:active,
+.gt2-tool-page .mode-button:active,
+.gt2-tool-page .text-button:active {
+  transform: translateY(0) scale(0.985);
+}
+.gt2-tool-page .tool-textarea,
+.gt2-tool-page .calc-field input,
+.gt2-tool-page .calc-field select {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.gt2-tool-page .result-area,
+.gt2-tool-page .calc-output {
+  animation: gt-motion-soft-in 260ms ease-out both;
+}
+
+/* Shared interaction feedback. */
+.site-header {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+.nav-link,
+.language-switch,
+.theme-toggle,
+.back-link,
+.category-card,
+.text-tool-card {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    transform 220ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.theme-toggle:active {
+  transform: rotate(-10deg) scale(0.94);
+}
+.primary-button:focus-visible,
+.text-button:focus-visible,
+.mode-button:focus-visible,
+.theme-toggle:focus-visible,
+a:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Avoid animation work when the visitor requests reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .gt2-hero .gt2-hero-copy > *,
+  .gt2-hero .gt2-hero-art,
+  .gt2-hero .gt2-art-note-top,
+  .gt2-hero .gt2-art-note-bottom,
+  .gt2-hero .gt2-hero-bottom,
+  .gt2-tool-page,
+  .gt2-tool-page .tool-page-heading,
+  .gt2-tool-page .workspace-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
