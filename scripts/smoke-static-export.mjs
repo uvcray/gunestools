@@ -47,6 +47,7 @@ async function readExportedRoute(locale, route) {
   throw new Error(`Missing static export for /${locale}/${route}`);
 }
 
+const expectedToolCount = groups.reduce((total, [, tools]) => total + tools.length, 0);
 let checkedRoutes = 0;
 for (const locale of locales) {
   for (const [prefix, tools] of groups) {
@@ -71,7 +72,14 @@ for (const locale of locales) {
   }
 
   const allTools = await readExportedRoute(locale, "tools");
-  assert.ok(allTools.includes(locale === "tr" ? "41 kullanıma hazır araca" : "41 available tools"));
+  assert.ok(
+    allTools.includes(
+      locale === "tr"
+        ? `${expectedToolCount} kullanıma hazır araca`
+        : `${expectedToolCount} available tools`,
+    ),
+    `Incorrect tool count on /${locale}/tools`,
+  );
   const privacy = await readExportedRoute(locale, "privacy");
   const terms = await readExportedRoute(locale, "terms");
   const privacyParagraphs = (
@@ -100,7 +108,11 @@ for (const locale of locales) {
   );
 }
 
-assert.equal(checkedRoutes, 41 * locales.length, "Expected all 82 localized tool routes");
+assert.equal(
+  checkedRoutes,
+  expectedToolCount * locales.length,
+  `Expected all ${expectedToolCount * locales.length} localized tool routes`,
+);
 await access(path.join(outputDirectory, "sitemap.xml"));
 await access(path.join(outputDirectory, "robots.txt"));
 process.stdout.write(
