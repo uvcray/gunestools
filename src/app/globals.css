@@ -3827,19 +3827,6 @@ a {
   }
 }
 
-/* Targeted refinement: header vertical alignment, restrained PDF accent, and principle icon colors */
-.site-header .brand,
-.site-header .desktop-nav,
-.site-header .header-actions {
-  transform: translateY(5px);
-}
-@media (max-width: 720px) {
-  .site-header .brand,
-  .site-header .desktop-nav,
-  .site-header .header-actions {
-    transform: translateY(4px);
-  }
-}
 .accent-red,
 .visual-card-link.accent-red {
   --category-accent: #873e48;
@@ -3884,19 +3871,6 @@ a {
   color: var(--principle-accent);
 }
 
-/* Browser polish: keep navigation centered, reduce continuous GPU-heavy motion. */
-.site-header .desktop-nav {
-  height: 100%;
-  align-items: center;
-  transform: translateY(8px);
-}
-@media (max-width: 720px) {
-  .site-header .desktop-nav {
-    height: auto;
-    align-items: center;
-    transform: translateY(6px);
-  }
-}
 .hero-visual .visual-card-link {
   animation: gunestools-category-enter 0.72s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
@@ -4125,7 +4099,7 @@ a {
 .site-header .brand,
 .site-header .desktop-nav,
 .site-header .header-actions {
-  transform: none !important;
+  transform: none;
 }
 .site-header .desktop-nav {
   height: auto;
