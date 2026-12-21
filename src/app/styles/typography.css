@@ -1,0 +1,17 @@
+/* Shared interface typography. Font files are loaded by globals.css. */
+body {
+  font-family:
+    "Noto Sans",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}

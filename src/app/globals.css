@@ -3,29 +3,9 @@
 @import "@fontsource/noto-sans/500.css";
 @import "@fontsource/noto-sans/600.css";
 @import "@fontsource/noto-sans/700.css";
+@import "./styles/design-tokens.css";
+@import "./styles/typography.css";
 
-:root {
-  --bg: #f5f4f1;
-  --surface: #fffefa;
-  --soft: #eeece6;
-  --text: #202126;
-  --muted: #666a72;
-  --line: #e2dfd7;
-  --blue: #86612f;
-  --blue-soft: #f4ecdf;
-  --header: rgba(245, 244, 241, 0.88);
-}
-.dark {
-  --bg: #111318;
-  --surface: #191c22;
-  --soft: #20242c;
-  --text: #eceef2;
-  --muted: #a0a5af;
-  --line: #30343d;
-  --blue: #d6ad63;
-  --blue-soft: #d6ad631a;
-  --header: rgba(17, 19, 24, 0.88);
-}
 * {
   box-sizing: border-box;
 }
@@ -36,7 +16,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+
   -webkit-font-smoothing: antialiased;
 }
 a {
@@ -3375,48 +3355,7 @@ a {
 }
 
 /* gunestools visual system refresh: graphite surfaces, champagne accent, restrained motion */
-:root {
-  --bg: #f5f4f1;
-  --surface: #ffffff;
-  --soft: #eeece7;
-  --text: #191b20;
-  --muted: #6e737d;
-  --line: #e5e2db;
-  --blue: #9a7845;
-  --blue-soft: #f3ecdf;
-  --header: rgba(245, 244, 241, 0.88);
-  --gunestools-accent: #c9a66b;
-  --gunestools-accent-strong: #d8b982;
-}
-.dark {
-  --bg: #0b0d12;
-  --surface: #12161e;
-  --soft: #1a202b;
-  --text: #e9ecf1;
-  --muted: #969eac;
-  --line: #272e39;
-  --blue: #c9a66b;
-  --blue-soft: #30291f;
-  --header: rgba(11, 13, 18, 0.88);
-  --gunestools-accent: #c9a66b;
-  --gunestools-accent-strong: #dfc18d;
-}
-body {
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-}
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-}
+
 .site-header {
   border-bottom-color: color-mix(in srgb, var(--line) 76%, transparent);
 }
@@ -3676,36 +3615,7 @@ textarea {
 }
 
 /* gunestools accessibility and responsive refinement */
-:root {
-  --blue: #805b27;
-  --blue-soft: #f3ecdf;
-  --muted: #656a73;
-  --line: #d5d1c8;
-  color-scheme: light;
-}
-.dark {
-  --blue: #dfc18d;
-  --blue-soft: #30291f;
-  --muted: #aeb6c3;
-  --line: #343c49;
-  color-scheme: dark;
-}
-body {
-  font-family:
-    "Noto Sans",
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-}
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-}
+
 .hero-copy-v2 h1 span {
   color: #805b27;
 }
@@ -5668,19 +5578,6 @@ textarea {
 }
 
 /* Semantic aliases for incremental design-system migration. */
-:root {
-  --bg-base: var(--bg);
-  --bg-surface: var(--surface);
-  --bg-elevated: var(--soft);
-  --text-primary: var(--text);
-  --text-secondary: var(--muted);
-  --border-subtle: var(--line);
-  --accent-primary: var(--blue);
-  --status-success: #27956b;
-}
-.dark {
-  --status-success: #43c995;
-}
 .numeric {
   font-variant-numeric: tabular-nums;
 }
