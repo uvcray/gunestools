@@ -1,0 +1,38 @@
+/* Canonical design tokens. Keep component styles in globals.css. */
+:root {
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --soft: #eeece7;
+  --text: #191b20;
+  --muted: #656a73;
+  --line: #d5d1c8;
+  --blue: #805b27;
+  --blue-soft: #f3ecdf;
+  --header: rgba(245, 244, 241, 0.88);
+  --gunestools-accent: #c9a66b;
+  --gunestools-accent-strong: #d8b982;
+  --bg-base: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-elevated: var(--soft);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --border-subtle: var(--line);
+  --accent-primary: var(--blue);
+  --status-success: #27956b;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0b0d12;
+  --surface: #12161e;
+  --soft: #1a202b;
+  --text: #e9ecf1;
+  --muted: #aeb6c3;
+  --line: #343c49;
+  --blue: #dfc18d;
+  --blue-soft: #30291f;
+  --header: rgba(11, 13, 18, 0.88);
+  --gunestools-accent: #c9a66b;
+  --gunestools-accent-strong: #dfc18d;
+  --status-success: #43c995;
+  color-scheme: dark;
+}
