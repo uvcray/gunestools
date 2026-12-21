@@ -90,9 +90,7 @@ body {
 .theme-toggle {
   border-radius: 9px;
   background: transparent;
-  transition:
-    background 160ms ease,
-    border-color 160ms ease;
+  transition: background 160ms ease, border-color 160ms ease;
 }
 
 .theme-toggle:hover {
@@ -101,9 +99,7 @@ body {
 }
 
 .hero-section {
-  background:
-    radial-gradient(ellipse at 74% 42%, #b38a5010, transparent 38%),
-    var(--bg);
+  background: radial-gradient(ellipse at 74% 42%, #b38a5010, transparent 38%), var(--bg);
   border-bottom-color: var(--line);
 }
 
@@ -137,16 +133,12 @@ body {
   height: 62px;
   border-radius: 11px;
   border-color: color-mix(in srgb, var(--line) 78%, var(--blue));
-  box-shadow:
-    0 16px 42px #28251d0c,
-    0 2px 5px #28251d08;
+  box-shadow: 0 16px 42px #28251d0c, 0 2px 5px #28251d08;
 }
 
 .search-shell:focus-within {
   border-color: var(--blue);
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--blue) 14%, transparent),
-    0 16px 42px #28251d0c;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 14%, transparent), 0 16px 42px #28251d0c;
 }
 
 .hero-v2 .hero-inner-v2 {
@@ -166,9 +158,7 @@ body {
 .showcase-window {
   border-radius: 13px;
   border-color: #ffffff20;
-  box-shadow:
-    0 34px 100px #11140f66,
-    0 8px 25px #11140f30;
+  box-shadow: 0 34px 100px #11140f66, 0 8px 25px #11140f30;
 }
 
 .showcase-float-card {
@@ -214,10 +204,7 @@ body {
   border-color: var(--line);
   background: var(--surface);
   box-shadow: 0 1px 2px #24251f05;
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .featured-tool-card::before {
@@ -276,10 +263,7 @@ body {
   border-radius: 11px;
   border-color: var(--line);
   box-shadow: none;
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background 180ms ease;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
 .tool-directory-card:hover,
