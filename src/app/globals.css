@@ -6590,8 +6590,7 @@ a {
 }
 @media (prefers-reduced-motion: reduce) {
   .gt2-workspace-card,
-  .gt2-card-link svg,
-  .gt2-featured-row {
+  .gt2-card-link svg {
     transition: none;
   }
 }
@@ -6715,9 +6714,6 @@ a {
 .gt2-code-panel > div > b {
   color: #aab5a5;
 }
-.gt2-featured-number {
-  color: #a7a99f;
-}
 .gt2-privacy-stamp {
   color: #d2b47f;
 }
@@ -6758,10 +6754,6 @@ a {
 @media (max-width: 760px) {
   .gt2-hero-noise {
     display: none;
-  }
-  .gt2-featured-list,
-  .gt2-featured-row {
-    min-width: 0;
   }
 }
 
@@ -6830,11 +6822,6 @@ a {
     transform: translateY(-5px);
     border-color: #b99a6c;
     box-shadow: 0 18px 42px #25282012;
-  }
-  .gt2-featured-row {
-    transition:
-      padding 260ms ease,
-      background-color 260ms ease;
   }
 }
 @media (prefers-reduced-motion: reduce) {
