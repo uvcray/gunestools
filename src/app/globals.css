@@ -6889,3 +6889,17 @@ a {
 .dark .gt2-tool-family {
   color: #d2b47f;
 }
+
+@media (max-width: 760px) {
+  .gt2-hero-noise {
+    display: none;
+  }
+  .gt2-discover-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gt2-discover-inner > *,
+  .gt2-featured-list,
+  .gt2-featured-row {
+    min-width: 0;
+  }
+}
