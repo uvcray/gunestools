@@ -229,10 +229,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="gt2-task-start section-wrap" aria-label={tr ? "Hızlı başlangıç" : "Quick start"}>
+      <section className="gt2-task-start section-wrap" aria-label={tr ? "Hızlı işlemler" : "Quick tasks"}>
         <div className="gt2-task-start-label">
           <span className="gt2-task-start-line" />
-          {tr ? "NE YAPMAK İSTİYORSUN?" : "WHAT WOULD YOU LIKE TO DO?"}
+          {tr ? "SIK KULLANILAN İŞLEMLER" : "QUICK TASKS"}
         </div>
         <div className="gt2-task-start-links">
           <Link href="/pdf/pdf-editor" className="gt2-task-link">
