@@ -14,15 +14,10 @@ import {
   ScanLine,
   ShieldCheck,
   Sparkles,
-  WandSparkles,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ToolSearch } from "@/components/tool-search";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { pdfTools } from "@/config/pdf-tools";
-import { imageTools } from "@/config/image-tools";
-import { developerTools } from "@/config/developer-tools";
-import { calculatorTools } from "@/config/calculator-tools";
 
 export async function generateMetadata({
   params,
@@ -43,32 +38,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations("Home");
   const lang = locale === "tr" ? "tr" : "en";
   const tr = locale === "tr";
-  const featured = [
-    {
-      tool: pdfTools.find((x) => x.slug === "pdf-editor")!,
-      href: "/pdf/pdf-editor",
-      category: "pdf",
-      number: "01",
-    },
-    {
-      tool: imageTools.find((x) => x.slug === "image-compressor")!,
-      href: "/images/image-compressor",
-      category: "image",
-      number: "02",
-    },
-    {
-      tool: developerTools.find((x) => x.slug === "csv-json-converter")!,
-      href: "/developer/csv-json-converter",
-      category: "developer",
-      number: "03",
-    },
-    {
-      tool: calculatorTools.find((x) => x.slug === "financial-calculators")!,
-      href: "/calculators/financial-calculators",
-      category: "calculators",
-      number: "04",
-    },
-  ];
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -476,62 +445,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </span>
             </div>
           </Link>
-        </div>
-      </section>
-
-      <section className="gt2-discover">
-        <div className="section-wrap gt2-discover-inner">
-          <div className="gt2-discover-copy" data-reveal>
-            <span className="gt2-overline">
-              {tr ? "İHTİYACIN OLANI BUL" : "FIND WHAT YOU NEED"}
-            </span>
-            <h2>
-              {tr ? (
-                <>
-                  Küçük işler,
-                  <br />
-                  <em>akıcı çözümler.</em>
-                </>
-              ) : (
-                <>
-                  Small tasks.
-                  <br />
-                  <em>Smoother days.</em>
-                </>
-              )}
-            </h2>
-            <p>
-              {tr
-                ? "PDF ve belgelerden görsellere, metinden geliştirici araçlarına kadar günlük işlerini kolaylaştıran 34 araç."
-                : "34 practical tools for documents, images, text, calculations and developer workflows."}
-            </p>
-            <Link href="/tools" className="gt2-primary-link">
-              {tr ? "Tüm araçları keşfet" : "Explore all tools"} <ArrowUpRight size={16} />
-            </Link>
-          </div>
-          <div className="gt2-featured-list" data-reveal>
-            {featured.map(({ tool, href, category, number }) => (
-              <Link href={href} key={tool.slug} className="gt2-featured-row">
-                <span className="gt2-featured-number">{number}</span>
-                <span className={"gt2-featured-icon " + category}>
-                  {category === "pdf" ? (
-                    <FileText size={18} />
-                  ) : category === "image" ? (
-                    <ImageIcon size={18} />
-                  ) : category === "developer" ? (
-                    <Braces size={18} />
-                  ) : (
-                    <WandSparkles size={18} />
-                  )}
-                </span>
-                <span className="gt2-featured-copy">
-                  <b>{tool.title[lang]}</b>
-                  <small>{tool.description[lang]}</small>
-                </span>
-                <ArrowUpRight size={17} className="gt2-featured-arrow" />
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
