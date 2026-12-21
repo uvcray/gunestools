@@ -1108,10 +1108,11 @@ a {
   margin: 0;
 }
 .search-results {
-  position: absolute;
-  top: 68px;
-  left: 0;
-  right: 0;
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin-top: 8px;
   z-index: 60;
   max-height: min(360px, calc(100vh - 190px));
   overflow-y: auto;
