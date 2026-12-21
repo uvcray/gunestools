@@ -261,7 +261,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="section-wrap gt2-discover-inner">
           <div className="gt2-discover-copy">
             <span className="gt2-overline">{tr ? "İHTİYACIN OLANI BUL" : "FIND WHAT YOU NEED"}</span>
-            <h2>{tr ? "Küçük işler,<br /><em>akıcı çözümler.</em>" : "Small tasks.<br /><em>Smoother days.</em>"}</h2>
+            <h2>{tr ? <>Küçük işler,<br /><em>akıcı çözümler.</em></> : <>Small tasks.<br /><em>Smoother days.</em></>}</h2>
             <p>{tr ? "PDF ve belgelerden görsellere, metinden geliştirici araçlarına kadar günlük işlerini kolaylaştıran 34 araç." : "34 practical tools for documents, images, text, calculations and developer workflows."}</p>
             <Link href="/tools" className="gt2-primary-link">{tr ? "Tüm araçları keşfet" : "Explore all tools"} <ArrowUpRight size={16} /></Link>
           </div>
