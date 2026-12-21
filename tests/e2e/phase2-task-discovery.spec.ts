@@ -17,7 +17,7 @@ test("[core] Homepage exposes task-first shortcuts before the workspace showcase
     quickStart.getByRole("link", { name: /CSV'yi JSON'a dönüştür/i }),
   ).toHaveAttribute("href", /developer\/csv-json-converter/);
 
-  await expect(quickStart).toHaveAttribute("aria-label", "Hızlı başlangıç");
+  await expect(quickStart).toHaveAttribute("aria-label", "Hızlı işlemler");
 });
 
 test("[core] Homepage task shortcuts remain usable on narrow mobile screens", async ({ page }) => {
