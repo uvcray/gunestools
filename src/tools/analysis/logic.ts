@@ -1,4 +1,4 @@
-import { encodeCsv, parseCsv } from "@/tools/csv-json-converter/logic";
+import { encodeCsv, parseCsv } from "../csv-json-converter/logic.ts";
 
 export type AnalysisColumnMapping = Record<string, string>;
 
