@@ -33,6 +33,7 @@ import { JwtDecoderMeta } from "./jwt-decoder/meta.ts";
 import { TimestampConverterMeta } from "./timestamp-converter/meta.ts";
 import { RegexTesterMeta } from "./regex-tester/meta.ts";
 import { CvrDropAnalysisMeta } from "./cvr-drop-analysis/meta.ts";
+import { AbTestJudgeMeta } from "./ab-test-judge/meta.ts";
 
 export const pdfTools = [
   PdfMergerMeta,
@@ -83,4 +84,4 @@ export const developerTools = [
   RegexTesterMeta,
 ] as const;
 
-export const analysisTools = [CvrDropAnalysisMeta] as const;
+export const analysisTools = [CvrDropAnalysisMeta, AbTestJudgeMeta] as const;
