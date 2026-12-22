@@ -39,15 +39,18 @@ async function parseXlsx(file: File) {
   if (sheetXml.length > MAX_XML_CHARACTERS) throw new Error("sheet-too-large");
   const parser = new DOMParser();
   const sheetDocument = parser.parseFromString(sheetXml, "application/xml");
-  if (sheetDocument.querySelector("parsererror")) throw new Error("invalid-sheet");
+  if (sheetDocument.querySelector("parsererror"))
+    throw new Error("invalid-sheet");
 
   const sharedFile = archive.file("xl/sharedStrings.xml");
   const sharedStrings: string[] = [];
   if (sharedFile) {
     const sharedXml = await sharedFile.async("string");
-    if (sharedXml.length > MAX_XML_CHARACTERS) throw new Error("strings-too-large");
+    if (sharedXml.length > MAX_XML_CHARACTERS)
+      throw new Error("strings-too-large");
     const sharedDocument = parser.parseFromString(sharedXml, "application/xml");
-    if (sharedDocument.querySelector("parsererror")) throw new Error("invalid-strings");
+    if (sharedDocument.querySelector("parsererror"))
+      throw new Error("invalid-strings");
 
     for (const item of Array.from(sharedDocument.getElementsByTagName("si"))) {
       const text = Array.from(item.getElementsByTagName("t"))
@@ -81,7 +84,10 @@ async function parseXlsx(file: File) {
       }
     }
 
-    return Array.from({ length: values.length }, (_, index) => values[index] ?? "");
+    return Array.from(
+      { length: values.length },
+      (_, index) => values[index] ?? "",
+    );
   });
 }
 
@@ -128,12 +134,15 @@ export function AnalysisDataImport({ locale, onLoad }: Props) {
 
     setBusy(true);
     try {
-      const parsed = isExcel ? await parseXlsx(file) : parseCsv(await file.text());
+      const parsed = isExcel
+        ? await parseXlsx(file)
+        : parseCsv(await file.text());
       if (parsed.length < 2) throw new Error("empty-data");
 
       const headers = parsed[0].map((value) => value.trim());
       const hasInvalidHeaders =
-        headers.some((value) => !value) || new Set(headers).size !== headers.length;
+        headers.some((value) => !value) ||
+        new Set(headers).size !== headers.length;
       if (hasInvalidHeaders) throw new Error("invalid-headers");
 
       onLoad(headers, parsed.slice(1), file.name);
