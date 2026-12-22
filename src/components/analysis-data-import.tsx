@@ -48,34 +48,39 @@ async function parseXlsx(file: File) {
     if (sharedXml.length > MAX_XML_CHARACTERS) throw new Error("strings-too-large");
     const sharedDocument = parser.parseFromString(sharedXml, "application/xml");
     if (sharedDocument.querySelector("parsererror")) throw new Error("invalid-strings");
+
     for (const item of Array.from(sharedDocument.getElementsByTagName("si"))) {
-      sharedStrings.push(
-        Array.from(item.getElementsByTagName("t"))
-          .map((node) => node.textContent ?? "")
-          .join(""),
-      );
+      const text = Array.from(item.getElementsByTagName("t"))
+        .map((node) => node.textContent ?? "")
+        .join("");
+      sharedStrings.push(text);
     }
   }
 
   const rows = Array.from(sheetDocument.getElementsByTagName("row"));
   if (rows.length > 100_001) throw new Error("too-many-rows");
+
   return rows.map((row) => {
     const values: string[] = [];
     for (const cell of Array.from(row.getElementsByTagName("c"))) {
       const index = columnIndex(cell.getAttribute("r") ?? "");
       if (index < 0 || index >= 1_000) throw new Error("too-many-columns");
+
       const type = cell.getAttribute("t");
       const value = cell.getElementsByTagName("v")[0]?.textContent ?? "";
       const inline = Array.from(cell.getElementsByTagName("t"))
         .map((node) => node.textContent ?? "")
         .join("");
-      values[index] =
-        type === "s"
-          ? (sharedStrings[Number(value)] ?? "")
-          : type === "inlineStr"
-            ? inline
-            : value;
+
+      if (type === "s") {
+        values[index] = sharedStrings[Number(value)] ?? "";
+      } else if (type === "inlineStr") {
+        values[index] = inline;
+      } else {
+        values[index] = value;
+      }
     }
+
     return Array.from({ length: values.length }, (_, index) => values[index] ?? "");
   });
 }
@@ -85,22 +90,39 @@ export function AnalysisDataImport({ locale, onLoad }: Props) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const tooLargeMessage = tr
+    ? "Dosya 5 MB sınırını aşıyor."
+    : "The file exceeds the 5 MB limit.";
+  const invalidFileMessage = tr
+    ? "CSV, TSV veya XLSX biçiminde bir dosya seç."
+    : "Choose a CSV, TSV or XLSX file.";
+  const readErrorMessage = tr
+    ? "Dosya okunamadı. İlk sayfanın başlıklarını ve tablo biçimini kontrol et."
+    : "Could not read the file. Check the first sheet's headers and table format.";
+  const fileLabel = busy
+    ? tr
+      ? "Dosya okunuyor…"
+      : "Reading file…"
+    : tr
+      ? "CSV / XLSX dosyası içe aktar"
+      : "Import CSV / XLSX";
+
   const load = async (file?: File) => {
     if (!file) return;
     setError("");
+
     if (file.size > MAX_FILE_BYTES) {
-      setError(tr ? "Dosya 5 MB sınırını aşıyor." : "The file exceeds the 5 MB limit.");
+      setError(tooLargeMessage);
       return;
     }
+
     const isExcel = /\.xlsx$/i.test(file.name);
-    if (
-      !isExcel &&
-      !/\.(csv|tsv)$/i.test(file.name) &&
-      !["text/csv", "text/tab-separated-values"].includes(file.type)
-    ) {
-      setError(
-        tr ? "CSV, TSV veya XLSX biçiminde bir dosya seç." : "Choose a CSV, TSV or XLSX file.",
-      );
+    const isTextFile =
+      /\.(csv|tsv)$/i.test(file.name) ||
+      ["text/csv", "text/tab-separated-values"].includes(file.type);
+
+    if (!isExcel && !isTextFile) {
+      setError(invalidFileMessage);
       return;
     }
 
@@ -108,17 +130,15 @@ export function AnalysisDataImport({ locale, onLoad }: Props) {
     try {
       const parsed = isExcel ? await parseXlsx(file) : parseCsv(await file.text());
       if (parsed.length < 2) throw new Error("empty-data");
+
       const headers = parsed[0].map((value) => value.trim());
-      if (headers.some((value) => !value) || new Set(headers).size !== headers.length) {
-        throw new Error("invalid-headers");
-      }
+      const hasInvalidHeaders =
+        headers.some((value) => !value) || new Set(headers).size !== headers.length;
+      if (hasInvalidHeaders) throw new Error("invalid-headers");
+
       onLoad(headers, parsed.slice(1), file.name);
     } catch {
-      setError(
-        tr
-          ? "Dosya okunamadı. İlk sayfanın başlıklarını ve tablo biçimini kontrol et."
-          : "Could not read the file. Check the first sheet's headers and table format.",
-      );
+      setError(readErrorMessage);
     } finally {
       setBusy(false);
     }
@@ -128,13 +148,7 @@ export function AnalysisDataImport({ locale, onLoad }: Props) {
     <div className="analysis-data-import">
       <label className="secondary-button">
         <FileUp size={15} />
-        {busy
-          ? tr
-            ? "Dosya okunuyor…"
-            : "Reading file…"
-          : tr
-            ? "CSV / XLSX dosyası içe aktar"
-            : "Import CSV / XLSX"}
+        {fileLabel}
         <input
           type="file"
           accept={ACCEPTED_TYPES}
