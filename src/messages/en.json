@@ -1,7 +1,8 @@
 {
   "Navigation": {
     "home": "Home",
-    "allTools": "Tools"
+    "allTools": "Tools",
+    "analysis": "Analysis"
   },
   "Home": {
     "eyebrow": "A clearer way to get things done",
@@ -41,7 +42,8 @@
     "image": "Image Tools",
     "text": "Text Tools",
     "calculators": "Calculators",
-    "developer": "Developer Tools"
+    "developer": "Developer Tools",
+    "analysis": "Analysis"
   },
   "ToolPage": {
     "back": "Back to text tools",
@@ -71,7 +73,8 @@
     "search": "Search tools by name or task…",
     "all": "All",
     "empty": "No tools match your search.",
-    "results": "tools found"
+    "results": "tools found",
+    "analysis": "Analysis tools"
   },
   "ImagePage": {
     "back": "Back to image tools",
@@ -394,5 +397,15 @@
   "QrToolsWorkspace": {
     "generate": "Generate",
     "scan": "Scan"
+  },
+  "AnalysisPage": {
+    "backHome": "Back to home",
+    "category": "ANALYSIS",
+    "title": "Analysis workspace",
+    "description": "Import CSV data, map columns and export analysis results.",
+    "emptyTitle": "Analysis tools are in development",
+    "emptyDescription": "Available analysis tools will appear here when they are ready. Unreleased tools are not shown in the menu.",
+    "workflowTitle": "Shared analysis workflow",
+    "workflowDescription": "Start with sample data or a CSV, map columns, review results and export your output."
   }
 }
