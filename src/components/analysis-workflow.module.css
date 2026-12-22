@@ -1,0 +1,55 @@
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  margin: 16px 0 22px;
+}
+.tableWrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border, #d8dce3);
+  border-radius: 12px;
+  margin: 12px 0 18px;
+}
+.previewTable {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.previewTable th,
+.previewTable td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border, #d8dce3);
+}
+.previewTable th {
+  font-weight: 650;
+  background: var(--surface-muted, rgba(127, 127, 127, 0.08));
+}
+.previewTable tr:last-child td {
+  border-bottom: 0;
+}
+.advice {
+  margin: 18px 0;
+  padding: 16px;
+  border-left: 3px solid var(--accent, #64748b);
+  border-radius: 8px;
+  background: var(--surface-muted, rgba(127, 127, 127, 0.07));
+}
+.advice p {
+  margin: 6px 0 0;
+  color: var(--muted, inherit);
+  line-height: 1.6;
+}
+@media (max-width: 480px) {
+  .previewTable {
+    min-width: 360px;
+  }
+}
+
+.workflow {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border, #d8dce3);
+}

@@ -787,7 +787,7 @@ test("[mobile] header stays within a 390px viewport in both locales", async ({ p
 
     await expect(brand).toBeVisible();
     await expect(navigation).toBeVisible();
-    await expect(navigation.locator(".nav-link")).toHaveCount(2);
+    await expect(navigation.locator(".nav-link")).toHaveCount(3);
     await expect(actions.locator(".language-switch-button")).toBeVisible();
     await expect(actions.locator(".theme-toggle")).toBeVisible();
 
@@ -838,4 +838,22 @@ test("[mobile] core workspaces have no horizontal overflow at phone width", asyn
     }));
     expect(dimensions.content, route).toBeLessThanOrEqual(dimensions.viewport + 1);
   }
+});
+
+test("[core] analysis workflow loads sample data, maps columns and exports CSV", async ({
+  page,
+}) => {
+  await page.goto("/tr/analysis");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByText("Analiz araçları hazırlanıyor")).toBeVisible();
+  await expect(page.locator(".text-tool-card")).toHaveCount(0);
+  await expect(page.locator(".site-header").getByRole("link", { name: "Analiz" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Örnek veriyi yükle" }).click();
+  await expect(page.getByRole("table")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Eşlenen veriyi CSV olarak indir" })).toBeEnabled();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Eşlenen veriyi CSV olarak indir" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("analysis-data.csv");
 });
