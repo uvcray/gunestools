@@ -5,13 +5,19 @@ import { exportAnalysisRows, mapAnalysisColumns, parseAnalysisCsv } from "./logi
 test("parses CSV headers and rows using the shared CSV parser", () => {
   assert.deepEqual(parseAnalysisCsv("channel,sessions\nSearch,120\nEmail,80"), {
     headers: ["channel", "sessions"],
-    rows: [["Search", "120"], ["Email", "80"]],
+    rows: [
+      ["Search", "120"],
+      ["Email", "80"],
+    ],
   });
 });
 
 test("maps selected analysis fields to source columns", () => {
   assert.deepEqual(
-    mapAnalysisColumns(["channel", "sessions", "orders"], { dimension: "channel", visits: "sessions" }),
+    mapAnalysisColumns(["channel", "sessions", "orders"], {
+      dimension: "channel",
+      visits: "sessions",
+    }),
     { dimension: 0, visits: 1 },
   );
 });
