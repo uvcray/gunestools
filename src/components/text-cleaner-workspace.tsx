@@ -49,7 +49,10 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
   const loadFile = useCallback(
     async (file?: File) => {
       if (!file) return;
-      if (file.size > 5 * 1024 * 1024 || (!/\.txt$/i.test(file.name) && file.type !== "text/plain")) {
+      if (
+        file.size > 5 * 1024 * 1024 ||
+        (!/\.txt$/i.test(file.name) && file.type !== "text/plain")
+      ) {
         setFileError(t.fileError);
         return;
       }
