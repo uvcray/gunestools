@@ -145,6 +145,11 @@ const analysisWorkspaces = {
   "ab-test-judge": lazyWorkspace(() =>
     import("@/tools/ab-test-judge/workspace").then((module) => module.AbTestJudgeWorkspace),
   ),
+  "profitability-analysis": lazyWorkspace(() =>
+    import("@/tools/profitability-analysis/workspace").then(
+      (module) => module.ProfitabilityAnalysisWorkspace,
+    ),
+  ),
 } satisfies Record<(typeof analysisTools)[number]["slug"], ToolWorkspace>;
 
 const textWorkspaces = {
