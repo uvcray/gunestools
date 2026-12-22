@@ -20,7 +20,7 @@ The revised catalog contains **34 published tools across five tool categories**,
 | Text | 4 | Word Counter, Case Converter, Text Diff, Text Cleaner |
 | Calculators | 7 | Financial Calculators, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days |
 | Developer Tools | 10 | JSON Formatter, Base64 Encoder/Decoder, CSV ⇄ JSON, QR Code Tools, Password Generator, UUID Generator, SHA-256 Hash, JWT Decoder, Timestamp Converter, Regex Tester |
-| Analysis | 0 published | Analysis workspace foundation; individual tools appear only when ready |
+| Analysis | 1 | CVR Drop Analyzer |
 
 `src/tools/catalog.ts` is the source of truth for published tool slugs, titles and descriptions; `src/tools/registry.ts` connects metadata to lazy workspace loaders and category routes. Analysis tools are added only after they are ready for use.
 

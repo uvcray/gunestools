@@ -1,5 +1,12 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
-import { calculatorTools, developerTools, imageTools, pdfTools, textTools } from "./catalog.ts";
+import {
+  analysisTools,
+  calculatorTools,
+  developerTools,
+  imageTools,
+  pdfTools,
+  textTools,
+} from "./catalog.ts";
 
 export type ToolLocale = "en" | "tr";
 type WorkspaceProps = { locale: ToolLocale };
@@ -131,6 +138,12 @@ const developerWorkspaces = {
   ),
 } satisfies Record<(typeof developerTools)[number]["slug"], ToolWorkspace>;
 
+const analysisWorkspaces = {
+  "cvr-drop-analysis": lazyWorkspace(() =>
+    import("@/tools/cvr-drop-analysis/workspace").then((module) => module.CvrDropAnalysisWorkspace),
+  ),
+} satisfies Record<(typeof analysisTools)[number]["slug"], ToolWorkspace>;
+
 const textWorkspaces = {
   "word-counter": lazyWorkspace(() =>
     import("@/tools/word-counter/workspace").then((module) => module.WordCounterWorkspace),
@@ -233,6 +246,13 @@ export const toolRegistry = [
     routePrefix: "calculators",
     namespace: "CalculatorPage",
     workspace: calculatorWorkspaces[meta.slug],
+  })),
+  ...analysisTools.map((meta) => ({
+    ...meta,
+    category: "analysis" as const,
+    routePrefix: "analysis",
+    namespace: "AnalysisPage",
+    workspace: analysisWorkspaces[meta.slug],
   })),
   ...developerTools.map((meta) => ({
     ...meta,

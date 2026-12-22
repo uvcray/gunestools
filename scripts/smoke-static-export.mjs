@@ -6,6 +6,7 @@ import { imageTools } from "../src/config/image-tools.ts";
 import { textTools } from "../src/config/text-tools.ts";
 import { calculatorTools } from "../src/config/calculator-tools.ts";
 import { developerTools } from "../src/config/developer-tools.ts";
+import { analysisTools } from "../src/tools/catalog.ts";
 
 const outputDirectory = path.resolve("out");
 const locales = ["en", "tr"];
@@ -15,6 +16,7 @@ const groups = [
   ["tools", textTools],
   ["calculators", calculatorTools],
   ["developer", developerTools],
+  ["analysis", analysisTools],
 ];
 
 function escapeHtml(value) {
