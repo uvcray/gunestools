@@ -756,6 +756,25 @@ test("[pdf] image to PDF creates one page per uploaded image", async ({ page }) 
   expect(output.getPageCount()).toBe(2);
 });
 
+test("[core] header language and theme controls work with keyboard input", async ({ page }) => {
+  await page.goto("/tr/");
+
+  const languageMenu = page.locator(".language-menu");
+  const languageTrigger = languageMenu.locator(".language-switch-button");
+  await languageTrigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(languageMenu).toHaveAttribute("open", "");
+  await expect(languageMenu.getByRole("link", { name: /English/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(languageMenu).not.toHaveAttribute("open", "");
+
+  const themeToggle = page.getByRole("button", { name: /^Tema:/ });
+  await themeToggle.focus();
+  const previousLabel = await themeToggle.getAttribute("aria-label");
+  await page.keyboard.press("Enter");
+  await expect(themeToggle).not.toHaveAttribute("aria-label", previousLabel ?? "");
+});
+
 test("[mobile] header stays within a 390px viewport in both locales", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
