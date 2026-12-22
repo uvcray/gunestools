@@ -407,10 +407,6 @@
     "category": "ANALİZ",
     "title": "Analiz araçları",
     "description": "Verilerinle çalışmak için tarayıcı tabanlı analiz araçları.",
-    "emptyTitle": "Analiz araçları hazırlanıyor",
-    "emptyDescription": "Analiz araçları hazır olduğunda burada görünecek. Henüz kullanıma açılmamış araçlar menüde gösterilmez.",
-    "workflowTitle": "Ortak analiz akışı",
-    "workflowDescription": "Örnek veri veya CSV ile başla; sütunları eşleştir, önizlemeyi kontrol et ve veriyi dışa aktar.",
     "back": "Analiz araçlarına dön",
     "localBadge": "Verilerin tarayıcında yerel olarak işlenir"
   }
