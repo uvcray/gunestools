@@ -8,7 +8,7 @@ const labels = {
   en: {
     input: "Input text",
     file: "Load a .txt file",
-    fileError: "Choose a valid .txt file.",
+    fileError: "Choose a valid .txt file no larger than 5 MB.",
     output: "Cleaned text",
     trim: "Trim line edges",
     spaces: "Collapse repeated spaces",
@@ -23,7 +23,7 @@ const labels = {
   tr: {
     input: "Girdi metni",
     file: "TXT dosyası yükle",
-    fileError: "Geçerli bir .txt dosyası seç.",
+    fileError: "5 MB sınırını aşmayan geçerli bir .txt dosyası seç.",
     output: "Temizlenmiş metin",
     trim: "Satır başı ve sonundaki boşlukları sil",
     spaces: "Tekrarlanan boşlukları birleştir",
@@ -49,7 +49,7 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
   const loadFile = useCallback(
     async (file?: File) => {
       if (!file) return;
-      if (!/\.txt$/i.test(file.name) && file.type !== "text/plain") {
+      if (file.size > 5 * 1024 * 1024 || (!/\.txt$/i.test(file.name) && file.type !== "text/plain")) {
         setFileError(t.fileError);
         return;
       }
