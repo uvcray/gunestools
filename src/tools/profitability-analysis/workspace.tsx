@@ -23,9 +23,223 @@ export function ProfitabilityAnalysisWorkspace({ locale }: { locale: "en" | "tr"
 
   const result = useMemo(() => {
     try {
-  «Åµ±…ËÄˆ°(€€€€€€€Ù…Ðè€‰-X€ ”¤ˆ°(€€€€€€€½µµ¥ÍÍ¥½¸è€‰-½µ¥Íå½¸€ ”¤ˆ°(€€€€€€€‘¥Í½Õ¹Ðè€‹Á¹‘¥É¥´€ ”¤ˆ°(€€€€€€€Á…åµ•¹Ðè€‹Y‘•µ”µ…±¥å•Ñ¤€ ”¤ˆ°(€€€€€€€½¹ÑÉ¥‰ÕÑ¥½¸è€‰I•­±…´ƒÙ¹•Í¤­…Ñ¯Ä¯‰ËÄˆ°(€€€€€€€Á½…Ìè€‰•Ë•¬I=L€¡A=L¤ˆ°(€€€€€€€‰É•…­Ù•¸è€‰	‡}…‰‡|A=Lˆ°(€€€€€€€¹•Ñ=É‘•ÉÌè€‰9•ÐÍ¥Á…É§|ˆ°(€€€€€€€¹•ÑÙÈè€‰9•ÐYHˆ°(€€€€€€€¹½A½…Ìè€‰I•­±…´¡…É…µ…ÏÄÏÅ›ÅÈ½±‘×}Ô§¥¸A=L¡•Í…Á±…¹…µ…è¸ˆ°(€€€€€€€‰É•…­Ù•¹Q¥Ñ±”è€‰-…µÁ…¹å„‰‡}…‰‡|YHˆ°(€€€€€€€ÁÉ•Ù¥½ÕÍÙÈè€‰Í­¤YH€ ”¤ˆ°(€€€€€€€½±‘U¹¥Ðè€‰Í­¤‰¥É¥´­…Ñ¯Äˆ°(€€€€€€€¹•ÝU¹¥Ðè€‰e•¹¤‰¥É¥´­…Ñ¯Äˆ°(€€€€€€€É•ÅÕ¥É•è€‰•É•­•¸YHˆ°(€€€€€€€Õ¹É•…¡…‰±”è€‰e•¹¤‰¥É¥´­…Ñ¯ÄÏÅ›ÅÈÙ•å„¹•…Ñ¥˜¸	‡}…‰‡|YH·ñµ¯ñ¸‘—}¥°¸ˆ°(€€€€€€€¥¹Ù…±¥è€‰¥É‘¥±•É¤­½¹ÑÉ½°•Ð¸M…çÅ±…È—•É±¤Ù”Í¥Á…É§|Í…çÅ±…ËÄÑÕÑ…É³Ä½±µ…³Ä¸ˆ°(€€€€€€€±½…°è€‰!•Í…Á±…µ…±…ÈÑ…É…çÅÅ¹‘„å…ÃÅ³ÅÈ¸¥É‘¥±•ÈÍÕ¹ÕÕå„ŸÙ¹‘•É¥±µ•è¸ˆ°(€€€€€€€¹½Ñ”è€‰Y…ÉÍ…çÅ´è±¥ÍÑ”™¥å…ÓÄÑ½Á±…·Ä-X‘…¡¥°Ù”¥¹‘¥É¥´ƒÙ¹•Í¥‘¥È¸-½µ¥Íå½¸Ù”ƒÙ‘•µ”µ…±¥å•Ñ¤°¥¹‘¥É¥´Í½¹É…ÏÄÑ…¡Í¥±…Ðƒñé•É¥¹‘•¸¡•Í…Á±…»ÅÈ¸ƒqËñ¸µ…±¥å•Ñ¤Ñ½Á±…·Ä°­…µÁ…¹å…‘…­¤Í¥Á…É§}±•É¥¸Ñ½Á±…´µ…±¥å•Ñ¥‘¥Ê¢7Vff—‚Ò""’Óâ€¢ÆÆ&VÂ6Æ74æÖSÒ&6Æ2Öf–VÆB#à¢Ç7ãç¶Æ&VÇÓÂ÷7ãà¢Æ–çWBG—SÒ&çVÖ&W""Ö–ãÒ#"fÇVS×·fÇVWÒöä6†ævS×²†WfVçB’Óâ6WB†WfVçBçF&vWBçfÇVR—Òóà¢·7Vff—‚òÇ6ÖÆÃç·7Vff—‡ÓÂ÷6ÖÆÃâ¢çVÆÇÐ¢ÂöÆ&VÃà¢“° ¢&WGW&â€¢ÆF—b6Æ74æÖSÒ&vVâ×v÷&·76R#à¢Ç6V7F–öâ6Æ74æÖSÒ'v÷&·76RÖ6&B#à¢Æƒ3ç·Bæ–çWG7ÓÂöƒ3à¢ÆF—b6Æ74æÖSÒ&f–VÆBÖw&–B#à¢¶f–VÆB‡Bç&WfVçVRÂw&÷75&WfVçVRÂ6WDw&÷75&WfVçVR—Ð¢¶f–VÆB‡Bæ6÷7BÂ&öGV7D6÷7BÂ6WE&öGV7D6÷7B—Ð¢¶f–VÆB‡Bç7VæBÂE7VæBÂ6WDE7VæB—Ð¢¶f–VÆB‡Bç6W76–öç2Â6W76–öç2Â6WE6W76–öç2—Ð¢¶f–VÆB‡Bæ÷&FW'2Â÷&FW'2Â6WD÷&FW'2—Ð¢¶f–VÆB‡Bæ6æ6VÆVBÂ6æ6VÆVBÂ6WD6æ6VÆVB—Ð¢¶f–VÆB‡Bç&WGW&æVBÂ&WGW&æVBÂ6WE&WGW&æVB—Ð¢¶f–VÆB‡Bæ÷fW&ÆÂ÷fW&ÆÂ6WD÷fW&Æ—Ð¢ÂöF—cà¢Ç6Æ74æÖSÒ'v÷&·76RÖæ÷FR#ç·Bæ÷fW&Æ†–çGÓÂ÷à¢Â÷6V7F–öãà¢Ç6V7F–öâ6Æ74æÖSÒ'v÷&·76RÖ6&B#à¢Æƒ3ç·Bæ77V×F–öç7ÓÂöƒ3à¢ÆF—b6Æ74æÖSÒ&f–VÆBÖw&–B#à¢¶f–VÆB‡BçfBÂfBÂ6WEfBÂ"R"—Ð¢¶f–VÆB‡Bæ6öÖÖ—76–öâÂ6öÖÖ—76–öâÂ6WD6öÖÖ—76–öâÂ*_OÚÏ‚ˆ]ˆÛ\ÜÓ˜[YOH™šY[YÜšY‚ˆÙšY[
-œ™]š[Ý\ÐÝœ‹™]š[Ý\ÐÝœ‹Ù]™]š[Ý\ÐÝœ‹‰HŠ_BˆÙšY[
-›Û[š]ÛÛÛšX][Û‹Ù]ÛÛÛšX][ÛŠ_BˆÙšY[
-›™]Õ[š]™]ÐÛÛšX][Û‹Ù]™]ÐÛÛšX][ÛŠ_BˆÙ]‚ˆ‚ˆØœ™XZÑ]™[‚ˆÈœ™XZÑ]™[‹œ™XXÚX›BˆÈ	Ýœ™\]Z\™YNˆ	Ü\˜Ù[
-œ™XZÑ]™[‹œ™\]Z\™YÝœˆJ_Xˆˆ[œ™XXÚX›Bˆˆš[˜[YBˆÜ‚ˆÜÙXÝ[Û‚ˆÛ\ÜÓ˜[YOHÛÜšÜÜXÙK[›ÝHžÝ››Ý_OÜ‚ˆÛ\ÜÓ˜[YOHÛÜšÜÜXÙK[›ÝHžÝ›ØØ[OÜ‚ˆÙ]‚ˆ
-NÂŸB
+      return calculateProfitability({
+        grossRevenue: Number(grossRevenue),
+        productCost: Number(productCost),
+        adSpend: Number(adSpend),
+        sessions: Number(sessions),
+        orders: Number(orders),
+        canceledOrders: Number(canceled),
+        returnedOrders: Number(returned),
+        canceledAndReturnedOrders: Number(overlap),
+        vatRate: Number(vat) / 100,
+        commissionRate: Number(commission) / 100,
+        discountRate: Number(discount) / 100,
+        paymentRate: Number(payment) / 100,
+      });
+    } catch {
+      return null;
+    }
+  }, [
+    grossRevenue,
+    productCost,
+    adSpend,
+    sessions,
+    orders,
+    canceled,
+    returned,
+    overlap,
+    vat,
+    commission,
+    discount,
+    payment,
+  ]);
+
+  const breakEven = useMemo(() => {
+    try {
+      return calculateBreakEvenCvr({
+        previousCvr: Number(previousCvr) / 100,
+        previousUnitContribution: Number(oldContribution),
+        newUnitContribution: Number(newContribution),
+      });
+    } catch {
+      return null;
+    }
+  }, [previousCvr, oldContribution, newContribution]);
+
+  const currency = (value: number) =>
+    new Intl.NumberFormat(tr ? "tr-TR" : "en-US", {
+      style: "decimal",
+      maximumFractionDigits: 2,
+    }).format(value);
+  const percent = (value: number) =>
+    new Intl.NumberFormat(tr ? "tr-TR" : "en-US", {
+      style: "percent",
+      maximumFractionDigits: 2,
+    }).format(value);
+  const t = tr
+    ? {
+        inputs: "Kampanya verileri",
+        revenue: "Liste fiyatÄ± toplamÄ± (KDV dahil)",
+        cost: "ÃœrÃ¼n maliyeti toplamÄ±",
+        spend: "Reklam harcamasÄ±",
+        sessions: "Oturum",
+        orders: "SipariÅŸ",
+        canceled: "Ä°ptal edilen sipariÅŸ",
+        returned: "Ä°ade edilen sipariÅŸ",
+        overlap: "Hem iptal hem iade olan sipariÅŸ",
+        assumptions: "Maliyet varsayÄ±mlarÄ±",
+        vat: "KDV (%)",
+        commission: "Komisyon (%)",
+        discount: "Ä°ndirim (%)",
+        payment: "Ã–deme maliyeti (%)",
+        contribution: "Reklam Ã¶ncesi katkÄ± kÃ¢rÄ±",
+        poas: "GerÃ§ek ROAS (POAS)",
+        breakEven: "BaÅŸabaÅŸ POAS",
+        netOrders: "Net sipariÅŸ",
+        netCvr: "Net CVR",
+        noPoas: "Reklam harcamasÄ± sÄ±fÄ±r olduÄŸu iÃ§in POAS hesaplanamaz.",
+        breakEvenTitle: "Kampanya baÅŸabaÅŸ CVR",
+        previousCvr: "Eski CVR (%)",
+        oldUnit: "Eski birim katkÄ±",
+        newUnit: "Yeni birim katkÄ±",
+        required: "Gereken CVR",
+        unreachable: "Yeni birim katkÄ± sÄ±fÄ±r veya negatif. BaÅŸabaÅŸ CVR mÃ¼mkÃ¼n deÄŸil.",
+        invalid: "Girdileri kontrol et. SayÄ±lar geÃ§erli ve sipariÅŸ sayÄ±larÄ± tutarlÄ± olmalÄ±.",
+        local: "Hesaplamalar tarayÄ±cÄ±nda yapÄ±lÄ±r. Girdiler sunucuya gÃ¶nderilmez.",
+        note: "VarsayÄ±m: liste fiyatÄ± toplamÄ± KDV dahil ve indirim Ã¶ncesidir. Komisyon ve Ã¶deme maliyeti, indirim sonrasÄ± tahsilat Ã¼zerinden hesaplanÄ±r. ÃœrÃ¼n maliyeti toplamÄ±, kampanyadaki sipariÅŸlerin toplam maliyetidir.",
+        overlapHint:
+          "Hem iptal hem iade olarak sayÄ±lan sipariÅŸleri burada belirt. Bu sayÄ± net sipariÅŸ hesabÄ±nda bir kez geri eklenir.",
+      }
+    : {
+        inputs: "Campaign inputs",
+        revenue: "List-price revenue total (incl. VAT)",
+        cost: "Total product cost",
+        spend: "Ad spend",
+        sessions: "Sessions",
+        orders: "Orders",
+        canceled: "Canceled orders",
+        returned: "Returned orders",
+        overlap: "Orders both canceled and returned",
+        assumptions: "Cost assumptions",
+        vat: "VAT (%)",
+        commission: "Commission (%)",
+        discount: "Discount (%)",
+        payment: "Payment cost (%)",
+        contribution: "Contribution profit before ads",
+        poas: "Actual ROAS (POAS)",
+        breakEven: "Break-even POAS",
+        netOrders: "Net orders",
+        netCvr: "Net CVR",
+        noPoas: "POAS cannot be calculated because ad spend is zero.",
+        breakEvenTitle: "Campaign break-even CVR",
+        previousCvr: "Previous CVR (%)",
+        oldUnit: "Previous unit contribution",
+        newUnit: "New unit contribution",
+        required: "Required CVR",
+        unreachable: "New unit contribution is zero or negative. Break-even CVR is unreachable.",
+        invalid: "Check your inputs. Values must be valid and order counts consistent.",
+        local: "Calculations run in your browser. Inputs are not sent to a server.",
+        note: "Assumption: list-price revenue includes VAT and is before discounts. Commission and payment costs are calculated on collected revenue after discounts. Total product cost covers all campaign orders.",
+        overlapHint:
+          "Enter orders counted as both canceled and returned. They are added back once in the net-order calculation.",
+      };
+
+  const field = (label: string, value: string, set: (value: string) => void, suffix = "") => (
+    <label className="calc-field">
+      <span>{label}</span>
+      <input type="number" min="0" value={value} onChange={(event) => set(event.target.value)} />
+      {suffix ? <small>{suffix}</small> : null}
+    </label>
+  );
+
+  return (
+    <div className="gen-workspace">
+      <section className="workspace-card">
+        <h3>{t.inputs}</h3>
+        <div className="field-grid">
+          {field(t.revenue, grossRevenue, setGrossRevenue)}
+          {field(t.cost, productCost, setProductCost)}
+          {field(t.spend, adSpend, setAdSpend)}
+          {field(t.sessions, sessions, setSessions)}
+          {field(t.orders, orders, setOrders)}
+          {field(t.canceled, canceled, setCanceled)}
+          {field(t.returned, returned, setReturned)}
+          {field(t.overlap, overlap, setOverlap)}
+        </div>
+        <p className="workspace-note">{t.overlapHint}</p>
+      </section>
+      <section className="workspace-card">
+        <h3>{t.assumptions}</h3>
+        <div className="field-grid">
+          {field(t.vat, vat, setVat, "%")}
+          {field(t.commission, commission, setCommission, "%")}
+          {field(t.discount, discount, setDiscount, "%")}
+          {field(t.payment, payment, setPayment, "%")}
+        </div>
+      </section>
+      <section className="workspace-card">
+        <h3>{tr ? "SonuÃ§lar" : "Results"}</h3>
+        {result ? (
+          <div className="field-grid">
+            <div>
+              <span>{t.contribution}</span>
+              <strong>{currency(result.contributionBeforeAds)}</strong>
+            </div>
+            <div>
+              <span>{t.poas}</span>
+              <strong>{result.poas === null ? t.noPoas : `${currency(result.poas)}x`}</strong>
+            </div>
+            <div>
+              <span>{t.breakEven}</span>
+              <strong>1.00x</strong>
+            </div>
+            <div>
+              <span>{t.netOrders}</span>
+              <strong>{currency(result.netOrders)}</strong>
+            </div>
+            <div>
+              <span>{t.netCvr}</span>
+              <strong>{percent(result.netCvr)}</strong>
+            </div>
+            <div>
+              <span>{tr ? "KDV hariÃ§ satÄ±ÅŸ" : "Revenue excluding VAT"}</span>
+              <strong>{currency(result.revenueExVat)}</strong>
+            </div>
+            <div>
+              <span>{tr ? "Ä°ndirim tutarÄ±" : "Discount amount"}</span>
+              <strong>{currency(result.discountAmount)}</strong>
+            </div>
+            <div>
+              <span>{tr ? "Komisyon maliyeti" : "Commission cost"}</span>
+              <strong>{currency(result.commissionCost)}</strong>
+            </div>
+            <div>
+              <span>{tr ? "Ã–deme maliyeti" : "Payment cost"}</span>
+              <strong>{currency(result.paymentCost)}</strong>
+            </div>
+          </div>
+        ) : (
+          <p role="alert">{t.invalid}</p>
+        )}
+      </section>
+      <section className="workspace-card">
+        <h3>{t.breakEvenTitle}</h3>
+        <div className="field-grid">
+          {field(t.previousCvr, previousCvr, setPreviousCvr, "%")}
+          {field(t.oldUnit, oldContribution, setOldContribution)}
+          {field(t.newUnit, newContribution, setNewContribution)}
+        </div>
+        <p>
+          {breakEven
+            ? breakEven.reachable
+              ? `${t.required}: ${percent(breakEven.requiredCvr!)}`
+              : t.unreachable
+            : t.invalid}
+        </p>
+      </section>
+      <p className="workspace-note">{t.note}</p>
+      <p className="workspace-note">{t.local}</p>
+    </div>
+  );
+}
