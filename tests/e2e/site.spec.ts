@@ -787,7 +787,7 @@ test("[mobile] header stays within a 390px viewport in both locales", async ({ p
 
     await expect(brand).toBeVisible();
     await expect(navigation).toBeVisible();
-    await expect(navigation.locator(".nav-link")).toHaveCount(2);
+    await expect(navigation.locator(".nav-link")).toHaveCount(3);
     await expect(actions.locator(".language-switch-button")).toBeVisible();
     await expect(actions.locator(".theme-toggle")).toBeVisible();
 
