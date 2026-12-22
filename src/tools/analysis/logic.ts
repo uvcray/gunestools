@@ -15,16 +15,21 @@ export function mapAnalysisColumns(headers: string[], mapping: AnalysisColumnMap
   const selected = Object.entries(mapping);
   if (!selected.length) throw new Error("At least one analysis column must be mapped");
   for (const [field, column] of selected) {
-    if (!field.trim() || !headers.includes(column)) throw new Error("Invalid analysis column mapping");
+    if (!field.trim() || !headers.includes(column))
+      throw new Error("Invalid analysis column mapping");
   }
   return Object.fromEntries(selected.map(([field, column]) => [field, headers.indexOf(column)]));
 }
 
-export function exportAnalysisRows(headers: string[], rows: string[][], mapping: AnalysisColumnMapping) {
+export function exportAnalysisRows(
+  headers: string[],
+  rows: string[][],
+  mapping: AnalysisColumnMapping,
+) {
   const indexes = mapAnalysisColumns(headers, mapping);
   const fields = Object.keys(indexes);
-  return encodeCsv([
-    fields,
-    ...rows.map((row) => fields.map((field) => row[indexes[field]] ?? "")),
-  ], ",");
+  return encodeCsv(
+    [fields, ...rows.map((row) => fields.map((field) => row[indexes[field]] ?? ""))],
+    ",",
+  );
 }
