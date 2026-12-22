@@ -9,7 +9,7 @@ import { downloadText } from "@/lib/browser-files";
 type ParsedData = { headers: string[]; rows: string[][] };
 type Field = { key: string; label: string; required?: boolean };
 
-const sampleCsv = "channel,sessions,orders\\nOrganic,1200,84\\nPaid Search,860,51\\nEmail,420,39";
+const sampleCsv = "channel,sessions,orders\nOrganic,1200,84\nPaid Search,860,51\nEmail,420,39";
 
 const defaultFields: Field[] = [
   { key: "segment", label: "Segment", required: true },
@@ -70,7 +70,6 @@ export function AnalysisWorkflow({
         local: "Veriler tarayıcında işlenir. Dosyalar sunucuya gönderilmez.",
         invalid: "CSV okunamadı. Başlık satırını, biçimi ve dosya boyutunu kontrol et.",
         choose: "Sütun seç",
-        ready: "Eşleme tamamlandı",
       }
     : {
         sample: "Load sample data",
@@ -85,7 +84,6 @@ export function AnalysisWorkflow({
         local: "Data is processed in your browser. Files are not sent to a server.",
         invalid: "Could not read this CSV. Check the header row, format and file size.",
         choose: "Choose a column",
-        ready: "Mapping complete",
       };
 
   const loadSource = async (source: string, name: string) => {
@@ -119,10 +117,11 @@ export function AnalysisWorkflow({
     }
   };
 
-  const mapped = fields.filter((field) => mapping[field.key]).length;
-  const complete = mapped === fields.length && fields.length > 0;
+  const activeFields = fields.filter((field) => mapping[field.key]);
+  const mapped = activeFields.length;
+  const complete = fields.filter((field) => field.required).every((field) => mapping[field.key]) && mapped > 0;
   const mappedRows = data && complete
-    ? data.rows.slice(0, 8).map((row) => fields.map((field) => row[data.headers.indexOf(mapping[field.key])] ?? ""))
+    ? data.rows.slice(0, 8).map((row) => activeFields.map((field) => row[data.headers.indexOf(mapping[field.key])] ?? ""))
     : [];
 
   const exportData = () => {
@@ -153,7 +152,7 @@ export function AnalysisWorkflow({
                 if (file.size > 5 * 1024 * 1024) {
                   setError(labels.invalid);
                 } else {
-                  void file.text().then((source) => loadSource(source, file.name));
+                  void file.text().then((source) => loadSource(source, file.name)).catch(() => setError(labels.invalid));
                 }
               }
               event.currentTarget.value = "";
@@ -188,7 +187,7 @@ export function AnalysisWorkflow({
           {complete ? (
             <div className={styles.tableWrap}>
               <table className={styles.previewTable}>
-                <thead><tr>{fields.map((field) => <th key={field.key}>{field.label}</th>)}</tr></thead>
+                <thead><tr>{activeFields.map((field) => <th key={field.key}>{field.label}</th>)}</tr></thead>
                 <tbody>{mappedRows.map((row, index) => <tr key={index}>{row.map((value, cell) => <td key={cell}>{value || "—"}</td>)}</tr>)}</tbody>
               </table>
             </div>
