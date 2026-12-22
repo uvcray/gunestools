@@ -70,7 +70,8 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
     }
   }
   function importRows(headers: string[], data: string[][]) {
-    const normalize = (value: string) => value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const normalize = (value: string) =>
+      value.trim().toLowerCase().replace(/[\s-]+/g, "_");
     const normalizedHeaders = headers.map(normalize);
     const column = (...names: string[]) =>
       normalizedHeaders.findIndex((header) => names.includes(header));
@@ -91,14 +92,15 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
     }
     const imported = data
       .filter((row) => row.some((value) => value.trim()))
-      .map((row) =>
-        [
+      .map((row) => {
+        const values = [
           row[indexes.term] ?? "",
           row[indexes.searches] ?? "",
           row[indexes.results] ?? "",
           row[indexes.clicks] ?? "",
-        ].join(" | "),
-      )
+        ];
+        return values.join(" | ");
+      })
       .join("\n");
     setRows(imported);
     setFindings(null);
