@@ -84,8 +84,8 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
       setFindings(null);
       setError(
         tr
-          ? "CSV sütunları search_term, searches, results ve clicks içermeli."
-          : "CSV columns must include search_term, searches, results and clicks.",
+          ? "Sütunlar search_term, searches, results ve clicks içermeli."
+          : "Columns must include search_term, searches, results and clicks.",
       );
       return;
     }
@@ -99,7 +99,7 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
           row[indexes.clicks] ?? "",
         ].join(" | "),
       )
-      .join("\\n");
+      .join("\n");
     setRows(imported);
     setFindings(null);
     setConfirmed([]);
