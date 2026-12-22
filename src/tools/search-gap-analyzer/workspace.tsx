@@ -1,15 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { analyzeSearchGaps, parseSearchGapRows, type SearchGapFinding } from "./logic.ts";
+import {
+  analyzeSearchGaps,
+  parseSearchGapRows,
+  type SearchGapFinding,
+} from "./logic.ts";
 import { AnalysisDataImport } from "@/components/analysis-data-import";
 
-export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) {
+export function SearchGapAnalyzerWorkspace({
+  locale,
+}: {
+  locale: "en" | "tr";
+}) {
   const tr = locale === "tr";
   const [rows, setRows] = useState(
     "kirmizi elbise | 24 | 0 | 0\nspor ayakabi | 18 | 0 | 0\nmasa lambası | 12 | 7 | 0",
   );
-  const [catalog, setCatalog] = useState("Kırmızı elbise\nSpor ayakkabı\nMasa lambası");
+  const [catalog, setCatalog] = useState(
+    "Kırmızı elbise\nSpor ayakkabı\nMasa lambası",
+  );
   const [findings, setFindings] = useState<SearchGapFinding[] | null>(null);
   const [error, setError] = useState("");
   const [confirmed, setConfirmed] = useState<string[]>([]);
@@ -29,7 +39,8 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
         confirm: "Eşleşmeyi onayla",
         confirmed: "Eşleşme onaylandı",
         local: "Veriler yalnızca bu tarayıcıda işlenir ve saklanmaz.",
-        invalid: "Girdileri kontrol et. Sayı alanları sıfır veya pozitif tam sayı olmalı.",
+        invalid:
+          "Girdileri kontrol et. Sayı alanları sıfır veya pozitif tam sayı olmalı.",
       }
     : {
         input: "Search data",
@@ -46,7 +57,8 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
         confirm: "Confirm match",
         confirmed: "Match confirmed",
         local: "Data is processed in this browser only and is not stored.",
-        invalid: "Check the inputs. Counts must be zero or positive whole numbers.",
+        invalid:
+          "Check the inputs. Counts must be zero or positive whole numbers.",
       };
   const names = {
     "possible-typo": labels.typo,
@@ -70,7 +82,11 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
     }
   }
   function importRows(headers: string[], data: string[][]) {
-    const normalize = (value: string) => value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const normalize = (value: string) =>
+      value
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, "_");
     const headerError = tr
       ? "Gerekli sütunlar: search_term, searches, results, clicks."
       : "Required columns: search_term, searches, results, clicks.";
@@ -112,12 +128,20 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
         <AnalysisDataImport locale={locale} onLoad={importRows} />
         <label className="calc-field">
           <span>{labels.input}</span>
-          <textarea rows={6} value={rows} onChange={(event) => setRows(event.target.value)} />
+          <textarea
+            rows={6}
+            value={rows}
+            onChange={(event) => setRows(event.target.value)}
+          />
         </label>
         <p className="workspace-note">{labels.hint}</p>
         <label className="calc-field">
           <span>{labels.catalog}</span>
-          <textarea rows={5} value={catalog} onChange={(event) => setCatalog(event.target.value)} />
+          <textarea
+            rows={5}
+            value={catalog}
+            onChange={(event) => setCatalog(event.target.value)}
+          />
         </label>
         <button type="button" className="workspace-button" onClick={run}>
           {labels.analyze}
@@ -131,7 +155,11 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
             {findings.map((finding) => (
               <article key={finding.term}>
                 <strong>{finding.term}</strong>
-                <p>{finding.classification ? names[finding.classification] : labels.none}</p>
+                <p>
+                  {finding.classification
+                    ? names[finding.classification]
+                    : labels.none}
+                </p>
                 {finding.suggestedMatch ? (
                   <div>
                     <p>
@@ -142,11 +170,15 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
                       className="workspace-button"
                       onClick={() =>
                         setConfirmed((current) =>
-                          current.includes(finding.term) ? current : [...current, finding.term],
+                          current.includes(finding.term)
+                            ? current
+                            : [...current, finding.term],
                         )
                       }
                     >
-                      {confirmed.includes(finding.term) ? labels.confirmed : labels.confirm}
+                      {confirmed.includes(finding.term)
+                        ? labels.confirmed
+                        : labels.confirm}
                     </button>
                   </div>
                 ) : null}
