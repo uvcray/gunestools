@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { getToolCategory, getToolsByCategory } from "@/tools/registry";
+import { AnalysisWorkflow } from "@/components/analysis-workflow";
 
 export const dynamic = "force-static";
 
@@ -73,6 +74,7 @@ export default async function ToolCategoryPage({
             <span className="workspace-label">{t("workflowTitle")}</span>
           </div>
           <p>{t("workflowDescription")}</p>
+          <AnalysisWorkflow locale={lang} />
         </div>
       ) : null}
       <div className="text-tool-list">
