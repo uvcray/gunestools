@@ -65,7 +65,8 @@ export function AnalysisWorkflow({
         result: "Sonuç önizlemesi",
         rows: "satır",
         advice: "Ne yapmalı?",
-        adviceText: "Analize geçmeden önce her alanın doğru sütunla eşleştiğini ve sayısal sütunlarda eksik ya da geçersiz değer bulunmadığını kontrol et.",
+        adviceText:
+          "Analize geçmeden önce her alanın doğru sütunla eşleştiğini ve sayısal sütunlarda eksik ya da geçersiz değer bulunmadığını kontrol et.",
         export: "Eşlenen veriyi CSV olarak indir",
         local: "Veriler tarayıcında işlenir. Dosyalar sunucuya gönderilmez.",
         invalid: "CSV okunamadı. Başlık satırını, biçimi ve dosya boyutunu kontrol et.",
@@ -79,7 +80,8 @@ export function AnalysisWorkflow({
         result: "Result preview",
         rows: "rows",
         advice: "What should you do?",
-        adviceText: "Before running an analysis, verify that each field maps to the correct column and that numeric columns contain no missing or invalid values.",
+        adviceText:
+          "Before running an analysis, verify that each field maps to the correct column and that numeric columns contain no missing or invalid values.",
         export: "Export mapped data as CSV",
         local: "Data is processed in your browser. Files are not sent to a server.",
         invalid: "Could not read this CSV. Check the header row, format and file size.",
@@ -119,10 +121,16 @@ export function AnalysisWorkflow({
 
   const activeFields = fields.filter((field) => mapping[field.key]);
   const mapped = activeFields.length;
-  const complete = fields.filter((field) => field.required).every((field) => mapping[field.key]) && mapped > 0;
-  const mappedRows = data && complete
-    ? data.rows.slice(0, 8).map((row) => activeFields.map((field) => row[data.headers.indexOf(mapping[field.key])] ?? ""))
-    : [];
+  const complete =
+    fields.filter((field) => field.required).every((field) => mapping[field.key]) && mapped > 0;
+  const mappedRows =
+    data && complete
+      ? data.rows
+          .slice(0, 8)
+          .map((row) =>
+            activeFields.map((field) => row[data.headers.indexOf(mapping[field.key])] ?? ""),
+          )
+      : [];
 
   const exportData = () => {
     if (!data || !complete) return;
@@ -131,13 +139,23 @@ export function AnalysisWorkflow({
   };
 
   return (
-    <section className="workspace-card gen-workspace" aria-label={tr ? "Analiz veri akışı" : "Analysis data workflow"}>
+    <section
+      className="workspace-card gen-workspace"
+      aria-label={tr ? "Analiz veri akışı" : "Analysis data workflow"}
+    >
       <div className="workspace-heading">
         <span className="workspace-label">{labels.source}</span>
-        <span className="tool-hint">{sourceName || (tr ? "Henüz veri seçilmedi" : "No data selected")}</span>
+        <span className="tool-hint">
+          {sourceName || (tr ? "Henüz veri seçilmedi" : "No data selected")}
+        </span>
       </div>
       <div className="gen-actions">
-        <button type="button" className="primary-button" disabled={busy} onClick={() => void loadSource(sampleCsv, "sample-data.csv")}>
+        <button
+          type="button"
+          className="primary-button"
+          disabled={busy}
+          onClick={() => void loadSource(sampleCsv, "sample-data.csv")}
+        >
           <Sparkles size={15} /> {labels.sample}
         </button>
         <label className="secondary-button">
@@ -152,7 +170,10 @@ export function AnalysisWorkflow({
                 if (file.size > 5 * 1024 * 1024) {
                   setError(labels.invalid);
                 } else {
-                  void file.text().then((source) => loadSource(source, file.name)).catch(() => setError(labels.invalid));
+                  void file
+                    .text()
+                    .then((source) => loadSource(source, file.name))
+                    .catch(() => setError(labels.invalid));
                 }
               }
               event.currentTarget.value = "";
@@ -164,47 +185,91 @@ export function AnalysisWorkflow({
         <>
           <div className="workspace-heading">
             <span className="workspace-label">{labels.mapping}</span>
-            <span className="tool-hint">{mapped}/{fields.length}</span>
+            <span className="tool-hint">
+              {mapped}/{fields.length}
+            </span>
           </div>
           <div className={styles.fieldGrid}>
             {fields.map((field) => (
               <label className="calc-field" key={field.key}>
-                <span>{field.label}{field.required ? " *" : ""}</span>
+                <span>
+                  {field.label}
+                  {field.required ? " *" : ""}
+                </span>
                 <select
                   value={mapping[field.key] ?? ""}
-                  onChange={(event) => setMapping((current) => ({ ...current, [field.key]: event.target.value }))}
+                  onChange={(event) =>
+                    setMapping((current) => ({ ...current, [field.key]: event.target.value }))
+                  }
                 >
                   <option value="">{labels.choose}</option>
-                  {data.headers.map((header) => <option key={header} value={header}>{header}</option>)}
+                  {data.headers.map((header) => (
+                    <option key={header} value={header}>
+                      {header}
+                    </option>
+                  ))}
                 </select>
               </label>
             ))}
           </div>
           <div className="workspace-heading">
             <span className="workspace-label">{labels.result}</span>
-            <span className="tool-hint">{data.rows.length} {labels.rows}</span>
+            <span className="tool-hint">
+              {data.rows.length} {labels.rows}
+            </span>
           </div>
           {complete ? (
             <div className={styles.tableWrap}>
               <table className={styles.previewTable}>
-                <thead><tr>{activeFields.map((field) => <th key={field.key}>{field.label}</th>)}</tr></thead>
-                <tbody>{mappedRows.map((row, index) => <tr key={index}>{row.map((value, cell) => <td key={cell}>{value || "—"}</td>)}</tr>)}</tbody>
+                <thead>
+                  <tr>
+                    {activeFields.map((field) => (
+                      <th key={field.key}>{field.label}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {mappedRows.map((row, index) => (
+                    <tr key={index}>
+                      {row.map((value, cell) => (
+                        <td key={cell}>{value || "—"}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
               </table>
             </div>
           ) : (
-            <p className="tool-hint">{tr ? "Devam etmek için gerekli sütunları eşleştir." : "Map the required columns to continue."}</p>
+            <p className="tool-hint">
+              {tr
+                ? "Devam etmek için gerekli sütunları eşleştir."
+                : "Map the required columns to continue."}
+            </p>
           )}
           <div className={styles.advice}>
             <strong>{labels.advice}</strong>
             <p>{labels.adviceText}</p>
           </div>
-          <button type="button" className="primary-button" disabled={!complete} onClick={exportData}>
+          <button
+            type="button"
+            className="primary-button"
+            disabled={!complete}
+            onClick={exportData}
+          >
             <Download size={15} /> {labels.export}
           </button>
         </>
       ) : null}
-      {error ? <p className="gen-error" role="alert">{error}</p> : null}
-      {busy ? <p className="tool-hint" role="status">{tr ? "CSV işleniyor…" : "Processing CSV…"}</p> : null}
+      {error ? (
+        <p className="gen-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {busy ? (
+        <p className="tool-hint" role="status">
+          {tr ? "CSV işleniyor…" : "Processing CSV…"}
+        </p>
+      ) : null}
       <p className="calc-local-note">{labels.local}</p>
     </section>
   );
