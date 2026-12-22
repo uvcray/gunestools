@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, BarChart3, Calculator, Code2, FileText, Image as ImageIcon } from "lucide-react";
+import {
+  ArrowUpRight,
+  BarChart3,
+  Calculator,
+  Code2,
+  FileText,
+  Image as ImageIcon,
+} from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
@@ -67,7 +74,9 @@ export default async function ToolCategoryPage({
       </div>
       {category.id === "analysis" && tools.length === 0 ? (
         <div className="workspace-card gen-workspace">
-          <div className="tool-list-icon"><Icon size={19} /></div>
+          <div className="tool-list-icon">
+            <Icon size={19} />
+          </div>
           <h2>{t("emptyTitle")}</h2>
           <p>{t("emptyDescription")}</p>
           <div className="workspace-heading">
