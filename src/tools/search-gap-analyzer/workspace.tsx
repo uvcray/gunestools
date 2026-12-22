@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { analyzeSearchGaps, parseSearchGapRows, type SearchGapFinding } from "./logic.ts";
+import { AnalysisDataImport } from "@/components/analysis-data-import";
 
 export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) {
   const tr = locale === "tr";
@@ -68,10 +69,47 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
       setError(labels.invalid);
     }
   }
+  function importRows(headers: string[], data: string[][]) {
+    const normalize = (value: string) => value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const normalizedHeaders = headers.map(normalize);
+    const column = (...names: string[]) =>
+      normalizedHeaders.findIndex((header) => names.includes(header));
+    const indexes = {
+      term: column("search_term", "term", "query", "search"),
+      searches: column("searches", "search_count", "search_volume"),
+      results: column("results", "result_count"),
+      clicks: column("clicks", "click_count"),
+    };
+    if (Object.values(indexes).some((index) => index < 0)) {
+      setFindings(null);
+      setError(
+        tr
+          ? "CSV sütunları search_term, searches, results ve clicks içermeli."
+          : "CSV columns must include search_term, searches, results and clicks.",
+      );
+      return;
+    }
+    const imported = data
+      .filter((row) => row.some((value) => value.trim()))
+      .map((row) =>
+        [
+          row[indexes.term] ?? "",
+          row[indexes.searches] ?? "",
+          row[indexes.results] ?? "",
+          row[indexes.clicks] ?? "",
+        ].join(" | "),
+      )
+      .join("\\n");
+    setRows(imported);
+    setFindings(null);
+    setConfirmed([]);
+    setError("");
+  }
   return (
     <div className="gen-workspace">
       <section className="workspace-card">
         <h3>{labels.input}</h3>
+        <AnalysisDataImport locale={locale} onLoad={importRows} />
         <label className="calc-field">
           <span>{labels.input}</span>
           <textarea rows={6} value={rows} onChange={(event) => setRows(event.target.value)} />

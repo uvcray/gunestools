@@ -6,6 +6,7 @@ import {
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
   Braces,
   Check,
   FileText,
@@ -478,11 +479,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </h2>
             <p>
               {tr
-                ? "PDF ve belgelerden görsellere, metinden geliştirici araçlarına kadar günlük işlerini kolaylaştıran 34 araç."
-                : "34 practical tools for documents, images, text, calculations and developer workflows."}
+                ? "PDF ve belgelerden görsellere, metinden geliştirici araçlarına ve e-ticaret analizlerine kadar günlük işlerini kolaylaştıran 39 araç."
+                : "39 practical tools for documents, images, text, calculations, developer workflows and e-commerce analysis."}
             </p>
             <Link href="/tools" className="gt2-primary-link">
               {tr ? "Tüm araçları keşfet" : "Explore all tools"} <ArrowUpRight size={16} />
+            </Link>
+            <Link href="/analysis" className="gt2-analysis-spotlight">
+              <span className="gt2-analysis-spotlight-icon">
+                <BarChart3 size={18} />
+              </span>
+              <span>
+                <b>{tr ? "E-ticaret analiz alanı" : "E-commerce analysis"}</b>
+                <small>
+                  {tr
+                    ? "CVR, kârlılık, A/B testleri ve daha fazlası · 5 araç"
+                    : "CVR, profitability, A/B tests and more · 5 tools"}
+                </small>
+              </span>
+              <ArrowUpRight size={17} />
             </Link>
           </div>
           <div className="gt2-featured-list" data-reveal>

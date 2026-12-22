@@ -1,4 +1,8 @@
 {
+  "GlobalDrop": {
+    "title": "Drop files to add them to this tool",
+    "description": "Files are checked against this tool's format and size limits."
+  },
   "Navigation": {
     "home": "Home",
     "allTools": "Tools",

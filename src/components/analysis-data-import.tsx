@@ -1,0 +1,138 @@
+"use client";
+
+import { useState } from "react";
+import JSZip from "jszip";
+import { FileUp } from "lucide-react";
+import { parseCsv } from "@/lib/csv";
+
+type Props = {
+  locale: "en" | "tr";
+  onLoad: (headers: string[], rows: string[][], fileName: string) => void;
+};
+
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_XML_CHARACTERS = 10 * 1024 * 1024;
+
+function columnIndex(reference: string) {
+  const letters = reference.match(/^[A-Z]+/i)?.[0]?.toUpperCase() ?? "";
+  let index = 0;
+  for (const letter of letters) index = index * 26 + letter.charCodeAt(0) - 64;
+  return index - 1;
+}
+
+async function parseXlsx(file: File) {
+  const archive = await JSZip.loadAsync(file);
+  const sheetFile = archive.file("xl/worksheets/sheet1.xml");
+  if (!sheetFile) throw new Error("missing-sheet");
+  const sheetXml = await sheetFile.async("string");
+  if (sheetXml.length > MAX_XML_CHARACTERS) throw new Error("sheet-too-large");
+  const parser = new DOMParser();
+  const sheetDocument = parser.parseFromString(sheetXml, "application/xml");
+  if (sheetDocument.querySelector("parsererror")) throw new Error("invalid-sheet");
+
+  const sharedFile = archive.file("xl/sharedStrings.xml");
+  const sharedStrings: string[] = [];
+  if (sharedFile) {
+    const sharedXml = await sharedFile.async("string");
+    if (sharedXml.length > MAX_XML_CHARACTERS) throw new Error("strings-too-large");
+    const sharedDocument = parser.parseFromString(sharedXml, "application/xml");
+    if (sharedDocument.querySelector("parsererror")) throw new Error("invalid-strings");
+    for (const item of Array.from(sharedDocument.getElementsByTagName("si"))) {
+      sharedStrings.push(
+        Array.from(item.getElementsByTagName("t"))
+          .map((node) => node.textContent ?? "")
+          .join(""),
+      );
+    }
+  }
+
+  const rows = Array.from(sheetDocument.getElementsByTagName("row"));
+  if (rows.length > 100_001) throw new Error("too-many-rows");
+  return rows.map((row) => {
+    const values: string[] = [];
+    for (const cell of Array.from(row.getElementsByTagName("c"))) {
+      const index = columnIndex(cell.getAttribute("r") ?? "");
+      if (index < 0 || index >= 1_000) throw new Error("too-many-columns");
+      const type = cell.getAttribute("t");
+      const value = cell.getElementsByTagName("v")[0]?.textContent ?? "";
+      const inline = Array.from(cell.getElementsByTagName("t"))
+        .map((node) => node.textContent ?? "")
+        .join("");
+      values[index] =
+        type === "s" ? (sharedStrings[Number(value)] ?? "") : type === "inlineStr" ? inline : value;
+    }
+    return Array.from({ length: values.length }, (_, index) => values[index] ?? "");
+  });
+}
+
+export function AnalysisDataImport({ locale, onLoad }: Props) {
+  const tr = locale === "tr";
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const load = async (file?: File) => {
+    if (!file) return;
+    setError("");
+    if (file.size > MAX_FILE_BYTES) {
+      setError(tr ? "Dosya 5 MB sınırını aşıyor." : "The file exceeds the 5 MB limit.");
+      return;
+    }
+    const isExcel = /\.xlsx$/i.test(file.name);
+    if (
+      !isExcel &&
+      !/\.(csv|tsv)$/i.test(file.name) &&
+      !["text/csv", "text/tab-separated-values"].includes(file.type)
+    ) {
+      setError(tr ? "CSV, TSV veya XLSX biçiminde bir dosya seç." : "Choose a CSV, TSV or XLSX file.");
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const parsed = isExcel ? await parseXlsx(file) : parseCsv(await file.text());
+      if (parsed.length < 2) throw new Error("empty-data");
+      const headers = parsed[0].map((value) => value.trim());
+      if (headers.some((value) => !value) || new Set(headers).size !== headers.length) {
+        throw new Error("invalid-headers");
+      }
+      onLoad(headers, parsed.slice(1), file.name);
+    } catch {
+      setError(
+        tr
+          ? "Dosya okunamadı. İlk sayfanın başlıklarını ve tablo biçimini kontrol et."
+          : "Could not read the file. Check the first sheet's headers and table format.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="analysis-data-import">
+      <label className="secondary-button">
+        <FileUp size={15} />
+        {busy
+          ? tr
+            ? "Dosya okunuyor…"
+            : "Reading file…"
+          : tr
+            ? "CSV / Excel dosyası içe aktar"
+            : "Import CSV / Excel"}
+        <input
+          type="file"
+          accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          disabled={busy}
+          onChange={(event) => {
+            void load(event.target.files?.[0]);
+            event.currentTarget.value = "";
+          }}
+        />
+      </label>
+      {error ? (
+        <p className="gen-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}

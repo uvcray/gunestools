@@ -12,13 +12,14 @@ type Item = {
   categoryLabel: string;
 };
 type Props = { items: Item[]; labels: Record<string, string>; locale: "en" | "tr" };
-const categoryOrder = ["pdf", "image", "text", "calculators", "developer"];
+const categoryOrder = ["pdf", "image", "text", "calculators", "developer", "analysis"];
 const categoryAccent: Record<string, string> = {
   pdf: "red",
   image: "violet",
   text: "cyan",
   calculators: "amber",
   developer: "green",
+  analysis: "blue",
 };
 function normalizeSearch(value: string, locale: "en" | "tr") {
   return value

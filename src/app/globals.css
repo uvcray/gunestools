@@ -2305,24 +2305,6 @@ a {
     color: var(--tool-accent);
   }
 }
-.tools-accent-pdf {
-  --tool-accent: #8b7ce8;
-}
-.tools-accent-image {
-  --tool-accent: #32a99d;
-}
-.tools-accent-text {
-  --tool-accent: #d59a55;
-}
-.tools-accent-calculators {
-  --tool-accent: #5d94d5;
-}
-.tools-accent-generators {
-  --tool-accent: #c8799f;
-}
-.tools-accent-developer {
-  --tool-accent: #69a985;
-}
 .nav-link-discover {
   position: relative;
 }
@@ -3838,12 +3820,6 @@ a {
   --category-accent: #c77d86;
   --category-tint: #38262b;
 }
-.tools-accent-pdf {
-  --tool-accent: #873e48;
-}
-.dark .tools-accent-pdf {
-  --tool-accent: #c77d86;
-}
 .pdf-tools-page .tool-list-icon {
   background: var(--pdf-tint, #f7eaec);
   color: var(--pdf-accent, #873e48);
@@ -4820,6 +4796,12 @@ a {
 }
 .tools-accent-developer {
   --tool-accent: #176845;
+}
+.tools-accent-analysis {
+  --tool-accent: #3f6798;
+}
+.dark .tools-accent-analysis {
+  --tool-accent: #8fb5e5;
 }
 .dark .tools-accent-pdf {
   --tool-accent: #c77d86;
@@ -6398,6 +6380,63 @@ a {
 }
 .gt2-primary-link:hover {
   background: #e1c797;
+}
+.gt2-analysis-spotlight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 13px 15px;
+  border: 1px solid #c9a66b66;
+  color: #f3f0e8;
+  background: #c9a66b0d;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.gt2-analysis-spotlight:hover {
+  border-color: #c9a66b;
+  background: #c9a66b18;
+  transform: translateY(-2px);
+}
+.gt2-analysis-spotlight-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  color: #d2b47f;
+  border: 1px solid #626457;
+}
+.gt2-analysis-spotlight > span:nth-child(2) {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+.gt2-analysis-spotlight b {
+  font-size: 11px;
+}
+.gt2-analysis-spotlight small {
+  color: #aaa99f;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.gt2-analysis-spotlight > svg {
+  flex: 0 0 auto;
+  margin-left: 5px;
+  color: #c9a66b;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt2-analysis-spotlight {
+    transition: none;
+  }
+  .gt2-analysis-spotlight:hover {
+    transform: none;
+  }
 }
 .gt2-featured-list {
   border-top: 1px solid #4b4e45;

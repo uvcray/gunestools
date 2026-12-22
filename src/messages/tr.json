@@ -1,4 +1,8 @@
 {
+  "GlobalDrop": {
+    "title": "Dosyaları bu araca eklemek için bırak",
+    "description": "Dosyalar bu aracın biçim ve boyut sınırlarına göre kontrol edilir."
+  },
   "Navigation": {
     "home": "Ana sayfa",
     "allTools": "Araçlar",

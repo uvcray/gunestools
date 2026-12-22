@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ArrowLeftRight, Copy, Download } from "lucide-react";
 import { csvToJson, jsonToCsv } from "@/tools/csv-json-converter/logic";
 import { downloadText } from "@/lib/browser-files";
 import { validateFileSize } from "@/lib/file-validation";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 
 type Locale = "en" | "tr";
 type Direction = "csv" | "json";
@@ -26,6 +27,7 @@ const labels = {
     success: "Conversion completed.",
     error: "Could not parse this data. Check the format and try again.",
     fileError: "The file is empty or exceeds the 5 MB limit.",
+    fileTypeError: "Choose a file that matches the selected conversion format.",
     copyError: "Clipboard access is unavailable in this browser.",
     copied: "Copied to clipboard.",
     local: "Your data is converted locally in this browser.",
@@ -47,6 +49,7 @@ const labels = {
     success: "Dönüşüm tamamlandı.",
     error: "Veri çözümlenemedi. Biçimi kontrol edip tekrar dene.",
     fileError: "Dosya boş veya 5 MB sınırını aşıyor.",
+    fileTypeError: "Seçili dönüşüm biçimine uygun bir dosya seç.",
     copyError: "Bu tarayıcıda panoya erişilemiyor.",
     copied: "Panoya kopyalandı.",
     local: "Verilerin bu tarayıcıda yerel olarak dönüştürülür.",
@@ -94,23 +97,41 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
     }
   };
 
-  const loadFile = async (file?: File) => {
-    if (!file) return;
-    setError("");
-    setStatus("");
-    setOutput("");
-    if (!validateFileSize(file, MAX_FILE_BYTES).ok) {
-      setError(t.fileError);
-      return;
-    }
-    try {
-      const value = await file.text();
-      setInput(value);
-      setFileName(file.name);
-    } catch {
-      setError(t.error);
-    }
-  };
+  const loadFile = useCallback(
+    async (file?: File) => {
+      if (!file) return;
+      setError("");
+      setStatus("");
+      setOutput("");
+      if (!validateFileSize(file, MAX_FILE_BYTES).ok) {
+        setError(t.fileError);
+        return;
+      }
+      const matchesFormat = toJson
+        ? file.type === "text/csv" || /\.csv$/i.test(file.name)
+        : file.type === "application/json" || /\.json$/i.test(file.name);
+      if (!matchesFormat) {
+        setError(t.fileTypeError);
+        return;
+      }
+      try {
+        const value = await file.text();
+        setInput(value);
+        setFileName(file.name);
+      } catch {
+        setError(t.error);
+      }
+    },
+    [t, toJson],
+  );
+
+  const handleGlobalFiles = useCallback(
+    (files: File[]) => {
+      void loadFile(files[0]);
+    },
+    [loadFile],
+  );
+  useGlobalFileDrop(handleGlobalFiles);
 
   const copy = async () => {
     if (!output) return;
