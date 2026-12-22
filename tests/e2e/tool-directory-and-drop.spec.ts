@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import JSZip from "jszip";
 import { expect, test } from "@playwright/test";
 
-test(
-  "[core] all tools directory includes the analysis category and matching counts",
-  async ({ page }) => {
+test("[core] all tools directory includes the analysis category and matching counts", async ({
+  page,
+}) => {
     await page.goto("/tr/tools");
     await expect(page.locator(".tool-directory-count")).toContainText("39");
     await expect(page.locator(".tool-category-section")).toHaveCount(6);
