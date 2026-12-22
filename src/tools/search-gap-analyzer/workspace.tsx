@@ -70,8 +70,7 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
     }
   }
   function importRows(headers: string[], data: string[][]) {
-    const normalize = (value: string) =>
-      value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const normalize = (value: string) => value.trim().toLowerCase().replace(/[\s-]+/g, "_");
     const normalizedHeaders = headers.map(normalize);
     const column = (...names: string[]) =>
       normalizedHeaders.findIndex((header) => names.includes(header));
