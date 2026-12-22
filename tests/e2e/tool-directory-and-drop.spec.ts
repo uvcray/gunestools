@@ -6,11 +6,15 @@ test("[core] analysis category count", async ({ page }) => {
   await page.goto("/tr/tools");
   await expect(page.locator(".tool-directory-count")).toContainText("39");
   await expect(page.locator(".tool-category-section")).toHaveCount(6);
-  await expect(page.locator(".tools-accent-analysis .tool-directory-card")).toHaveCount(5);
+  await expect(
+    page.locator(".tools-accent-analysis .tool-directory-card"),
+  ).toHaveCount(5);
 
-  const accents = await page.locator(".tools-accent-pdf").evaluate((element) =>
-    getComputedStyle(element).getPropertyValue("--tool-accent").trim(),
-  );
+  const accents = await page
+    .locator(".tools-accent-pdf")
+    .evaluate((element) =>
+      getComputedStyle(element).getPropertyValue("--tool-accent").trim(),
+    );
   expect(accents).toBe("#c77d86");
 });
 
@@ -21,7 +25,11 @@ test("[developer] global drop reaches workspaces", async ({ page }) => {
         const transfer = new DataTransfer();
         transfer.items.add(new File([content], name, { type }));
         document.body.dispatchEvent(
-          new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: transfer }),
+          new DragEvent("drop", {
+            bubbles: true,
+            cancelable: true,
+            dataTransfer: transfer,
+          }),
         );
       },
       { name, type, content },
@@ -29,7 +37,10 @@ test("[developer] global drop reaches workspaces", async ({ page }) => {
   };
 
   await page.goto("/tr/developer/sha256-hash");
-  await expect(page.locator("html")).toHaveAttribute("data-global-drop-ready", "true");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-global-drop-ready",
+    "true",
+  );
   await dropFile("sample.txt", "text/plain", "drop test");
   await page.getByRole("button", { name: "İşle" }).click();
   await expect(page.locator(".result-text")).toHaveText(
@@ -46,7 +57,9 @@ test("[developer] global drop reaches workspaces", async ({ page }) => {
 
   await page.goto("/tr/tools/text-cleaner");
   await dropFile("sample.txt", "text/plain", "hello   world");
-  await expect(page.locator("textarea.tool-textarea")).toHaveValue("hello   world");
+  await expect(page.locator("textarea.tool-textarea")).toHaveValue(
+    "hello   world",
+  );
   await page.getByRole("button", { name: "Metni temizle" }).click();
   await expect(page.locator(".result-text")).toHaveText("hello world");
 });
@@ -80,7 +93,8 @@ test("[analysis] CVR imports XLSX", async ({ page }) => {
   await page.goto("/tr/analysis/cvr-drop-analysis");
   await page.locator(".analysis-data-import input").setInputFiles({
     name: "cvr.xlsx",
-    mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    mimeType:
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     buffer,
   });
   await expect(page.getByText("cvr.xlsx")).toBeVisible();
