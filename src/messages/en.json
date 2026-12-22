@@ -20,7 +20,7 @@
     "privacyBadge": "Privacy-first by design",
     "footer": "Useful tools for everyday work.",
     "comingSoon": "More improvements and utilities are in development.",
-    "availableTools": "35 tools available",
+    "availableTools": "37 tools available",
     "privacyMeta": "Privacy-first approach",
     "noSearchResults": "No matching tools found.",
     "principlePrivacy": "Privacy-first",
@@ -64,7 +64,7 @@
   "AllToolsPage": {
     "backHome": "Back to home",
     "title": "Explore all tools",
-    "description": "Browse all 36 available tools across six categories.",
+    "description": "Browse all 37 available tools across six categories.",
     "text": "Text tools",
     "calculators": "Calculators",
     "images": "Image tools",
