@@ -71,6 +71,9 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
   }
   function importRows(headers: string[], data: string[][]) {
     const normalize = (value: string) => value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const headerError = tr
+      ? "Gerekli sütunlar: search_term, searches, results, clicks."
+      : "Required columns: search_term, searches, results, clicks.";
     const normalizedHeaders = headers.map(normalize);
     const column = (...names: string[]) =>
       normalizedHeaders.findIndex((header) => names.includes(header));
@@ -82,11 +85,7 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
     };
     if (Object.values(indexes).some((index) => index < 0)) {
       setFindings(null);
-      setError(
-        tr
-          ? "Sütunlar search_term, searches, results ve clicks içermeli."
-          : "Columns must include search_term, searches, results and clicks.",
-      );
+      setError(headerError);
       return;
     }
     const imported = data
