@@ -55,11 +55,15 @@ function tokenSimilarity(left: string, right: string) {
 }
 
 export function parseSearchGapRows(source: string): SearchGapInput[] {
-  const rows = source.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const rows = source
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
   if (!rows.length) throw new Error("At least one search row is required");
   return rows.map((row, index) => {
     const parts = row.includes("\t") ? row.split("\t") : row.split("|");
-    if (parts.length !== 4) throw new Error(`Row ${index + 1} must contain term, searches, results, and clicks`);
+    if (parts.length !== 4)
+      throw new Error(`Row ${index + 1} must contain term, searches, results, and clicks`);
     const [term, rawSearches, rawResults, rawClicks] = parts.map((part) => part.trim());
     const searches = Number(rawSearches);
     const results = Number(rawResults);
@@ -74,24 +78,48 @@ export function parseSearchGapRows(source: string): SearchGapInput[] {
   });
 }
 
-export function analyzeSearchGaps(rows: SearchGapInput[], catalog: string[] = []): SearchGapFinding[] {
+export function analyzeSearchGaps(
+  rows: SearchGapInput[],
+  catalog: string[] = [],
+): SearchGapFinding[] {
   if (!Array.isArray(rows) || !rows.length) throw new Error("At least one search row is required");
-  const normalizedCatalog = catalog.map((item) => ({ label: item.trim(), normalized: normalizeSearchTerm(item) })).filter((item) => item.label && item.normalized);
+  const normalizedCatalog = catalog
+    .map((item) => ({ label: item.trim(), normalized: normalizeSearchTerm(item) }))
+    .filter((item) => item.label && item.normalized);
   return rows.map((row) => {
-    if (!row.term.trim() || ![row.searches, row.results, row.clicks].every(Number.isSafeInteger) ||
-      row.searches < 0 || row.results < 0 || row.clicks < 0 || row.clicks > row.searches) {
+    if (
+      !row.term.trim() ||
+      ![row.searches, row.results, row.clicks].every(Number.isSafeInteger) ||
+      row.searches < 0 ||
+      row.results < 0 ||
+      row.clicks < 0 ||
+      row.clicks > row.searches
+    ) {
       throw new Error("Search metrics are invalid");
     }
     const normalized = normalizeSearchTerm(row.term);
     const ranked = normalizedCatalog
-      .map((item) => ({ ...item, similarity: editSimilarity(normalized, item.normalized), tokens: tokenSimilarity(normalized, item.normalized) }))
+      .map((item) => ({
+        ...item,
+        similarity: editSimilarity(normalized, item.normalized),
+        tokens: tokenSimilarity(normalized, item.normalized),
+      }))
       .sort((a, b) => b.similarity - a.similarity || b.tokens - a.tokens);
     const best = ranked[0];
     let classification: SearchGapClass | null = null;
     if (row.results > 0 && row.clicks === 0) classification = "no-click";
-    else if (normalizedCatalog.length && best && best.similarity >= 0.55 && best.similarity < 1) classification = "possible-typo";
-    else if (normalizedCatalog.length && row.results === 0 && best && best.tokens > 0 && best.similarity < 0.55) classification = "synonym-gap";
-    else if (normalizedCatalog.length && row.results === 0 && (!best || best.similarity < 0.25)) classification = "not-in-catalog";
+    else if (normalizedCatalog.length && best && best.similarity >= 0.55 && best.similarity < 1)
+      classification = "possible-typo";
+    else if (
+      normalizedCatalog.length &&
+      row.results === 0 &&
+      best &&
+      best.tokens > 0 &&
+      best.similarity < 0.55
+    )
+      classification = "synonym-gap";
+    else if (normalizedCatalog.length && row.results === 0 && (!best || best.similarity < 0.25))
+      classification = "not-in-catalog";
     return {
       term: row.term,
       searches: row.searches,

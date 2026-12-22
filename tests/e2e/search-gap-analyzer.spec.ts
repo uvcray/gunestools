@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 
-test("Search Gap Analyzer flags no-click results and keeps catalog matches user-confirmed", async ({ page }) => {
+test("Search Gap Analyzer flags no-click results and keeps catalog matches user-confirmed", async ({
+  page,
+}) => {
   await page.goto("/tr/analysis/search-gap-analyzer");
   await expect(page.getByRole("heading", { name: "Arama Boşluğu Analizcisi" })).toBeVisible();
   await page.getByRole("button", { name: "Analiz et" }).click();

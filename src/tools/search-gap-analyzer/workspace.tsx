@@ -5,7 +5,9 @@ import { analyzeSearchGaps, parseSearchGapRows, type SearchGapFinding } from "./
 
 export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) {
   const tr = locale === "tr";
-  const [rows, setRows] = useState("kirmizi elbise | 24 | 0 | 0\nspor ayakabi | 18 | 0 | 0\nmasa lambası | 12 | 7 | 0");
+  const [rows, setRows] = useState(
+    "kirmizi elbise | 24 | 0 | 0\nspor ayakabi | 18 | 0 | 0\nmasa lambası | 12 | 7 | 0",
+  );
   const [catalog, setCatalog] = useState("Kırmızı elbise\nSpor ayakkabı\nMasa lambası");
   const [findings, setFindings] = useState<SearchGapFinding[] | null>(null);
   const [error, setError] = useState("");
@@ -45,11 +47,19 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
         local: "Data is processed in this browser only and is not stored.",
         invalid: "Check the inputs. Counts must be zero or positive whole numbers.",
       };
-  const names = { "possible-typo": labels.typo, "synonym-gap": labels.synonym, "not-in-catalog": labels.missing, "no-click": labels.noClick };
+  const names = {
+    "possible-typo": labels.typo,
+    "synonym-gap": labels.synonym,
+    "not-in-catalog": labels.missing,
+    "no-click": labels.noClick,
+  };
   function run() {
     try {
       const parsed = parseSearchGapRows(rows);
-      const items = catalog.split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
+      const items = catalog
+        .split(/\r?\n/)
+        .map((item) => item.trim())
+        .filter(Boolean);
       setFindings(analyzeSearchGaps(parsed, items));
       setConfirmed([]);
       setError("");
@@ -71,7 +81,9 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
           <span>{labels.catalog}</span>
           <textarea rows={5} value={catalog} onChange={(event) => setCatalog(event.target.value)} />
         </label>
-        <button type="button" className="workspace-button" onClick={run}>{labels.analyze}</button>
+        <button type="button" className="workspace-button" onClick={run}>
+          {labels.analyze}
+        </button>
         {error ? <p role="alert">{error}</p> : null}
       </section>
       {findings ? (
@@ -84,17 +96,25 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
                 <p>{finding.classification ? names[finding.classification] : labels.none}</p>
                 {finding.suggestedMatch ? (
                   <div>
-                    <p>{labels.suggestion}: {finding.suggestedMatch}</p>
+                    <p>
+                      {labels.suggestion}: {finding.suggestedMatch}
+                    </p>
                     <button
                       type="button"
                       className="workspace-button"
-                      onClick={() => setConfirmed((current) => current.includes(finding.term) ? current : [...current, finding.term])}
+                      onClick={() =>
+                        setConfirmed((current) =>
+                          current.includes(finding.term) ? current : [...current, finding.term],
+                        )
+                      }
                     >
                       {confirmed.includes(finding.term) ? labels.confirmed : labels.confirm}
                     </button>
                   </div>
                 ) : null}
-                <small>{finding.searches} · {finding.results} · {finding.clicks}</small>
+                <small>
+                  {finding.searches} · {finding.results} · {finding.clicks}
+                </small>
               </article>
             ))}
           </div>
