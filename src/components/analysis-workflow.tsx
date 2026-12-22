@@ -36,25 +36,21 @@ function parseInWorker(source: string): Promise<ParsedData> {
   });
 }
 
-export function AnalysisWorkflow({
-  locale,
-  fields,
-}: {
-  locale: "tr" | "en";
-  fields?: Field[];
-}) {
+export function AnalysisWorkflow({ locale, fields }: { locale: "tr" | "en"; fields?: Field[] }) {
   const tr = locale === "tr";
-  const fieldDefinitions = fields ?? (tr
-    ? [
-        { key: "segment", label: "Segment", required: true },
-        { key: "sessions", label: "Oturum", required: true },
-        { key: "orders", label: "Sipariş", required: true },
-      ]
-    : [
-        { key: "segment", label: "Segment", required: true },
-        { key: "sessions", label: "Sessions", required: true },
-        { key: "orders", label: "Orders", required: true },
-      ]);
+  const fieldDefinitions =
+    fields ??
+    (tr
+      ? [
+          { key: "segment", label: "Segment", required: true },
+          { key: "sessions", label: "Oturum", required: true },
+          { key: "orders", label: "Sipariş", required: true },
+        ]
+      : [
+          { key: "segment", label: "Segment", required: true },
+          { key: "sessions", label: "Sessions", required: true },
+          { key: "orders", label: "Orders", required: true },
+        ]);
   const [data, setData] = useState<ParsedData | null>(null);
   const [mapping, setMapping] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
@@ -127,7 +123,8 @@ export function AnalysisWorkflow({
   const activeFields = fieldDefinitions.filter((field) => mapping[field.key]);
   const mapped = activeFields.length;
   const complete =
-    fieldDefinitions.filter((field) => field.required).every((field) => mapping[field.key]) && mapped > 0;
+    fieldDefinitions.filter((field) => field.required).every((field) => mapping[field.key]) &&
+    mapped > 0;
   const mappedRows =
     data && complete
       ? data.rows
