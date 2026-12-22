@@ -35,6 +35,7 @@ import { RegexTesterMeta } from "./regex-tester/meta.ts";
 import { CvrDropAnalysisMeta } from "./cvr-drop-analysis/meta.ts";
 import { AbTestJudgeMeta } from "./ab-test-judge/meta.ts";
 import { ProfitabilityAnalysisMeta } from "./profitability-analysis/meta.ts";
+import { SearchGapAnalyzerMeta } from "./search-gap-analyzer/meta.ts";
 
 export const pdfTools = [
   PdfMergerMeta,
@@ -89,4 +90,5 @@ export const analysisTools = [
   CvrDropAnalysisMeta,
   AbTestJudgeMeta,
   ProfitabilityAnalysisMeta,
+  SearchGapAnalyzerMeta,
 ] as const;
