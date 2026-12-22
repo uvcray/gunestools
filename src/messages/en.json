@@ -20,7 +20,7 @@
     "privacyBadge": "Privacy-first by design",
     "footer": "Useful tools for everyday work.",
     "comingSoon": "More improvements and utilities are in development.",
-    "availableTools": "34 tools available",
+    "availableTools": "35 tools available",
     "privacyMeta": "Privacy-first approach",
     "noSearchResults": "No matching tools found.",
     "principlePrivacy": "Privacy-first",
@@ -64,7 +64,7 @@
   "AllToolsPage": {
     "backHome": "Back to home",
     "title": "Explore all tools",
-    "description": "Browse all 34 available tools across five categories.",
+    "description": "Browse all 35 available tools across six categories.",
     "text": "Text tools",
     "calculators": "Calculators",
     "images": "Image tools",
@@ -401,11 +401,13 @@
   "AnalysisPage": {
     "backHome": "Back to home",
     "category": "ANALYSIS",
-    "title": "Analysis workspace",
-    "description": "Import CSV data, map columns and export the prepared dataset.",
+    "title": "Analysis tools",
+    "description": "Browser-based analysis tools for working with your data.",
     "emptyTitle": "Analysis tools are in development",
     "emptyDescription": "Available analysis tools will appear here when they are ready. Unreleased tools are not shown in the menu.",
     "workflowTitle": "Shared analysis workflow",
-    "workflowDescription": "Start with sample data or a CSV, map columns, review the preview and export your data."
+    "workflowDescription": "Start with sample data or a CSV, map columns, review the preview and export your data.",
+    "back": "Back to analysis tools",
+    "localBadge": "Your data is processed locally in your browser"
   }
 }

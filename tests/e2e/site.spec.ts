@@ -840,20 +840,14 @@ test("[mobile] core workspaces have no horizontal overflow at phone width", asyn
   }
 });
 
-test("[core] analysis workflow loads sample data, maps columns and exports CSV", async ({
-  page,
-}) => {
+test("[core] CVR analyzer decomposes change into mix and performance effects", async ({ page }) => {
   await page.goto("/tr/analysis");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByText("Analiz araçları hazırlanıyor")).toBeVisible();
-  await expect(page.locator(".text-tool-card")).toHaveCount(0);
-  await expect(page.locator(".site-header").getByRole("link", { name: "Analiz" })).toBeVisible();
-
-  await page.getByRole("button", { name: "Örnek veriyi yükle" }).click();
+  await expect(page.getByRole("link", { name: /CVR Düşüş Analizcisi/ })).toBeVisible();
+  await page.getByRole("link", { name: /CVR Düşüş Analizcisi/ }).click();
+  await expect(page.getByRole("heading", { name: "Toplam CVR" })).toBeVisible();
+  await expect(page.getByText("Karma etkisi").last()).toBeVisible();
+  await expect(page.getByText("Performans etkisi").last()).toBeVisible();
+  await page.getByRole("button", { name: "CVR değişimini ayrıştır" }).click();
   await expect(page.getByRole("table")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Eşlenen veriyi CSV olarak indir" })).toBeEnabled();
-  const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Eşlenen veriyi CSV olarak indir" }).click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("analysis-data.csv");
 });

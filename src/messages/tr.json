@@ -20,7 +20,7 @@
     "privacyBadge": "Tasarımın merkezinde gizlilik",
     "footer": "Günlük işler için kullanışlı araçlar.",
     "comingSoon": "Yeni iyileştirmeler ve araçlar geliştirilmeye devam ediyor.",
-    "availableTools": "34 araç mevcut",
+    "availableTools": "35 araç mevcut",
     "privacyMeta": "Gizlilik odaklı yaklaşım",
     "noSearchResults": "Eşleşen araç bulunamadı.",
     "principlePrivacy": "Gizlilik öncelikli",
@@ -64,7 +64,7 @@
   "AllToolsPage": {
     "backHome": "Ana sayfaya dön",
     "title": "Tüm araçları keşfet",
-    "description": "Beş kategorideki 34 kullanıma hazır araca göz at.",
+    "description": "Altı kategorideki 35 kullanıma hazır araca göz at.",
     "text": "Metin araçları",
     "calculators": "Hesap makineleri",
     "images": "Görsel araçları",
@@ -401,11 +401,13 @@
   "AnalysisPage": {
     "backHome": "Ana sayfaya dön",
     "category": "ANALİZ",
-    "title": "Analiz çalışma alanı",
-    "description": "CSV verilerini içe aktar, sütunları eşleştir ve düzenlenmiş veriyi dışa aktar.",
+    "title": "Analiz araçları",
+    "description": "Verilerinle çalışmak için tarayıcı tabanlı analiz araçları.",
     "emptyTitle": "Analiz araçları hazırlanıyor",
     "emptyDescription": "Analiz araçları hazır olduğunda burada görünecek. Henüz kullanıma açılmamış araçlar menüde gösterilmez.",
     "workflowTitle": "Ortak analiz akışı",
-    "workflowDescription": "Örnek veri veya CSV ile başla; sütunları eşleştir, önizlemeyi kontrol et ve veriyi dışa aktar."
+    "workflowDescription": "Örnek veri veya CSV ile başla; sütunları eşleştir, önizlemeyi kontrol et ve veriyi dışa aktar.",
+    "back": "Analiz araçlarına dön",
+    "localBadge": "Verilerin tarayıcında yerel olarak işlenir"
   }
 }
