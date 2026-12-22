@@ -38,7 +38,7 @@ function parseInWorker(source: string): Promise<ParsedData> {
 
 export function AnalysisWorkflow({
   locale,
-  fields = defaultFields,
+  fields,
 }: {
   locale: "tr" | "en";
   fields?: Field[];
