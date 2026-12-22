@@ -192,6 +192,15 @@ export const toolCategories = [
     labelKey: "developer",
     icon: "developer",
   },
+  {
+    id: "analysis",
+    routePrefix: "analysis",
+    namespace: "AnalysisPage",
+    titleKey: "title",
+    descriptionKey: "description",
+    labelKey: "analysis",
+    icon: "analysis",
+  },
 ] as const;
 
 export type ToolCategoryId = (typeof toolCategories)[number]["id"];
