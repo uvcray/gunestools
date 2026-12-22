@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "./analysis-workflow.module.css";
 import { Download, FileUp, Sparkles } from "lucide-react";
 import { exportAnalysisRows } from "@/tools/analysis/logic";
 import { downloadText } from "@/lib/browser-files";
@@ -166,7 +167,7 @@ export function AnalysisWorkflow({
             <span className="workspace-label">{labels.mapping}</span>
             <span className="tool-hint">{mapped}/{fields.length}</span>
           </div>
-          <div className="analysis-field-grid">
+          <div className={styles.fieldGrid}>
             {fields.map((field) => (
               <label className="calc-field" key={field.key}>
                 <span>{field.label}{field.required ? " *" : ""}</span>
@@ -185,8 +186,8 @@ export function AnalysisWorkflow({
             <span className="tool-hint">{data.rows.length} {labels.rows}</span>
           </div>
           {complete ? (
-            <div className="analysis-table-wrap">
-              <table className="analysis-preview-table">
+            <div className={styles.tableWrap}>
+              <table className={styles.previewTable}>
                 <thead><tr>{fields.map((field) => <th key={field.key}>{field.label}</th>)}</tr></thead>
                 <tbody>{mappedRows.map((row, index) => <tr key={index}>{row.map((value, cell) => <td key={cell}>{value || "—"}</td>)}</tr>)}</tbody>
               </table>
@@ -194,7 +195,7 @@ export function AnalysisWorkflow({
           ) : (
             <p className="tool-hint">{tr ? "Devam etmek için gerekli sütunları eşleştir." : "Map the required columns to continue."}</p>
           )}
-          <div className="analysis-advice">
+          <div className={styles.advice}>
             <strong>{labels.advice}</strong>
             <p>{labels.adviceText}</p>
           </div>
