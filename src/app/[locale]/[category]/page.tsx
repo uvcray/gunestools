@@ -66,7 +66,7 @@ export default async function ToolCategoryPage({
         <p>{t(category.descriptionKey)}</p>
       </div>
       {category.id === "analysis" && tools.length === 0 ? (
-        <div className="workspace-card gen-workspace" role="status">
+        <div className="workspace-card gen-workspace">
           <div className="tool-list-icon"><Icon size={19} /></div>
           <h2>{t("emptyTitle")}</h2>
           <p>{t("emptyDescription")}</p>
