@@ -11,7 +11,7 @@ A privacy-first collection of useful tools that process user inputs locally in t
 
 ## Current target tool inventory
 
-The revised catalog contains **34 tools across five categories**.
+The revised catalog contains **34 published tools across five tool categories**, plus the separate **Analysis** workspace for the upcoming analysis suite.
 
 | Category | Count | Tools |
 |---|---:|---|
@@ -20,8 +20,9 @@ The revised catalog contains **34 tools across five categories**.
 | Text | 4 | Word Counter, Case Converter, Text Diff, Text Cleaner |
 | Calculators | 7 | Financial Calculators, Date Difference, Compound Interest, Unit Converter, Age, Loan, Business Days |
 | Developer Tools | 10 | JSON Formatter, Base64 Encoder/Decoder, CSV ⇄ JSON, QR Code Tools, Password Generator, UUID Generator, SHA-256 Hash, JWT Decoder, Timestamp Converter, Regex Tester |
+| Analysis | 0 published | Analysis workspace foundation; individual tools appear only when ready |
 
-`src/tools/catalog.ts` is the source of truth for tool slugs, titles and descriptions; `src/tools/registry.ts` connects metadata to lazy workspace loaders.
+`src/tools/catalog.ts` is the source of truth for published tool slugs, titles and descriptions; `src/tools/registry.ts` connects metadata to lazy workspace loaders and category routes. Analysis tools are added only after they are ready for use.
 
 ## Architecture and technology
 

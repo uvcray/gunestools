@@ -839,3 +839,14 @@ test("[mobile] core workspaces have no horizontal overflow at phone width", asyn
     expect(dimensions.content, route).toBeLessThanOrEqual(dimensions.viewport + 1);
   }
 });
+
+
+test("[analysis] category route is available in Turkish and English without listing unfinished tools", async ({ page }) => {
+  for (const locale of ["tr", "en"]) {
+    await page.goto("/" + locale + "/analysis");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByText(locale === "tr" ? "Analiz araçları hazırlanıyor" : "Analysis tools are in development")).toBeVisible();
+    await expect(page.locator(".text-tool-card")).toHaveCount(0);
+    await expect(page.locator(".site-header").getByRole("link", { name: locale === "tr" ? "Analiz" : "Analysis" })).toBeVisible();
+  }
+});
