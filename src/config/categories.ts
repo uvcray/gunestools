@@ -1,4 +1,11 @@
-import { FileText, Image as ImageIcon, Calculator, Code2, BarChart3, type LucideIcon } from "lucide-react";
+import {
+  FileText,
+  Image as ImageIcon,
+  Calculator,
+  Code2,
+  BarChart3,
+  type LucideIcon,
+} from "lucide-react";
 import { getToolsByCategory, toolCategories, type ToolCategoryId } from "@/tools/registry";
 
 export type Category = {
