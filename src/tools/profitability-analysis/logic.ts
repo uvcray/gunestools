@@ -20,7 +20,8 @@ export type BreakEvenInput = {
 };
 
 function finiteNonNegative(value: number, name: string) {
-  if (!Number.isFinite(value) || value < 0) throw new Error(`${name} must be a finite non-negative number`);
+  if (!Number.isFinite(value) || value < 0)
+    throw new Error(`${name} must be a finite non-negative number`);
 }
 
 function rate(value: number, name: string) {
@@ -29,47 +30,16 @@ function rate(value: number, name: string) {
 }
 
 export function calculateProfitability(input: ProfitabilityInput) {
-  for (const key of ["grossRevenue", "productCost", "adSpend", "sessions", "orders", "canceledOrders", "returnedOrders", "canceledAndReturnedOrders"] as const) {
+  for (const key of [
+    "grossRevenue",
+    "productCost",
+    "adSpend",
+    "sessions",
+    "orders",
+    "canceledOrders",
+    "returnedOrders",
+    "canceledAndReturnedOrders",
+  ] as const) {
     finiteNonNegative(input[key], key);
   }
-  for (const key of ["vatRate", "commissionRate", "discountRate", "paymentRate"] as const) rate(input[key], key);
-  if (!Number.isInteger(input.sessions) || !Number.isInteger(input.orders) || !Number.isInteger(input.canceledOrders) || !Number.isInteger(input.returnedOrders) || !Number.isInteger(input.canceledAndReturnedOrders)) {
-    throw new Error("Order and session counts must be whole numbers");
-  }
-  if (input.sessions <= 0 || input.orders > input.sessions) throw new Error("Sessions must be positive and orders cannot exceed sessions");
-  if (input.canceledOrders > input.orders || input.returnedOrders > input.orders || input.canceledAndReturnedOrders > Math.min(input.canceledOrders, input.returnedOrders)) {
-    throw new Error("Cancellation, return, and overlap counts are inconsistent");
-  }
-  if (input.discountRate >= 1 || input.vatRate >= 1) throw new Error("VAT and discount rates must be below 100%");
-  const discountAmount = input.grossRevenue * input.discountRate;
-  const collectedGrossRevenue = input.grossRevenue - discountAmount;
-  const revenueExVat = collectedGrossRevenue / (1 + input.vatRate);
-  const commissionCost = collectedGrossRevenue * input.commissionRate;
-  const paymentCost = collectedGrossRevenue * input.paymentRate;
-  const contributionBeforeAds = revenueExVat - input.productCost - commissionCost - paymentCost;
-  const poas = input.adSpend === 0 ? null : contributionBeforeAds / input.adSpend;
-  const netOrders = input.orders - input.canceledOrders - input.returnedOrders + input.canceledAndReturnedOrders;
-  return {
-    discountAmount,
-    collectedGrossRevenue,
-    revenueExVat,
-    commissionCost,
-    paymentCost,
-    contributionBeforeAds,
-    poas,
-    breakEvenPoas: 1,
-    netOrders,
-    netCvr: netOrders / input.sessions,
-  };
-}
-
-export function calculateBreakEvenCvr(input: BreakEvenInput) {
-  rate(input.previousCvr, "previousCvr");
-  finiteNonNegative(input.previousUnitContribution, "previousUnitContribution");
-  if (!Number.isFinite(input.newUnitContribution)) throw new Error("newUnitContribution must be finite");
-  if (input.newUnitContribution <= 0) return { reachable: false as const, requiredCvr: null };
-  return {
-    reachable: true as const,
-    requiredCvr: (input.previousCvr * input.previousUnitContribution) / input.newUnitContribution,
-  };
-}
+  for (const key of ["vatRate", "commissionRat¨¹ÁÉ•Ù¥½ÕÍÙÈ°€‰ÁÉ•Ù¥½ÕÍÙÈˆ¤ì(€™¥¹¥Ñ•9½¹9•…Ñ¥Ù”¡¥¹ÁÕÐ¹ÁÉ•Ù¥½ÕÍU¹¥Ñ½¹ÑÉ¥‰ÕÑ¥½¸°€‰ÁÉ•Ù¥½ÕÍU¹¥Ñ½¹ÑÉ¥‰ÕÑ¥½¸ˆ¤ì(€¥˜€ …9Õµ‰•È¹¥Í¥¹¥Ñ”¡¥¹ÁÕÐ¹¹•ÝU¹¥Ñ½¹ÑÉ¥‰ÕÑ¥½¸¤¤(€€€Ñ¡É½Ü¹•ÜÉÉ½È ‰¹•ÝU¹¥Ñ½¹ÑÉ¥‰ÕÑ¥½¸µÕÍÐ‰”™¥¹¥Ñ”ˆ¤ì(€¥˜€¡¥¹ÁÕÐ¹¹•ÝU¹¥Ñ½¹ÑÉ¥‰ÕÑ¥½¸€ðô€À¤É•ÑÕÉ¸ìÉ•…¡…‰±”è™…±Í”…Ì½¹ÍÐ°É•ÅÕ¥É•‘ÙÈè¹Õ±°ôì(€É•ÑÕÉ¸ì(€€€É•…¡…‰±”èÑÉÕ”…Ì½¹ÍÐ°(€€€É•ÅÕ¥É•‘ÙÈè€¡¥¹ÁÕÐ¹ÁÉ•Ù¥½ÕÍÙÈ€¨¥¹ÁÕÐ¹ÁÉ•Ù¥½ÕÍU¹¥Ñ½¹ÑÉ¥‰ÕÑ¥½¸¤€¼¥¹ÁÕÐ¹¹•ÝU¹¥Ñ½¹ÑÉ¥‰ÕÑ¥½¸°(€ôì)ô(
