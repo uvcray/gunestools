@@ -15,6 +15,7 @@ test("the registry contains the approved 34-tool category mix", () => {
       ["text", 4],
       ["calculators", 7],
       ["developer", 10],
+      ["analysis", 0],
     ],
   );
 });
