@@ -70,6 +70,13 @@ export function SiteHeader() {
           >
             {t("allTools")}
           </Link>
+          <Link
+            href="/analysis"
+            className={`${styles.navigationLink} nav-link nav-link-analysis${pathname.startsWith("/analysis") ? " active" : ""}`}
+            aria-current={pathname.startsWith("/analysis") ? "page" : undefined}
+          >
+            {t("analysis")}
+          </Link>
         </nav>
         <div className={`${styles.actions} header-actions`}>
           <details

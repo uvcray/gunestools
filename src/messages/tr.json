@@ -1,7 +1,8 @@
 {
   "Navigation": {
     "home": "Ana sayfa",
-    "allTools": "Araçlar"
+    "allTools": "Araçlar",
+    "analysis": "Analiz"
   },
   "Home": {
     "eyebrow": "İşlerini daha kolay tamamla",
@@ -41,7 +42,8 @@
     "image": "Görsel Araçları",
     "text": "Metin Araçları",
     "calculators": "Hesap Makineleri",
-    "developer": "Geliştirici Araçları"
+    "developer": "Geliştirici Araçları",
+    "analysis": "Analiz"
   },
   "ToolPage": {
     "back": "Metin araçlarına dön",
@@ -71,7 +73,8 @@
     "search": "Araçları adına veya işlevine göre ara…",
     "all": "Tümü",
     "empty": "Aramanla eşleşen araç bulunamadı.",
-    "results": "araç bulundu"
+    "results": "araç bulundu",
+    "analysis": "Analiz araçları"
   },
   "ImagePage": {
     "back": "Görsel araçlarına dön",
@@ -394,5 +397,15 @@
   "QrToolsWorkspace": {
     "generate": "Oluştur",
     "scan": "Oku"
+  },
+  "AnalysisPage": {
+    "backHome": "Ana sayfaya dön",
+    "category": "ANALİZ",
+    "title": "Analiz çalışma alanı",
+    "description": "CSV verilerini içe aktar, sütunları eşleştir ve analiz sonuçlarını dışa aktar.",
+    "emptyTitle": "Analiz araçları hazırlanıyor",
+    "emptyDescription": "Analiz araçları hazır olduğunda burada görünecek. Henüz kullanıma açılmamış araçlar menüde gösterilmez.",
+    "workflowTitle": "Ortak analiz akışı",
+    "workflowDescription": "Örnek veri veya CSV ile başla; sütunları eşleştir, sonuçları incele ve çıktını dışa aktar."
   }
 }
