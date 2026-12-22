@@ -11,12 +11,6 @@ type Field = { key: string; label: string; required?: boolean };
 
 const sampleCsv = "channel,sessions,orders\nOrganic,1200,84\nPaid Search,860,51\nEmail,420,39";
 
-const defaultFields: Field[] = [
-  { key: "segment", label: "Segment", required: true },
-  { key: "sessions", label: "Sessions", required: true },
-  { key: "orders", label: "Orders", required: true },
-];
-
 type WorkerResponse =
   | { id: number; ok: true; headers: string[]; rows: string[][] }
   | { id: number; ok: false; error: "invalid-csv" };
@@ -50,6 +44,17 @@ export function AnalysisWorkflow({
   fields?: Field[];
 }) {
   const tr = locale === "tr";
+  const fieldDefinitions = fields ?? (tr
+    ? [
+        { key: "segment", label: "Segment", required: true },
+        { key: "sessions", label: "Oturum", required: true },
+        { key: "orders", label: "Sipariş", required: true },
+      ]
+    : [
+        { key: "segment", label: "Segment", required: true },
+        { key: "sessions", label: "Sessions", required: true },
+        { key: "orders", label: "Orders", required: true },
+      ]);
   const [data, setData] = useState<ParsedData | null>(null);
   const [mapping, setMapping] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
@@ -66,7 +71,7 @@ export function AnalysisWorkflow({
         rows: "satır",
         advice: "Ne yapmalı?",
         adviceText:
-          "Analize geçmeden önce her alanın doğru sütunla eşleştiğini ve sayısal sütunlarda eksik ya da geçersiz değer bulunmadığını kontrol et.",
+          "Dışa aktarmadan önce her alanın doğru sütunla eşleştiğini ve sayısal sütunlarda eksik ya da geçersiz değer bulunmadığını kontrol et.",
         export: "Eşlenen veriyi CSV olarak indir",
         local: "Veriler tarayıcında işlenir. Dosyalar sunucuya gönderilmez.",
         invalid: "CSV okunamadı. Başlık satırını, biçimi ve dosya boyutunu kontrol et.",
@@ -81,7 +86,7 @@ export function AnalysisWorkflow({
         rows: "rows",
         advice: "What should you do?",
         adviceText:
-          "Before running an analysis, verify that each field maps to the correct column and that numeric columns contain no missing or invalid values.",
+          "Before exporting, verify that each field maps to the correct column and that numeric columns contain no missing or invalid values.",
         export: "Export mapped data as CSV",
         local: "Data is processed in your browser. Files are not sent to a server.",
         invalid: "Could not read this CSV. Check the header row, format and file size.",
@@ -97,7 +102,7 @@ export function AnalysisWorkflow({
       setSourceName(name);
       setMapping(
         Object.fromEntries(
-          fields.map((field) => {
+          fieldDefinitions.map((field) => {
             const aliases: Record<string, string[]> = {
               segment: ["segment", "channel", "device", "destination"],
               sessions: ["sessions", "visits", "traffic"],
@@ -119,10 +124,10 @@ export function AnalysisWorkflow({
     }
   };
 
-  const activeFields = fields.filter((field) => mapping[field.key]);
+  const activeFields = fieldDefinitions.filter((field) => mapping[field.key]);
   const mapped = activeFields.length;
   const complete =
-    fields.filter((field) => field.required).every((field) => mapping[field.key]) && mapped > 0;
+    fieldDefinitions.filter((field) => field.required).every((field) => mapping[field.key]) && mapped > 0;
   const mappedRows =
     data && complete
       ? data.rows
@@ -140,7 +145,7 @@ export function AnalysisWorkflow({
 
   return (
     <section
-      className="workspace-card gen-workspace"
+      className={styles.workflow}
       aria-label={tr ? "Analiz veri akışı" : "Analysis data workflow"}
     >
       <div className="workspace-heading">
@@ -186,11 +191,11 @@ export function AnalysisWorkflow({
           <div className="workspace-heading">
             <span className="workspace-label">{labels.mapping}</span>
             <span className="tool-hint">
-              {mapped}/{fields.length}
+              {mapped}/{fieldDefinitions.length}
             </span>
           </div>
           <div className={styles.fieldGrid}>
-            {fields.map((field) => (
+            {fieldDefinitions.map((field) => (
               <label className="calc-field" key={field.key}>
                 <span>
                   {field.label}
