@@ -12,6 +12,14 @@ type Props = {
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_XML_CHARACTERS = 10 * 1024 * 1024;
+const ACCEPTED_TYPES = [
+  ".csv",
+  ".tsv",
+  ".xlsx",
+  "text/csv",
+  "text/tab-separated-values",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+].join(",");
 
 function columnIndex(reference: string) {
   const letters = reference.match(/^[A-Z]+/i)?.[0]?.toUpperCase() ?? "";
@@ -125,11 +133,11 @@ export function AnalysisDataImport({ locale, onLoad }: Props) {
             ? "Dosya okunuyor…"
             : "Reading file…"
           : tr
-            ? "CSV / Excel dosyası içe aktar"
-            : "Import CSV / Excel"}
+            ? "CSV / XLSX dosyası içe aktar"
+            : "Import CSV / XLSX"}
         <input
           type="file"
-          accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          accept={ACCEPTED_TYPES}
           disabled={busy}
           onChange={(event) => {
             void load(event.target.files?.[0]);
