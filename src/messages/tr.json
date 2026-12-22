@@ -402,10 +402,10 @@
     "backHome": "Ana sayfaya dön",
     "category": "ANALİZ",
     "title": "Analiz çalışma alanı",
-    "description": "CSV verilerini içe aktar, sütunları eşleştir ve analiz sonuçlarını dışa aktar.",
+    "description": "CSV verilerini içe aktar, sütunları eşleştir ve düzenlenmiş veriyi dışa aktar.",
     "emptyTitle": "Analiz araçları hazırlanıyor",
     "emptyDescription": "Analiz araçları hazır olduğunda burada görünecek. Henüz kullanıma açılmamış araçlar menüde gösterilmez.",
     "workflowTitle": "Ortak analiz akışı",
-    "workflowDescription": "Örnek veri veya CSV ile başla; sütunları eşleştir, sonuçları incele ve çıktını dışa aktar."
+    "workflowDescription": "Örnek veri veya CSV ile başla; sütunları eşleştir, önizlemeyi kontrol et ve veriyi dışa aktar."
   }
 }
