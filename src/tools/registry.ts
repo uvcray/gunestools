@@ -155,6 +155,11 @@ const analysisWorkspaces = {
       (module) => module.SearchGapAnalyzerWorkspace,
     ),
   ),
+  "dark-pattern-auditor": lazyWorkspace(() =>
+    import("@/tools/dark-pattern-auditor/workspace").then(
+      (module) => module.DarkPatternAuditorWorkspace,
+    ),
+  ),
 } satisfies Record<(typeof analysisTools)[number]["slug"], ToolWorkspace>;
 
 const textWorkspaces = {
