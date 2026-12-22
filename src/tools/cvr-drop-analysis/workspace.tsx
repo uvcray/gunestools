@@ -49,8 +49,10 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         mix: "Karma etkisi",
         performance: "Performans etkisi",
         detail: "Segment katkıları",
-        error: "Benzersiz segment adı, sıfırdan büyük oturum ve oturumu aşmayan sipariş gir.",
-        local: "Hesaplamalar tarayıcında yapılır. Veriler sunucuya gönderilmez.",
+        error:
+          "Benzersiz segment adı, sıfırdan büyük oturum ve oturumu aşmayan sipariş gir.",
+        local:
+          "Hesaplamalar tarayıcında yapılır. Veriler sunucuya gönderilmez.",
         note: "Karma ve performans etkilerinin toplamı, toplam CVR değişimine eşittir.",
       }
     : {
@@ -71,7 +73,8 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         detail: "Segment contributions",
         error:
           "Enter unique segment names, sessions above zero, and orders no greater than sessions.",
-        local: "Calculations run in your browser. Data is not sent to a server.",
+        local:
+          "Calculations run in your browser. Data is not sent to a server.",
         note: "The mix and performance effects sum to the total CVR change.",
       };
   const result = useMemo(() => {
@@ -87,11 +90,18 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       style: "percent",
       maximumFractionDigits: 2,
     }).format(v);
-  const update = (p: "before" | "after", i: number, key: keyof CvrSegmentInput, value: string) => {
+  const update = (
+    p: "before" | "after",
+    i: number,
+    key: keyof CvrSegmentInput,
+    value: string,
+  ) => {
     const setter = p === "before" ? setBefore : setAfter;
     setter((rows) =>
       rows.map((row, index) =>
-        index === i ? { ...row, [key]: key === "segment" ? value : Number(value) } : row,
+        index === i
+          ? { ...row, [key]: key === "segment" ? value : Number(value) }
+          : row,
       ),
     );
     setReady(false);
@@ -110,7 +120,10 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         <div className="field-grid" key={i}>
           <label className="calc-field">
             <span>{t.segment}</span>
-            <input value={row.segment} onChange={(e) => update(p, i, "segment", e.target.value)} />
+            <input
+              value={row.segment}
+              onChange={(e) => update(p, i, "segment", e.target.value)}
+            />
           </label>
           <label className="calc-field">
             <span>{t.sessions}</span>
@@ -147,16 +160,32 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       setReady(false);
     }
   };
-  const importRows = (headers: string[], rows: string[][], fileName: string) => {
-    const normalize = (value: string) => value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+  const importRows = (
+    headers: string[],
+    rows: string[][],
+    fileName: string,
+  ) => {
+    const normalize = (value: string) =>
+      value
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, "_");
     const normalizedHeaders = headers.map(normalize);
     const column = (...names: string[]) =>
       normalizedHeaders.findIndex((header) => names.includes(header));
     const indexes = {
       segment: column("segment", "channel", "device", "destination"),
-      beforeSessions: column("previous_sessions", "sessions_before", "before_sessions"),
+      beforeSessions: column(
+        "previous_sessions",
+        "sessions_before",
+        "before_sessions",
+      ),
       beforeOrders: column("previous_orders", "orders_before", "before_orders"),
-      afterSessions: column("current_sessions", "sessions_after", "after_sessions"),
+      afterSessions: column(
+        "current_sessions",
+        "sessions_after",
+        "after_sessions",
+      ),
       afterOrders: column("current_orders", "orders_after", "after_orders"),
     };
     if (Object.values(indexes).some((index) => index < 0)) {
@@ -182,8 +211,16 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
             throw new Error("invalid-row");
           }
           return {
-            before: { segment, sessions: previousSessions, orders: previousOrders },
-            after: { segment, sessions: currentSessions, orders: currentOrders },
+            before: {
+              segment,
+              sessions: previousSessions,
+              orders: previousOrders,
+            },
+            after: {
+              segment,
+              sessions: currentSessions,
+              orders: currentOrders,
+            },
           };
         });
       const nextBefore = parsed.map((row) => row.before);
