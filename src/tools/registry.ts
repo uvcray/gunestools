@@ -150,6 +150,11 @@ const analysisWorkspaces = {
       (module) => module.ProfitabilityAnalysisWorkspace,
     ),
   ),
+  "search-gap-analyzer": lazyWorkspace(() =>
+    import("@/tools/search-gap-analyzer/workspace").then(
+      (module) => module.SearchGapAnalyzerWorkspace,
+    ),
+  ),
 } satisfies Record<(typeof analysisTools)[number]["slug"], ToolWorkspace>;
 
 const textWorkspaces = {
