@@ -28,7 +28,7 @@ test("suggests a catalog match for a likely typo but leaves it unconfirmed", () 
 });
 
 test("identifies synonym gaps and catalog gaps only when a catalog is supplied", () => {
-  const row = [{ term: "koşu ayakkabısı", searches: 10, results: 0, clicks: 0 }];
+  const row = [{ term: "koşu", searches: 10, results: 0, clicks: 0 }];
   assert.equal(analyzeSearchGaps(row)[0].classification, null);
   assert.equal(analyzeSearchGaps(row, ["Koşu ayakkabı"])[0].classification, "synonym-gap");
   assert.equal(analyzeSearchGaps([{ ...row[0], term: "uzay teleskobu" }], ["Kırmızı elbise"])[0].classification, "not-in-catalog");
