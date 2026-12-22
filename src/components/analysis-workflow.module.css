@@ -47,3 +47,9 @@
     min-width: 360px;
   }
 }
+
+.workflow {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border, #d8dce3);
+}
