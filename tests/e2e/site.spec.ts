@@ -840,8 +840,9 @@ test("[mobile] core workspaces have no horizontal overflow at phone width", asyn
   }
 });
 
-
-test("[core] analysis workflow loads sample data, maps columns and exports CSV", async ({ page }) => {
+test("[core] analysis workflow loads sample data, maps columns and exports CSV", async ({
+  page,
+}) => {
   await page.goto("/tr/analysis");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByText("Analiz araçları hazırlanıyor")).toBeVisible();
