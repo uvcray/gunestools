@@ -1,1 +1,87 @@
-²×hº×.¶Ø^•«-ãM4¡ş8ß¦òµë‹‹Ü‹\›İ]KÛY]KÈÂš[\ÜÈ•Ò[XYÙSY]HHœ›ÛH‹‹Ü‹]ËZ[XYÙKÛY]KÈÂš[\ÜÈ[XYÙUÔ“Y]HHœ›ÛH‹‹Ú[XYÙK]Ë\‹ÛY]KÈÂš[\ÜÈ[XYÙPÛÛ\™\ÜÛÜ“Y]HHœ›ÛH‹‹Ú[XYÙKXÛÛ\™\ÜÛÜ‹ÛY]KÈÂš[\ÜÈ[XYÙT™\Ú^™\“Y]HHœ›ÛH‹‹Ú[XYÙK\™\Ú^™\‹ÛY]KÈÂš[\ÜÈ[XYÙPÛÛ™\\“Y]HHœ›ÛH‹‹Ú[XYÙKXÛÛ™\\‹ÛY]KÈÂš[\ÜÈÙY]Ü“Y]HHœ›ÛH‹‹ÜÙYY]Ü‹ÛY]KÈÂš[\ÜÈ[XYÙSY]Y]PÛX[™\“Y]HHœ›ÛH‹‹Ú[XYÙK[Y]Y]KXÛX[™\‹ÛY]KÈÂš[\ÜÈÛÜ™Ûİ[\“Y]HHœ›ÛH‹‹İÛÜ™XÛİ[\‹ÛY]KÈÂš[\ÜÈØ\ÙPÛÛ™\\“Y]HHœ›ÛH‹‹ØØ\ÙKXÛÛ™\\‹ÛY]KÈÂš[\ÜÈ^Y™“Y]HHœ›ÛH‹‹İ^YY™‹ÛY]KÈÂš[\ÜÈ^ÛX[™\“Y]HHœ›ÛH‹‹İ^XÛX[™\‹ÛY]KÈÂš[\ÜÈš[˜[˜ÚX[Ø[İ[]ÜœÓY]HHœ›ÛH‹‹Ùš[˜[˜ÚX[XØ[İ[]ÜœËÛY]KÈÂš[\ÜÈ]QY™™\™[˜ÙPØ[İ[]Ü“Y]HHœ›ÛH‹‹Ù]KYY™™\™[˜ÙKXØ[İ[]Ü‹ÛY]KÈÂš[\ÜÈÛÛ\İ[™[\™\İØ[İ[]Ü“Y]HHœ›ÛH‹‹ØÛÛ\İ[™Z[\™\İXØ[İ[]Ü‹ÛY]KÈÂš[\ÜÈ[š]ÛÛ™\\“Y]HHœ›ÛH‹‹İ[š]XÛÛ™\\‹ÛY]KÈÂš[\ÜÈYÙPØ[İ[]Ü“Y]HHœ›ÛH‹‹ØYÙKXØ[İ[]Ü‹ÛY]KÈÂš[\ÜÈØ[Ø[İ[]Ü“Y]HHœ›ÛH‹‹ÛØ[‹XØ[İ[]Ü‹ÛY]KÈÂš[\ÜÈ\Ú[™\ÜÑ^\ĞØ[İ[]Ü“Y]HHœ›ÛH‹‹Ø\Ú[™\ÜËY^\ËXØ[İ[]Ü‹ÛY]KÈÂš[\ÜÈœÛÛ‘›Ü›X]\“Y]HHœ›ÛH‹‹ÚœÛÛ‹Y›Ü›X]\‹ÛY]KÈÂš[\ÜÈ˜\ÙM[˜ÛÙ\‘XÛÙ\“Y]HHœ›ÛH‹‹Ø˜\ÙMY[˜ÛÙ\‹YXÛÙ\‹ÛY]KÈÂš[\ÜÈÜİ’œÛÛÛÛ™\\“Y]HHœ›ÛH‹‹ØÜİ‹ZœÛÛ‹XÛÛ™\\‹ÛY]KÈÂš[\ÜÈ\•ÛÛÓY]HHœ›ÛH‹‹Ü\‹XÛÙK]ÛÛËÛY]KÈÂš[\ÜÈ\ÜİÛÜ™Ù[™\˜]Ü“Y]HHœ›ÛH‹‹Ü\ÜİÛÜ™YÙ[™\˜]Ü‹ÛY]KÈÂš[\ÜÈ]ZYÙ[™\˜]Ü“Y]HHœ›ÛH‹‹İ]ZYYÙ[™\˜]Ü‹ÛY]KÈÂš[\ÜÈÚLM’\ÚY]HHœ›ÛH‹‹ÜÚLM‹Z\ÚÛY]KÈÂš[\ÜÈİXÛÙ\“Y]HHœ›ÛH‹‹ÚİYXÛÙ\‹ÛY]KÈÂš[\ÜÈ[Y\İ[\ÛÛ™\\“Y]HHœ›ÛH‹‹İ[Y\İ[\XÛÛ™\\‹ÛY]KÈÂš[\ÜÈ™YÙ^\İ\“Y]HHœ›ÛH‹‹Ü™YÙ^]\İ\‹ÛY]KÈÂš[\ÜÈİœ‘›Ü[˜[\Ú\ÓY]HHœ›ÛH‹‹Øİœ‹Y›ÜX[˜[\Ú\ËÛY]KÈÂš[\ÜÈX•\İYÙSY]HHœ›ÛH‹‹ØX‹]\İZYÙKÛY]KÈÂ‚™^ÜÛÛœİ•ÛÛÈHÂˆ“Y\™Ù\“Y]Kˆ”Ü]\“Y]KˆÛÛ\™\ÜÛÜ“Y]Kˆ‘Y]Ü“Y]Kˆ•^^˜XİÜ“Y]Kˆ”›İ]SY]Kˆ•Ò[XYÙSY]Kˆ[XYÙUÔ“Y]K—H\ÈÛÛœİÂ‚™^ÜÛÛœİ[XYÙUÛÛÈHÂˆ[XYÙPÛÛ\™\ÜÛÜ“Y]Kˆ[XYÙT™\Ú^™\“Y]Kˆ[XYÙPÛÛ™\\“Y]KˆÙY]Ü“Y]Kˆ[XYÙSY]Y]PÛX[™\“Y]K—H\ÈÛÛœİÂ‚™^ÜÛÛœİ^ÛÛÈHÂˆÛÜ™Ûİ[\“Y]KˆØ\ÙPÛÛ™\\“Y]Kˆ^Y™“Y]Kˆ^ÛX[™\“Y]K—H\ÈÛÛœİÂ‚™^ÜÛÛœİØ[İ[]Ü•ÛÛÈHÂˆš[˜[˜ÚX[Ø[İ[]ÜœÓY]Kˆ]QY™™\™[˜ÙPØ[İ[]Ü“Y]KˆÛÛ\İ[™[\™\İØ[İ[]Ü“Y]Kˆ[š]ÛÛ™\\“Y]KˆYÙPØ[İ[]Ü“Y]KˆØ[Ø[İ[]Ü“Y]Kˆ\Ú[™\ÜÑ^\ĞØ[İ[]Ü“Y]K—H\ÈÛÛœİÂ‚™^ÜÛÛœİ]™[Ü\•ÛÛÈHÂˆœÛÛ‘›Ü›X]\“Y]Kˆ˜\ÙM[˜ÛÙ\‘XÛÙ\“Y]KˆÜİ’œÛÛÛÛ™\\“Y]Kˆ\•ÛÛÓY]Kˆ\ÜİÛÜ™Ù[™\˜]Ü“Y]Kˆ]ZYÙ[™\˜]Ü“Y]KˆÚLM’\ÚY]KˆİXÛÙ\“Y]Kˆ[Y\İ[\ÛÛ™\\“Y]Kˆ™YÙ^\İ\“Y]K—H\ÈÛÛœİÂ‚™^ÜÛÛœİ[˜[\Ú\ÕÛÛÈHĞİœ‘›Ü[˜[\Ú\ÓY]KX•\İYÙSY]WH\ÈÛÛœİÂ
+import { PdfMergerMeta } from "./pdf-merger/meta.ts";
+import { PdfSplitterMeta } from "./pdf-splitter/meta.ts";
+import { PdfCompressorMeta } from "./pdf-compressor/meta.ts";
+import { PdfEditorMeta } from "./pdf-editor/meta.ts";
+import { PdfTextExtractorMeta } from "./pdf-text-extractor/meta.ts";
+import { PdfRotateMeta } from "./pdf-rotate/meta.ts";
+import { PdfToImageMeta } from "./pdf-to-image/meta.ts";
+import { ImageToPdfMeta } from "./image-to-pdf/meta.ts";
+import { ImageCompressorMeta } from "./image-compressor/meta.ts";
+import { ImageResizerMeta } from "./image-resizer/meta.ts";
+import { ImageConverterMeta } from "./image-converter/meta.ts";
+import { PsdEditorMeta } from "./psd-editor/meta.ts";
+import { ImageMetadataCleanerMeta } from "./image-metadata-cleaner/meta.ts";
+import { WordCounterMeta } from "./word-counter/meta.ts";
+import { CaseConverterMeta } from "./case-converter/meta.ts";
+import { TextDiffMeta } from "./text-diff/meta.ts";
+import { TextCleanerMeta } from "./text-cleaner/meta.ts";
+import { FinancialCalculatorsMeta } from "./financial-calculators/meta.ts";
+import { DateDifferenceCalculatorMeta } from "./date-difference-calculator/meta.ts";
+import { CompoundInterestCalculatorMeta } from "./compound-interest-calculator/meta.ts";
+import { UnitConverterMeta } from "./unit-converter/meta.ts";
+import { AgeCalculatorMeta } from "./age-calculator/meta.ts";
+import { LoanCalculatorMeta } from "./loan-calculator/meta.ts";
+import { BusinessDaysCalculatorMeta } from "./business-days-calculator/meta.ts";
+import { JsonFormatterMeta } from "./json-formatter/meta.ts";
+import { Base64EncoderDecoderMeta } from "./base64-encoder-decoder/meta.ts";
+import { CsvJsonConverterMeta } from "./csv-json-converter/meta.ts";
+import { QrToolsMeta } from "./qr-code-tools/meta.ts";
+import { PasswordGeneratorMeta } from "./password-generator/meta.ts";
+import { UuidGeneratorMeta } from "./uuid-generator/meta.ts";
+import { Sha256HashMeta } from "./sha256-hash/meta.ts";
+import { JwtDecoderMeta } from "./jwt-decoder/meta.ts";
+import { TimestampConverterMeta } from "./timestamp-converter/meta.ts";
+import { RegexTesterMeta } from "./regex-tester/meta.ts";
+import { CvrDropAnalysisMeta } from "./cvr-drop-analysis/meta.ts";
+import { AbTestJudgeMeta } from "./ab-test-judge/meta.ts";
+
+export const pdfTools = [
+  PdfMergerMeta,
+  PdfSplitterMeta,
+  PdfCompressorMeta,
+  PdfEditorMeta,
+  PdfTextExtractorMeta,
+  PdfRotateMeta,
+  PdfToImageMeta,
+  ImageToPdfMeta,
+] as const;
+
+export const imageTools = [
+  ImageCompressorMeta,
+  ImageResizerMeta,
+  ImageConverterMeta,
+  PsdEditorMeta,
+  ImageMetadataCleanerMeta,
+] as const;
+
+export const textTools = [
+  WordCounterMeta,
+  CaseConverterMeta,
+  TextDiffMeta,
+  TextCleanerMeta,
+] as const;
+
+export const calculatorTools = [
+  FinancialCalculatorsMeta,
+  DateDifferenceCalculatorMeta,
+  CompoundInterestCalculatorMeta,
+  UnitConverterMeta,
+  AgeCalculatorMeta,
+  LoanCalculatorMeta,
+  BusinessDaysCalculatorMeta,
+] as const;
+
+export const developerTools = [
+  JsonFormatterMeta,
+  Base64EncoderDecoderMeta,
+  CsvJsonConverterMeta,
+  QrToolsMeta,
+  PasswordGeneratorMeta,
+  UuidGeneratorMeta,
+  Sha256HashMeta,
+  JwtDecoderMeta,
+  TimestampConverterMeta,
+  RegexTesterMeta,
+] as const;
+
+export const analysisTools = [CvrDropAnalysisMeta, AbTestJudgeMeta] as const;
