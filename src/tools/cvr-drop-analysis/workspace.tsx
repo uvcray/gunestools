@@ -135,11 +135,7 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
     }
   };
   const importRows = (headers: string[], rows: string[][], fileName: string) => {
-    const normalize = (value: string) =>
-      value
-        .trim()
-        .toLowerCase()
-        .replace(/[\s-]+/g, "_");
+    const normalize = (value: string) => value.trim().toLowerCase().replace(/[\s-]+/g, "_");
     const normalizedHeaders = headers.map(normalize);
     const column = (...names: string[]) =>
       normalizedHeaders.findIndex((header) => names.includes(header));
@@ -177,16 +173,8 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
             throw new Error("invalid-row");
           }
           return {
-            before: {
-              segment,
-              sessions: previousSessions,
-              orders: previousOrders,
-            },
-            after: {
-              segment,
-              sessions: currentSessions,
-              orders: currentOrders,
-            },
+            before: { segment, sessions: previousSessions, orders: previousOrders },
+            after: { segment, sessions: currentSessions, orders: currentOrders },
           };
         });
       const nextBefore = parsed.map((row) => row.before);
@@ -221,9 +209,7 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       <section className="workspace-card">
         <div className="workspace-heading">
           <h3>{tr ? "Veri içe aktarımı" : "Import data"}</h3>
-          {sourceName ? (
-            <span className="tool-hint">{sourceName}</span>
-          ) : null}
+          {sourceName ? <span className="tool-hint">{sourceName}</span> : null}
         </div>
         <p className="workspace-note">
           {tr
