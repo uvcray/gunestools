@@ -19,6 +19,19 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
   const [ready, setReady] = useState(true);
   const [error, setError] = useState("");
   const [sourceName, setSourceName] = useState("");
+  const requiredHeaders = [
+    "segment",
+    "previous_sessions",
+    "previous_orders",
+    "current_sessions",
+    "current_orders",
+  ].join(", ");
+  const headerError = tr
+    ? `Gerekli sütunlar: ${requiredHeaders}.`
+    : `Required columns: ${requiredHeaders}.`;
+  const importDescription = tr
+    ? "Her satır bir segmenttir. Önceki ve mevcut dönem sütunlarını birlikte içe aktar."
+    : "Each row is a segment. Import previous and current period columns together.";
   const t = tr
     ? {
         dimension: "Segment boyutu",
@@ -147,11 +160,7 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       afterOrders: column("current_orders", "orders_after", "after_orders"),
     };
     if (Object.values(indexes).some((index) => index < 0)) {
-      setError(
-        tr
-          ? "CSV sütunları segment, previous_sessions, previous_orders, current_sessions ve current_orders içermeli."
-          : "CSV columns must include segment, previous_sessions, previous_orders, current_sessions and current_orders.",
-      );
+      setError(headerError);
       return;
     }
     try {
@@ -211,11 +220,7 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
           <h3>{tr ? "Veri içe aktarımı" : "Import data"}</h3>
           {sourceName ? <span className="tool-hint">{sourceName}</span> : null}
         </div>
-        <p className="workspace-note">
-          {tr
-            ? "Her satır bir segmenti temsil eder. Önceki ve mevcut dönem sütunlarını birlikte içe aktarabilirsin."
-            : "Each row represents a segment. Import the previous and current period columns together."}
-        </p>
+        <p className="workspace-note">{importDescription}</p>
         <AnalysisDataImport locale={locale} onLoad={importRows} />
       </section>
       <div className="field-grid">
