@@ -85,4 +85,8 @@ export const developerTools = [
   RegexTesterMeta,
 ] as const;
 
-export const analysisTools = [CvrDropAnalysisMeta, AbTestJudgeMeta, ProfitabilityAnalysisMeta] as const;
+export const analysisTools = [
+  CvrDropAnalysisMeta,
+  AbTestJudgeMeta,
+  ProfitabilityAnalysisMeta,
+] as const;
