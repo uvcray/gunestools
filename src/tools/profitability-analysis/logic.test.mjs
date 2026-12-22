@@ -31,4 +31,89 @@ test("calculates contribution before ads and POAS from visible cost assumptions"
 test("does not double-subtract orders that are both canceled and returned", () => {
   const result = calculateProfitability({
     grossRevenue: 1000,
-    productCost: 400
+    productCost: 400,
+    adSpend: 100,
+    sessions: 100,
+    orders: 10,
+    canceledOrders: 2,
+    returnedOrders: 3,
+    canceledAndReturnedOrders: 2,
+    vatRate: 0,
+    commissionRate: 0,
+    discountRate: 0,
+    paymentRate: 0,
+  });
+  assert.equal(result.netOrders, 7);
+});
+
+test("returns no POAS when ad spend is zero", () => {
+  const result = calculateProfitability({
+    grossRevenue: 1000,
+    productCost: 400,
+    adSpend: 0,
+    sessions: 100,
+    orders: 10,
+    canceledOrders: 0,
+    returnedOrders: 0,
+    canceledAndReturnedOrders: 0,
+    vatRate: 0,
+    commissionRate: 0,
+    discountRate: 0,
+    paymentRate: 0,
+  });
+  assert.equal(result.poas, null);
+});
+
+test("calculates required break-even CVR", () => {
+  assert.deepEqual(
+    calculateBreakEvenCvr({
+      previousCvr: 0.02,
+      previousUnitContribution: 100,
+      newUnitContribution: 80,
+    }),
+    {
+      reachable: true,
+      requiredCvr: 0.025,
+    },
+  );
+});
+
+test("reports break-even as unreachable when new contribution is zero or negative", () => {
+  assert.deepEqual(
+    calculateBreakEvenCvr({
+      previousCvr: 0.02,
+      previousUnitContribution: 100,
+      newUnitContribution: 0,
+    }),
+    {
+      reachable: false,
+      requiredCvr: null,
+    },
+  );
+});
+
+test("rejects invalid rates and inconsistent order counts", () => {
+  assert.throws(() =>
+    calculateBreakEvenCvr({
+      previousCvr: 1.2,
+      previousUnitContribution: 10,
+      newUnitContribution: 5,
+    }),
+  );
+  assert.throws(() =>
+    calculateProfitability({
+      grossRevenue: 1000,
+      productCost: 100,
+      adSpend: 50,
+      sessions: 100,
+      orders: 10,
+      canceledOrders: 5,
+      returnedOrders: 4,
+      canceledAndReturnedOrders: 5,
+      vatRate: 0.2,
+      commissionRate: 0.1,
+      discountRate: 0.05,
+      paymentRate: 0.02,
+    }),
+  );
+});
