@@ -756,6 +756,73 @@ test("[pdf] image to PDF creates one page per uploaded image", async ({ page }) 
   expect(output.getPageCount()).toBe(2);
 });
 
+test("[core] header language and theme controls work with keyboard input", async ({ page }) => {
+  await page.goto("/tr/");
+
+  const languageMenu = page.locator(".language-menu");
+  const languageTrigger = languageMenu.locator(".language-switch-button");
+  await languageTrigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(languageMenu).toHaveAttribute("open", "");
+  await expect(languageMenu.getByRole("link", { name: /English/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(languageMenu).not.toHaveAttribute("open", "");
+
+  const themeToggle = page.getByRole("button", { name: /^Tema:/ });
+  await themeToggle.focus();
+  const previousLabel = await themeToggle.getAttribute("aria-label");
+  await page.keyboard.press("Enter");
+  await expect(themeToggle).not.toHaveAttribute("aria-label", previousLabel ?? "");
+});
+
+test("[mobile] header stays within a 390px viewport in both locales", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  for (const locale of ["tr", "en"]) {
+    await page.goto("/" + locale + "/");
+    const header = page.locator(".site-header");
+    const brand = header.locator(".brand");
+    const navigation = header.locator(".desktop-nav");
+    const actions = header.locator(".header-actions");
+
+    await expect(brand).toBeVisible();
+    await expect(navigation).toBeVisible();
+    await expect(navigation.locator(".nav-link")).toHaveCount(2);
+    await expect(actions.locator(".language-switch-button")).toBeVisible();
+    await expect(actions.locator(".theme-toggle")).toBeVisible();
+
+    const dimensions = await page.evaluate(() => {
+      const header = document.querySelector(".site-header");
+      if (!(header instanceof HTMLElement)) throw new Error("Header not found");
+      const viewport = document.documentElement.clientWidth;
+      const headerBox = header.getBoundingClientRect();
+      const elements = [".brand", ".desktop-nav", ".header-actions"].map((selector) => {
+        const element = header.querySelector(selector);
+        if (!(element instanceof HTMLElement)) throw new Error(selector + " not found");
+        const rect = element.getBoundingClientRect();
+        return { selector, left: rect.left, right: rect.right };
+      });
+      return {
+        viewport,
+        documentWidth: document.documentElement.scrollWidth,
+        headerLeft: headerBox.left,
+        headerRight: headerBox.right,
+        elements,
+      };
+    });
+
+    expect(dimensions.documentWidth, JSON.stringify(dimensions)).toBeLessThanOrEqual(391);
+    for (const element of dimensions.elements) {
+      expect(element.left, JSON.stringify({ locale, element })).toBeGreaterThanOrEqual(
+        dimensions.headerLeft - 1,
+      );
+      expect(element.right, JSON.stringify({ locale, element })).toBeLessThanOrEqual(
+        dimensions.headerRight + 1,
+      );
+    }
+  }
+});
+
 test("[mobile] core workspaces have no horizontal overflow at phone width", async ({ page }) => {
   for (const route of [
     "/tr/pdf/pdf-editor",
