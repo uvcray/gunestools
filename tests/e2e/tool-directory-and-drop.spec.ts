@@ -2,9 +2,7 @@ import { createHash } from "node:crypto";
 import JSZip from "jszip";
 import { expect, test } from "@playwright/test";
 
-test("[core] all tools directory includes the analysis category and matching counts", async ({
-  page,
-}) => {
+test("[core] analysis category count", async ({ page }) => {
     await page.goto("/tr/tools");
     await expect(page.locator(".tool-directory-count")).toContainText("39");
     await expect(page.locator(".tool-category-section")).toHaveCount(6);
@@ -14,12 +12,9 @@ test("[core] all tools directory includes the analysis category and matching cou
       getComputedStyle(element).getPropertyValue("--tool-accent").trim(),
     );
     expect(accents).toBe("#c77d86");
-  },
-);
-
-test(
-  "[developer] global file drop delivers files to SHA-256, CSV converter and text cleaner",
-  async ({ page }) => {
+});
+ 
+test("[developer] global drop reaches workspaces", async ({ page }) => {
     const dropFile = async (name: string, type: string, content: string) => {
       await page.evaluate(
         ({ name, type, content }) => {
@@ -54,12 +49,9 @@ test(
     await expect(page.locator("textarea.tool-textarea")).toHaveValue("hello   world");
     await page.getByRole("button", { name: "Metni temizle" }).click();
     await expect(page.locator(".result-text")).toHaveText("hello world");
-  },
-);
-
-test(
-  "[analysis] CVR workspace imports an Excel workbook from its first worksheet",
-  async ({ page }) => {
+});
+ 
+test("[analysis] CVR imports XLSX", async ({ page }) => {
     const workbook = new JSZip();
     workbook.file(
       "xl/worksheets/sheet1.xml",
@@ -93,5 +85,4 @@ test(
     });
     await expect(page.getByText("cvr.xlsx")).toBeVisible();
     await expect(page.locator('input[value="1200"]')).toHaveCount(1);
-  },
-);
+});
