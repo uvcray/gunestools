@@ -402,10 +402,10 @@
     "backHome": "Back to home",
     "category": "ANALYSIS",
     "title": "Analysis workspace",
-    "description": "Import CSV data, map columns and export analysis results.",
+    "description": "Import CSV data, map columns and export the prepared dataset.",
     "emptyTitle": "Analysis tools are in development",
     "emptyDescription": "Available analysis tools will appear here when they are ready. Unreleased tools are not shown in the menu.",
     "workflowTitle": "Shared analysis workflow",
-    "workflowDescription": "Start with sample data or a CSV, map columns, review results and export your output."
+    "workflowDescription": "Start with sample data or a CSV, map columns, review the preview and export your data."
   }
 }
