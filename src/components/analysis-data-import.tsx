@@ -16,7 +16,9 @@ const MAX_XML_CHARACTERS = 10 * 1024 * 1024;
 function columnIndex(reference: string) {
   const letters = reference.match(/^[A-Z]+/i)?.[0]?.toUpperCase() ?? "";
   let index = 0;
-  for (const letter of letters) index = index * 26 + letter.charCodeAt(0) - 64;
+  for (const letter of letters) {
+    index = index * 26 + letter.charCodeAt(0) - 64;
+  }
   return index - 1;
 }
 
@@ -24,6 +26,7 @@ async function parseXlsx(file: File) {
   const archive = await JSZip.loadAsync(file);
   const sheetFile = archive.file("xl/worksheets/sheet1.xml");
   if (!sheetFile) throw new Error("missing-sheet");
+
   const sheetXml = await sheetFile.async("string");
   if (sheetXml.length > MAX_XML_CHARACTERS) throw new Error("sheet-too-large");
   const parser = new DOMParser();
@@ -59,7 +62,11 @@ async function parseXlsx(file: File) {
         .map((node) => node.textContent ?? "")
         .join("");
       values[index] =
-        type === "s" ? (sharedStrings[Number(value)] ?? "") : type === "inlineStr" ? inline : value;
+        type === "s"
+          ? (sharedStrings[Number(value)] ?? "")
+          : type === "inlineStr"
+            ? inline
+            : value;
     }
     return Array.from({ length: values.length }, (_, index) => values[index] ?? "");
   });
@@ -83,7 +90,9 @@ export function AnalysisDataImport({ locale, onLoad }: Props) {
       !/\.(csv|tsv)$/i.test(file.name) &&
       !["text/csv", "text/tab-separated-values"].includes(file.type)
     ) {
-      setError(tr ? "CSV, TSV veya XLSX biçiminde bir dosya seç." : "Choose a CSV, TSV or XLSX file.");
+      setError(
+        tr ? "CSV, TSV veya XLSX biçiminde bir dosya seç." : "Choose a CSV, TSV or XLSX file.",
+      );
       return;
     }
 
