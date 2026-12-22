@@ -142,6 +142,9 @@ const analysisWorkspaces = {
   "cvr-drop-analysis": lazyWorkspace(() =>
     import("@/tools/cvr-drop-analysis/workspace").then((module) => module.CvrDropAnalysisWorkspace),
   ),
+  "ab-test-judge": lazyWorkspace(() =>
+    import("@/tools/ab-test-judge/workspace").then((module) => module.AbTestJudgeWorkspace),
+  ),
 } satisfies Record<(typeof analysisTools)[number]["slug"], ToolWorkspace>;
 
 const textWorkspaces = {

@@ -64,7 +64,7 @@
   "AllToolsPage": {
     "backHome": "Ana sayfaya dön",
     "title": "Tüm araçları keşfet",
-    "description": "Altı kategorideki 35 kullanıma hazır araca göz at.",
+    "description": "Altı kategorideki 36 kullanıma hazır araca göz at.",
     "text": "Metin araçları",
     "calculators": "Hesap makineleri",
     "images": "Görsel araçları",
@@ -374,40 +374,4 @@
     "total": "Toplam",
     "tip": "Bahşiş tutarı",
     "perPerson": "Kişi başı",
-    "local": "Hesaplamalar tarayıcında yapılır.",
-    "invalid": "Geçerli değerler gir.",
-    "tabPercentage": "Yüzde",
-    "tabDiscount": "İndirim",
-    "tabVat": "KDV",
-    "tabTip": "Bahşiş"
-  },
-  "QrScannerWorkspace": {
-    "upload": "Görsel seç",
-    "camera": "Kamerayı başlat",
-    "stop": "Kamerayı durdur",
-    "result": "Okunan içerik",
-    "copy": "Kopyala",
-    "copied": "Kopyalandı",
-    "empty": "Bu görselde QR kod bulunamadı.",
-    "unsupported": "Bu tarayıcı QR okumayı desteklemiyor. Güncel Chromium tabanlı bir tarayıcı dene.",
-    "cameraError": "Kameraya erişilemedi. Tarayıcı izinlerini kontrol et ve HTTPS kullan.",
-    "fileError": "20 MB ve 40 megapiksel sınırlarının altında geçerli bir görsel seç.",
-    "local": "Görsel ve kamera akışı tarayıcında yerel olarak işlenir."
-  },
-  "QrToolsWorkspace": {
-    "generate": "Oluştur",
-    "scan": "Oku"
-  },
-  "AnalysisPage": {
-    "backHome": "Ana sayfaya dön",
-    "category": "ANALİZ",
-    "title": "Analiz araçları",
-    "description": "Verilerinle çalışmak için tarayıcı tabanlı analiz araçları.",
-    "emptyTitle": "Analiz araçları hazırlanıyor",
-    "emptyDescription": "Analiz araçları hazır olduğunda burada görünecek. Henüz kullanıma açılmamış araçlar menüde gösterilmez.",
-    "workflowTitle": "Ortak analiz akışı",
-    "workflowDescription": "Örnek veri veya CSV ile başla; sütunları eşleştir, önizlemeyi kontrol et ve veriyi dışa aktar.",
-    "back": "Analiz araçlarına dön",
-    "localBadge": "Verilerin tarayıcında yerel olarak işlenir"
-  }
-}
+    "local": "Hesaplamalar tarayıcında yapılır."
