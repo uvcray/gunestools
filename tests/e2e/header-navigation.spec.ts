@@ -7,7 +7,7 @@ test("[navigation] desktop header shows primary destinations", async ({ page }) 
   const navigation = page.getByTestId("desktop-navigation");
   await expect(navigation).toBeVisible();
   await expect(navigation.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
-  await expect(navigation.getByRole("link", { name: "Tüm araçlar" })).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Araçlar" })).toBeVisible();
   await expect(navigation.getByRole("link", { name: "Analiz" })).toBeVisible();
   await expect(page.getByTestId("mobile-navigation")).toBeHidden();
 });
@@ -23,7 +23,7 @@ test("[navigation] mobile menu opens, navigates and closes", async ({ page }) =>
   await mobileMenu.locator("summary").click();
   await expect(mobileMenu.locator("nav")).toBeVisible();
   await expect(mobileMenu.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
-  await expect(mobileMenu.getByRole("link", { name: "Tüm araçlar" })).toBeVisible();
+  await expect(mobileMenu.getByRole("link", { name: "Araçlar" })).toBeVisible();
   await expect(mobileMenu.getByRole("link", { name: "Analiz" })).toBeVisible();
 
   await mobileMenu.getByRole("link", { name: "Analiz" }).click();
