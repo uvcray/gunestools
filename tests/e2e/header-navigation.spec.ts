@@ -24,6 +24,8 @@ test("[navigation] mobile menu opens, navigates and closes", async ({ page }) =>
   await mobileMenu.locator("summary").click();
   const panel = mobileMenu.locator("nav");
   await expect(panel).toBeVisible();
+  await expect(mobileMenu.locator("summary svg")).toHaveCount(2);
+  await expect(mobileMenu.locator("summary svg").nth(1)).toBeVisible();
   await expect(panel.getByRole("link", { name: "Araçlar" })).toBeVisible();
   await expect(panel.getByRole("link", { name: "Analiz" })).toBeVisible();
   await expect(panel.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
