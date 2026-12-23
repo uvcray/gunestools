@@ -49,7 +49,7 @@ test("[navigation] mobile menu opens, navigates and closes", async ({ page }) =>
   await expect(panel.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
 
   await mobileMenu.getByRole("link", { name: "Analiz" }).click();
-  await expect(page).toHaveURL(/\\/tr\\/analysis$/);
+  await expect(page).toHaveURL((url) => url.pathname === "/tr/analysis");
   await expect(mobileMenu).not.toHaveAttribute("open", "");
 });
 
@@ -57,7 +57,7 @@ test("[navigation] logo returns to homepage from a secondary page", async ({ pag
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/tr/analysis");
   await page.getByRole("link", { name: "Ana sayfa", exact: true }).click();
-  await expect(page).toHaveURL(/\\/tr$/);
+  await expect(page).toHaveURL((url) => url.pathname === "/tr");
 });
 
 test("[navigation] mobile menu closes with Escape and restores focus", async ({ page }) => {
