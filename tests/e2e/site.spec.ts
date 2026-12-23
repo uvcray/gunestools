@@ -15,7 +15,7 @@ test("[core] header tools label and homepage autocomplete layout are clear in bo
 }) => {
   for (const [locale, label] of [
     ["tr", "Tüm Araçlar"],
-    ["en", "Tools"],
+    ["en", "All tools"],
   ]) {
     await page.goto("/" + locale + "/");
     await expect(page.getByTestId("desktop-navigation").locator("summary")).toHaveText(label);
