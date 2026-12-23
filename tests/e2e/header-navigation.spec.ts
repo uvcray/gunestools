@@ -7,7 +7,8 @@ test("[core] [navigation] desktop tools menu contains the directory and analysis
   const navigation = page.getByTestId("desktop-navigation");
   await expect(navigation).toBeVisible();
   const toolsMenu = navigation.locator("details");
-  await expect(toolsMenu.locator("summary")).toHaveText("Araçlar");
+  await expect(toolsMenu.locator("summary")).toHaveText("Tüm Araçlar");
+  await expect(toolsMenu.locator("summary")).toHaveClass(/nav-link-discover/);
   await toolsMenu.locator("summary").click();
   await expect(toolsMenu.getByRole("link", { name: "Tüm Araçlar" })).toBeVisible();
   await expect(toolsMenu.getByRole("link", { name: "Analiz" })).toBeVisible();

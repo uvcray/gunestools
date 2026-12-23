@@ -14,7 +14,7 @@ test("[core] header tools label and homepage autocomplete layout are clear in bo
   page,
 }) => {
   for (const [locale, label] of [
-    ["tr", "Araçlar"],
+    ["tr", "Tüm Araçlar"],
     ["en", "Tools"],
   ]) {
     await page.goto("/" + locale + "/");
