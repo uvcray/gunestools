@@ -1,4 +1,8 @@
 {
+  "GlobalDrop": {
+    "title": "Drop files to add them to this tool",
+    "description": "Files are checked against this tool's format and size limits."
+  },
   "Navigation": {
     "home": "Home",
     "allTools": "Tools",
@@ -403,10 +407,6 @@
     "category": "ANALYSIS",
     "title": "Analysis tools",
     "description": "Browser-based analysis tools for working with your data.",
-    "emptyTitle": "Analysis tools are in development",
-    "emptyDescription": "Available analysis tools will appear here when they are ready. Unreleased tools are not shown in the menu.",
-    "workflowTitle": "Shared analysis workflow",
-    "workflowDescription": "Start with sample data or a CSV, map columns, review the preview and export your data.",
     "back": "Back to analysis tools",
     "localBadge": "Your data is processed locally in your browser"
   }

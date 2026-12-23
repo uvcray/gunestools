@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { CloudUpload } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { dispatchGlobalFileDrop } from "@/lib/global-file-drop";
 export function GlobalFileDropzone() {
+  const t = useTranslations("GlobalDrop");
   const [active, setActive] = useState(false);
   const depth = useRef(0);
   useEffect(() => {
@@ -48,8 +50,8 @@ export function GlobalFileDropzone() {
     <div className="global-file-drop-overlay" aria-hidden="true">
       <div className="global-file-drop-panel">
         <CloudUpload size={34} />
-        <strong>Drop files to add them to this tool</strong>
-        <span>Files are checked against this tool&apos;s format and size limits.</span>
+        <strong>{t("title")}</strong>
+        <span>{t("description")}</span>
       </div>
     </div>
   ) : null;

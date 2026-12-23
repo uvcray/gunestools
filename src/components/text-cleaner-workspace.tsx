@@ -1,12 +1,14 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Copy } from "lucide-react";
 import { cleanText } from "@/tools/text-cleaner/logic";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 type Locale = "en" | "tr";
 const labels = {
   en: {
     input: "Input text",
     file: "Load a .txt file",
+    fileError: "Choose a valid .txt file no larger than 5 MB.",
     output: "Cleaned text",
     trim: "Trim line edges",
     spaces: "Collapse repeated spaces",
@@ -21,6 +23,7 @@ const labels = {
   tr: {
     input: "Girdi metni",
     file: "TXT dosyası yükle",
+    fileError: "5 MB sınırını aşmayan geçerli bir .txt dosyası seç.",
     output: "Temizlenmiş metin",
     trim: "Satır başı ve sonundaki boşlukları sil",
     spaces: "Tekrarlanan boşlukları birleştir",
@@ -37,11 +40,38 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
   const t = labels[locale];
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
+  const [fileError, setFileError] = useState("");
   const [trim, setTrim] = useState(true),
     [spaces, setSpaces] = useState(true),
     [blank, setBlank] = useState(false),
     [duplicates, setDuplicates] = useState(false),
     [invisible, setInvisible] = useState(true);
+  const loadFile = useCallback(
+    async (file?: File) => {
+      if (!file) return;
+      if (
+        file.size > 5 * 1024 * 1024 ||
+        (!/\.txt$/i.test(file.name) && file.type !== "text/plain")
+      ) {
+        setFileError(t.fileError);
+        return;
+      }
+      try {
+        setInput(await file.text());
+        setFileError("");
+      } catch {
+        setFileError(t.fileError);
+      }
+    },
+    [t],
+  );
+  const handleGlobalFiles = useCallback(
+    (files: File[]) => {
+      void loadFile(files[0]);
+    },
+    [loadFile],
+  );
+  useGlobalFileDrop(handleGlobalFiles);
   const clean = () => {
     setOutput(
       cleanText(input, {
@@ -60,12 +90,14 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
         <input
           type="file"
           accept=".txt,text/plain"
-          onChange={async (e) => {
-            const file = e.target.files?.[0];
-            if (file) setInput(await file.text());
-          }}
+          onChange={(e) => void loadFile(e.target.files?.[0])}
         />
       </label>
+      {fileError ? (
+        <p className="gen-error" role="alert">
+          {fileError}
+        </p>
+      ) : null}
       <label className="calc-field">
         <span>{t.input}</span>
         <textarea
@@ -102,6 +134,7 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
           onClick={() => {
             setInput("");
             setOutput("");
+            setFileError("");
           }}
         >
           {t.clear}

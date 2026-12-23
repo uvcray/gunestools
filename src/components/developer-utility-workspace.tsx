@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Copy, Download } from "lucide-react";
 import { sha256Hex } from "@/tools/sha256-hash/logic";
 import { decodeJwt } from "@/tools/jwt-decoder/logic";
 import { parseUnixTimestamp } from "@/tools/timestamp-converter/logic";
+import { useGlobalFileDrop } from "@/lib/global-file-drop";
 type Locale = "en" | "tr";
 type Props = { slug: string; locale: Locale };
 export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
@@ -16,6 +17,17 @@ export function DeveloperUtilityWorkspace({ slug, locale }: Props) {
   const [flags, setFlags] = useState("gm");
   const [pattern, setPattern] = useState("");
   const [testText, setTestText] = useState("");
+  const handleGlobalFiles = useCallback(
+    (files: File[]) => {
+      if (slug !== "sha256-hash" || !files[0]) return;
+      setFile(files[0]);
+      setInput("");
+      setOutput("");
+      setError("");
+    },
+    [slug],
+  );
+  useGlobalFileDrop(handleGlobalFiles, slug === "sha256-hash");
   const workerRef = useRef<Worker | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(

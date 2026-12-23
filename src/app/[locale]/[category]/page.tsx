@@ -12,7 +12,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { getToolCategory, getToolsByCategory } from "@/tools/registry";
-import { AnalysisWorkflow } from "@/components/analysis-workflow";
 
 export const dynamic = "force-static";
 
@@ -72,20 +71,6 @@ export default async function ToolCategoryPage({
         <h1>{t(category.titleKey)}</h1>
         <p>{t(category.descriptionKey)}</p>
       </div>
-      {category.id === "analysis" && tools.length === 0 ? (
-        <div className="workspace-card gen-workspace">
-          <div className="tool-list-icon">
-            <Icon size={19} />
-          </div>
-          <h2>{t("emptyTitle")}</h2>
-          <p>{t("emptyDescription")}</p>
-          <div className="workspace-heading">
-            <span className="workspace-label">{t("workflowTitle")}</span>
-          </div>
-          <p>{t("workflowDescription")}</p>
-          <AnalysisWorkflow locale={lang} />
-        </div>
-      ) : null}
       <div className="text-tool-list">
         {tools.map((tool) => (
           <Link

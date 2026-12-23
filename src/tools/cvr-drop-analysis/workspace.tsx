@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { decomposeCvrChange, type CvrSegmentInput } from "./logic.ts";
+import { AnalysisDataImport } from "@/components/analysis-data-import";
 const initial0 = [
   { segment: "Organic", sessions: 1200, orders: 96 },
   { segment: "Paid Search", sessions: 800, orders: 48 },
@@ -17,6 +18,20 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
   const [dimension, setDimension] = useState("channel");
   const [ready, setReady] = useState(true);
   const [error, setError] = useState("");
+  const [sourceName, setSourceName] = useState("");
+  const requiredHeaders = [
+    "segment",
+    "previous_sessions",
+    "previous_orders",
+    "current_sessions",
+    "current_orders",
+  ].join(", ");
+  const headerError = tr
+    ? `Gerekli sütunlar: ${requiredHeaders}.`
+    : `Required columns: ${requiredHeaders}.`;
+  const importDescription = tr
+    ? "Her satır bir segmenttir. Önceki ve mevcut dönem sütunlarını birlikte içe aktar."
+    : "Each row is a segment. Import previous and current period columns together.";
   const t = tr
     ? {
         dimension: "Segment boyutu",
@@ -34,8 +49,10 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         mix: "Karma etkisi",
         performance: "Performans etkisi",
         detail: "Segment katkıları",
-        error: "Benzersiz segment adı, sıfırdan büyük oturum ve oturumu aşmayan sipariş gir.",
-        local: "Hesaplamalar tarayıcında yapılır. Veriler sunucuya gönderilmez.",
+        error:
+          "Benzersiz segment adı, sıfırdan büyük oturum ve oturumu aşmayan sipariş gir.",
+        local:
+          "Hesaplamalar tarayıcında yapılır. Veriler sunucuya gönderilmez.",
         note: "Karma ve performans etkilerinin toplamı, toplam CVR değişimine eşittir.",
       }
     : {
@@ -56,7 +73,8 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         detail: "Segment contributions",
         error:
           "Enter unique segment names, sessions above zero, and orders no greater than sessions.",
-        local: "Calculations run in your browser. Data is not sent to a server.",
+        local:
+          "Calculations run in your browser. Data is not sent to a server.",
         note: "The mix and performance effects sum to the total CVR change.",
       };
   const result = useMemo(() => {
@@ -72,11 +90,18 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       style: "percent",
       maximumFractionDigits: 2,
     }).format(v);
-  const update = (p: "before" | "after", i: number, key: keyof CvrSegmentInput, value: string) => {
+  const update = (
+    p: "before" | "after",
+    i: number,
+    key: keyof CvrSegmentInput,
+    value: string,
+  ) => {
     const setter = p === "before" ? setBefore : setAfter;
     setter((rows) =>
       rows.map((row, index) =>
-        index === i ? { ...row, [key]: key === "segment" ? value : Number(value) } : row,
+        index === i
+          ? { ...row, [key]: key === "segment" ? value : Number(value) }
+          : row,
       ),
     );
     setReady(false);
@@ -95,7 +120,10 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         <div className="field-grid" key={i}>
           <label className="calc-field">
             <span>{t.segment}</span>
-            <input value={row.segment} onChange={(e) => update(p, i, "segment", e.target.value)} />
+            <input
+              value={row.segment}
+              onChange={(e) => update(p, i, "segment", e.target.value)}
+            />
           </label>
           <label className="calc-field">
             <span>{t.sessions}</span>
@@ -132,6 +160,82 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       setReady(false);
     }
   };
+  const importRows = (
+    headers: string[],
+    rows: string[][],
+    fileName: string,
+  ) => {
+    const normalize = (value: string) =>
+      value
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, "_");
+    const normalizedHeaders = headers.map(normalize);
+    const column = (...names: string[]) =>
+      normalizedHeaders.findIndex((header) => names.includes(header));
+    const indexes = {
+      segment: column("segment", "channel", "device", "destination"),
+      beforeSessions: column(
+        "previous_sessions",
+        "sessions_before",
+        "before_sessions",
+      ),
+      beforeOrders: column("previous_orders", "orders_before", "before_orders"),
+      afterSessions: column(
+        "current_sessions",
+        "sessions_after",
+        "after_sessions",
+      ),
+      afterOrders: column("current_orders", "orders_after", "after_orders"),
+    };
+    if (Object.values(indexes).some((index) => index < 0)) {
+      setError(headerError);
+      return;
+    }
+    try {
+      const parsed = rows
+        .filter((row) => row.some((value) => value.trim()))
+        .map((row) => {
+          const segment = row[indexes.segment]?.trim() ?? "";
+          const previousSessions = Number(row[indexes.beforeSessions]);
+          const previousOrders = Number(row[indexes.beforeOrders]);
+          const currentSessions = Number(row[indexes.afterSessions]);
+          const currentOrders = Number(row[indexes.afterOrders]);
+          if (
+            !segment ||
+            !Number.isFinite(previousSessions) ||
+            !Number.isFinite(previousOrders) ||
+            !Number.isFinite(currentSessions) ||
+            !Number.isFinite(currentOrders)
+          ) {
+            throw new Error("invalid-row");
+          }
+          return {
+            before: {
+              segment,
+              sessions: previousSessions,
+              orders: previousOrders,
+            },
+            after: {
+              segment,
+              sessions: currentSessions,
+              orders: currentOrders,
+            },
+          };
+        });
+      const nextBefore = parsed.map((row) => row.before);
+      const nextAfter = parsed.map((row) => row.after);
+      decomposeCvrChange(nextBefore, nextAfter);
+      setBefore(nextBefore);
+      setAfter(nextAfter);
+      setSourceName(fileName);
+      setError("");
+      setReady(true);
+    } catch {
+      setError(t.error);
+      setReady(false);
+    }
+  };
   return (
     <div className="gen-workspace">
       <label className="calc-field">
@@ -148,6 +252,14 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
           <option value="destination">{t.destination}</option>
         </select>
       </label>
+      <section className="workspace-card">
+        <div className="workspace-heading">
+          <h3>{tr ? "Veri içe aktarımı" : "Import data"}</h3>
+          {sourceName ? <span className="tool-hint">{sourceName}</span> : null}
+        </div>
+        <p className="workspace-note">{importDescription}</p>
+        <AnalysisDataImport locale={locale} onLoad={importRows} />
+      </section>
       <div className="field-grid">
         {editor("before", before)}
         {editor("after", after)}

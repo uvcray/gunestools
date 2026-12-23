@@ -393,7 +393,7 @@ test("[core] dark theme is the initial browser preference", async ({ page }) => 
 test("[core] the tools directory searches the current grouped catalog", async ({ page }) => {
   await page.goto("/tr/tools");
   const cards = page.locator(".tool-directory-card");
-  await expect(cards).toHaveCount(34);
+  await expect(cards).toHaveCount(39);
   const search = page.getByRole("textbox", { name: "Araçları adına veya işlevine göre ara…" });
   await search.fill("KDV");
   await expect(cards).toHaveCount(1);
@@ -401,7 +401,7 @@ test("[core] the tools directory searches the current grouped catalog", async ({
   await search.fill("PDF");
   await expect(cards).not.toHaveCount(0);
   await search.fill("");
-  await expect(cards).toHaveCount(34);
+  await expect(cards).toHaveCount(39);
 });
 
 test("[pdf] PDF merger falls back when Web Workers are unavailable", async ({ page }) => {
