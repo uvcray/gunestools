@@ -1,14 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-test("[navigation] desktop header shows primary destinations", async ({ page }) => {
+test("[navigation] desktop header keeps tools and analysis as primary destinations", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/tr");
 
   const navigation = page.getByTestId("desktop-navigation");
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
   await expect(navigation.getByRole("link", { name: "Araçlar" })).toBeVisible();
   await expect(navigation.getByRole("link", { name: "Analiz" })).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
   await expect(page.getByTestId("mobile-navigation")).toBeHidden();
 });
 
@@ -21,14 +22,22 @@ test("[navigation] mobile menu opens, navigates and closes", async ({ page }) =>
   await expect(mobileMenu).toBeVisible();
 
   await mobileMenu.locator("summary").click();
-  await expect(mobileMenu.locator("nav")).toBeVisible();
-  await expect(mobileMenu.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
-  await expect(mobileMenu.getByRole("link", { name: "Araçlar" })).toBeVisible();
-  await expect(mobileMenu.getByRole("link", { name: "Analiz" })).toBeVisible();
+  const panel = mobileMenu.locator("nav");
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole("link", { name: "Araçlar" })).toBeVisible();
+  await expect(panel.getByRole("link", { name: "Analiz" })).toBeVisible();
+  await expect(panel.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
 
   await mobileMenu.getByRole("link", { name: "Analiz" }).click();
   await expect(page).toHaveURL(/\/tr\/analysis$/);
   await expect(mobileMenu).not.toHaveAttribute("open", "");
+});
+
+test("[navigation] logo returns to homepage from a secondary page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/tr/analysis");
+  await page.getByRole("link", { name: "Ana sayfa" }).click();
+  await expect(page).toHaveURL(/\/tr$/);
 });
 
 test("[navigation] mobile menu closes with Escape and restores focus", async ({ page }) => {

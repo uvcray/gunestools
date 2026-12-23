@@ -40,7 +40,6 @@ export function SiteHeader() {
   const t = useTranslations("Navigation");
   const locale = useLocale();
   const pathname = usePathname();
-  const onHome = pathname === "/";
   const onTools = pathname === "/tools";
   const onAnalysis = pathname.startsWith("/analysis");
   const navigationLabel = locale === "tr" ? "Ana navigasyon" : "Main navigation";
@@ -81,14 +80,6 @@ export function SiteHeader() {
           </summary>
           <nav className={styles.mobileMenuPanel} aria-label={navigationLabel}>
             <Link
-              href="/"
-              className={`${styles.mobileNavigationLink}${onHome ? ` ${styles.mobileNavigationLinkActive}` : ""}`}
-              aria-current={onHome ? "page" : undefined}
-              onClick={closeMobileMenu}
-            >
-              {t("home")}
-            </Link>
-            <Link
               href="/tools"
               className={`${styles.mobileNavigationLink}${onTools ? ` ${styles.mobileNavigationLinkActive}` : ""}`}
               aria-current={onTools ? "page" : undefined}
@@ -112,13 +103,6 @@ export function SiteHeader() {
           className={`${styles.navigation} desktop-nav`}
           aria-label={navigationLabel}
         >
-          <Link
-            href="/"
-            className={`${styles.navigationLink}${onHome ? ` ${styles.navigationLinkActive}` : ""}`}
-            aria-current={onHome ? "page" : undefined}
-          >
-            {t("home")}
-          </Link>
           <Link
             href="/tools"
             className={`${styles.navigationLink}${onTools ? ` ${styles.navigationLinkActive}` : ""}`}
