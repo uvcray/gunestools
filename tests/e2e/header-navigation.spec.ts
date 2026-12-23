@@ -1,0 +1,46 @@
+import { expect, test } from "@playwright/test";
+
+test("[navigation] desktop header shows primary destinations", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/tr");
+
+  const navigation = page.getByTestId("desktop-navigation");
+  await expect(navigation).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Tüm araçlar" })).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Analiz" })).toBeVisible();
+  await expect(page.getByTestId("mobile-navigation")).toBeHidden();
+});
+
+test("[navigation] mobile menu opens, navigates and closes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tr");
+
+  await expect(page.getByTestId("desktop-navigation")).toBeHidden();
+  const mobileMenu = page.getByTestId("mobile-navigation");
+  await expect(mobileMenu).toBeVisible();
+
+  await mobileMenu.locator("summary").click();
+  await expect(mobileMenu.locator("nav")).toBeVisible();
+  await expect(mobileMenu.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
+  await expect(mobileMenu.getByRole("link", { name: "Tüm araçlar" })).toBeVisible();
+  await expect(mobileMenu.getByRole("link", { name: "Analiz" })).toBeVisible();
+
+  await mobileMenu.getByRole("link", { name: "Analiz" }).click();
+  await expect(page).toHaveURL(/\/tr\/analysis$/);
+  await expect(mobileMenu).not.toHaveAttribute("open", "");
+});
+
+test("[navigation] mobile menu closes with Escape and restores focus", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tr");
+
+  const mobileMenu = page.getByTestId("mobile-navigation");
+  const trigger = mobileMenu.locator("summary");
+  await trigger.click();
+  await expect(mobileMenu.locator("nav")).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(mobileMenu).not.toHaveAttribute("open", "");
+  await expect(trigger).toBeFocused();
+});
