@@ -3,8 +3,6 @@ name: End-to-end tests
 on:
   pull_request:
     branches: [main, fix/tool-directory-drop-colors]
-  push:
-    branches: [main, feat/ui-header-navigation-refresh]
 
 permissions:
   contents: read
