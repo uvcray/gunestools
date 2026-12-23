@@ -288,3 +288,101 @@
     animation: none;
   }
 }
+
+
+/* Final mobile header override: a single row, no native disclosure marker. */
+@media (max-width: 720px) {
+  .header.site-header .headerInner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 40px auto !important;
+    grid-template-rows: 66px !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    min-height: 66px !important;
+    height: 66px !important;
+    padding-inline: 14px !important;
+  }
+
+  .header.site-header .brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
+  }
+
+  .header.site-header .mobileMenu {
+    display: block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    align-self: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+  }
+
+  .header.site-header .mobileMenuTrigger {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    place-items: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .header.site-header .mobileMenuTrigger::marker {
+    content: "" !important;
+    display: none !important;
+  }
+
+  .header.site-header .mobileMenuTrigger::-webkit-details-marker {
+    display: none !important;
+  }
+
+  .header.site-header .mobileMenuTrigger svg {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .header.site-header .navigation,
+  .header.site-header .desktop-nav {
+    display: none !important;
+  }
+
+  .header.site-header .actions {
+    display: flex !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .header.site-header .mobileMenuPanel {
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    left: auto !important;
+    width: min(260px, calc(100vw - 20px)) !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .header.site-header .headerInner {
+    grid-template-columns: minmax(0, 1fr) 38px auto !important;
+    column-gap: 5px !important;
+    padding-inline: 10px !important;
+  }
+
+  .header.site-header .brandLogo {
+    width: 54px !important;
+  }
+
+  .header.site-header .actions {
+    gap: 4px !important;
+  }
+}
