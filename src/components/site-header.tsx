@@ -86,7 +86,7 @@ export function SiteHeader() {
               </summary>
               <div className={styles.mobileSubmenu}>
                 <Link href="/tools" className={styles.mobileSubmenuLink} aria-current={onTools ? "page" : undefined} onClick={closeMobileMenu}>
-                  {locale === "tr" ? "Tüm Araçlar" : "All tools"}
+                  {locale === "tr" ? "Araç Dizini" : "Tool directory"}
                 </Link>
                 <Link href="/analysis" className={styles.mobileSubmenuLink} aria-current={onAnalysis ? "page" : undefined} onClick={closeMobileMenu}>
                   {t("analysis")}
@@ -96,13 +96,16 @@ export function SiteHeader() {
           </nav>
         </details>
 
+
+
+        <div className={`${styles.actions} header-actions`}>
         <nav
           data-testid="desktop-navigation"
           className={`${styles.navigation} desktop-nav`}
           aria-label={navigationLabel}
         >
           <details className={styles.toolsDropdown}>
-            <summary className={`${styles.navigationLink}${onTools || onAnalysis ? ` ${styles.navigationLinkActive}` : ""}`}>
+            <summary className={`${styles.navigationLink} nav-link-discover${onTools || onAnalysis ? ` ${styles.navigationLinkActive} active` : ""}`}>
               {t("allTools")}
             </summary>
             <div className={styles.toolsDropdownPanel}>
@@ -115,8 +118,6 @@ export function SiteHeader() {
             </div>
           </details>
         </nav>
-
-        <div className={`${styles.actions} header-actions`}>
           <details
             className="language-menu"
             onKeyDown={(event) => {

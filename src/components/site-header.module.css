@@ -5,7 +5,7 @@
 .header.site-header .headerInner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   min-height: 72px;
 }
@@ -500,3 +500,27 @@
 .header.site-header .mobileSubmenu { display: grid; gap: 3px; padding: 3px 0 4px 12px; }
 .header.site-header .mobileSubmenuLink { min-height: 40px; font-size: 13px; }
 @media (max-width: 720px) { .header.site-header .toolsDropdown { display: none; } }
+
+/* Desktop: keep the Tools menu beside the language and theme controls. */
+@media (min-width: 721px) {
+  .header.site-header .actions {
+    gap: 10px;
+  }
+  .header.site-header .navigation {
+    justify-self: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .header.site-header .navigationLink {
+    min-height: 40px;
+    padding-inline: 12px;
+  }
+  .header.site-header .toolsDropdownPanel {
+    left: 0;
+    right: auto;
+  }
+}
