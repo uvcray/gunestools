@@ -2,7 +2,7 @@ name: End-to-end tests
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, fix/tool-directory-drop-colors]
   push:
     branches: [main]
 
