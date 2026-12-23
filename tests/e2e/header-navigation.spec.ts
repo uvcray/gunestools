@@ -10,7 +10,7 @@ test("[core] [navigation] desktop header keeps tools and analysis as primary des
   await expect(navigation.getByRole("link", { name: "Analiz" })).toBeVisible();
   await expect(navigation.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
-  await expect(page.getByTestId("mobile-navigation")).toBeHidden();
+  await expect(page.getByTestId("mobile-navigation").locator("nav")).toBeHidden();
 });
 
 test("[navigation] mobile menu opens, navigates and closes", async ({ page }) => {

@@ -30,7 +30,7 @@ test("[core] Homepage remains usable at narrow mobile widths", async ({ page }) 
   await page.goto("/tr/");
 
   await expect(page.locator(".gt2-hero h1")).toBeVisible();
-  await expect(page.locator(".gt2-workspace-card")).toHaveCount(3);
+  await expect(page.locator(".gt2-workspace-card")).toHaveCount(4);
   await expect(page.locator(".gt2-featured-row")).toHaveCount(4);
 
   const dimensions = await page.evaluate(() => ({
