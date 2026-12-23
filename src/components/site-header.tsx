@@ -54,11 +54,7 @@ export function SiteHeader() {
   return (
     <header className={`${styles.header} site-header`}>
       <div className={`${styles.headerInner} header-inner`}>
-        <Link
-          href="/"
-          className={`${styles.brand} brand gunestools-brand`}
-          aria-label={t("home")}
-        >
+        <Link href="/" className={`${styles.brand} brand gunestools-brand`} aria-label={t("home")}>
           <Image
             src="/gunestools-logo.svg"
             alt=""
