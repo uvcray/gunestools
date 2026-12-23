@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { ArrowLeftRight, Copy, Download } from "lucide-react";
+import { ArrowLeftRight, Copy, Download, LoaderCircle } from "lucide-react";
 import { csvToJson, jsonToCsv } from "@/tools/csv-json-converter/logic";
 import { downloadText } from "@/lib/browser-files";
 import { validateFileSize } from "@/lib/file-validation";
@@ -31,6 +31,7 @@ const labels = {
     copyError: "Clipboard access is unavailable in this browser.",
     copied: "Copied to clipboard.",
     local: "Your data is converted locally in this browser.",
+    loading: "Reading file…",
     csv: "CSV → JSON",
     json: "JSON → CSV",
   },
@@ -53,6 +54,7 @@ const labels = {
     copyError: "Bu tarayıcıda panoya erişilemiyor.",
     copied: "Panoya kopyalandı.",
     local: "Verilerin bu tarayıcıda yerel olarak dönüştürülür.",
+    loading: "Dosya okunuyor…",
     csv: "CSV → JSON",
     json: "JSON → CSV",
   },
@@ -63,6 +65,7 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
   const [direction, setDirection] = useState<Direction>("csv");
   const [input, setInput] = useState("");
   const [fileName, setFileName] = useState("");
+  const [fileLoading, setFileLoading] = useState(false);
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
@@ -114,12 +117,15 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
         setError(t.fileTypeError);
         return;
       }
+      setFileLoading(true);
       try {
         const value = await file.text();
         setInput(value);
         setFileName(file.name);
       } catch {
         setError(t.error);
+      } finally {
+        setFileLoading(false);
       }
     },
     [t, toJson],
@@ -197,6 +203,11 @@ export function CsvConverterWorkspace({ locale }: { locale: Locale }) {
           }}
         />
       </label>
+      {fileLoading ? (
+        <p className="tool-hint" role="status" aria-live="polite">
+          <LoaderCircle className="spin" size={15} aria-hidden="true" /> {t.loading}
+        </p>
+      ) : null}
       <textarea
         className="tool-textarea gen-input"
         value={input}

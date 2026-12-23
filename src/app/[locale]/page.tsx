@@ -453,6 +453,45 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </span>
             </div>
           </Link>
+
+          <Link href="/analysis" className="gt2-workspace-card gt2-analysis-card" data-reveal>
+            <div className="gt2-workspace-card-top">
+              <span>04 / ANALYTICS</span>
+              <ArrowUpRight size={18} />
+            </div>
+            <div className="gt2-analysis-preview" aria-hidden="true">
+              <div className="gt2-analysis-preview-head">
+                <span>{tr ? "PERFORMANS ÖZETİ" : "PERFORMANCE OVERVIEW"}</span>
+                <i />
+              </div>
+              <div className="gt2-analysis-preview-metrics">
+                <span><b>3.8%</b><small>CVR</small></span>
+                <span><b>24.6%</b><small>{tr ? "MARJ" : "MARGIN"}</small></span>
+              </div>
+              <div className="gt2-analysis-chart">
+                <i /><i /><i /><i /><i /><i /><i /><i />
+              </div>
+              <div className="gt2-analysis-preview-foot">
+                <span>{tr ? "HAFTALIK TREND" : "WEEKLY TREND"}</span>
+                <b>+12.4%</b>
+              </div>
+            </div>
+            <div className="gt2-workspace-card-copy">
+              <div>
+                <BarChart3 size={17} />
+                <span>{tr ? "E-TİCARET ANALİZ ALANI" : "E-COMMERCE ANALYTICS"}</span>
+              </div>
+              <h3>{tr ? "Veriyi karara dönüştür." : "Turn data into decisions."}</h3>
+              <p>
+                {tr
+                  ? "Dönüşüm, kârlılık ve arama performansını tek yerde analiz et."
+                  : "Analyze conversion, profitability and search performance in one place."}
+              </p>
+              <span className="gt2-card-link">
+                {tr ? "Analiz araçlarını keşfet" : "Explore analytics"} <ArrowRight size={15} />
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 
@@ -484,20 +523,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </p>
             <Link href="/tools" className="gt2-primary-link">
               {tr ? "Tüm araçları keşfet" : "Explore all tools"} <ArrowUpRight size={16} />
-            </Link>
-            <Link href="/analysis" className="gt2-analysis-spotlight">
-              <span className="gt2-analysis-spotlight-icon">
-                <BarChart3 size={18} />
-              </span>
-              <span>
-                <b>{tr ? "E-ticaret analiz alanı" : "E-commerce analysis"}</b>
-                <small>
-                  {tr
-                    ? "CVR, kârlılık, A/B testleri ve daha fazlası · 5 araç"
-                    : "CVR, profitability, A/B tests and more · 5 tools"}
-                </small>
-              </span>
-              <ArrowUpRight size={17} />
             </Link>
           </div>
           <div className="gt2-featured-list" data-reveal>

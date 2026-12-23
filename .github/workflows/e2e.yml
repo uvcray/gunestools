@@ -2,9 +2,7 @@ name: End-to-end tests
 
 on:
   pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+    branches: [main, fix/tool-directory-drop-colors]
 
 permissions:
   contents: read
@@ -43,6 +41,8 @@ jobs:
       - run: npm run build
       - name: Core and navigation tests (desktop)
         run: npm run test:e2e -- --project=chromium --grep "\\[core\\]"
+      - name: Header navigation (desktop and mobile)
+        run: npm run test:e2e -- --project=chromium tests/e2e/header-navigation.spec.ts
       - name: PDF workflows (desktop)
         run: npm run test:e2e -- --project=chromium --grep "\\[pdf\\]"
       - name: Image workflows (desktop)

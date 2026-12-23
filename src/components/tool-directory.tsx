@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Search, ArrowUpRight, ArrowLeft } from "lucide-react";
+import { Search, ArrowUpRight, ArrowLeft, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
 type Item = {
@@ -61,21 +61,41 @@ export function ToolDirectory({ items, labels, locale }: Props) {
         <h1>{labels.title}</h1>
       </div>
       <div className="search-shell tool-directory-search">
-        <Search size={18} />
+        <Search size={18} aria-hidden="true" />
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && query) {
+              event.preventDefault();
+              setQuery("");
+            }
+          }}
           placeholder={labels.search}
           aria-label={labels.search}
         />
+        {query ? (
+          <button
+            type="button"
+            className="tool-directory-clear"
+            aria-label={locale === "tr" ? "Aramayı temizle" : "Clear search"}
+            onClick={() => setQuery("")}
+          >
+            <X size={15} aria-hidden="true" />
+          </button>
+        ) : null}
       </div>
-      <p className="tool-hint tool-directory-count" aria-live="polite">
+      <p className="tool-hint tool-directory-count" role="status" aria-live="polite">
         {results.length} {labels.result}
       </p>
       {groups.map((group) => (
-        <section className={`tool-category-section tools-accent-${group.id}`} key={group.id}>
+        <section
+          className={`tool-category-section tools-accent-${group.id}`}
+          key={group.id}
+          aria-labelledby={`tool-category-${group.id}`}
+        >
           <div className="tool-category-heading">
-            <h2>{group.label}</h2>
+            <h2 id={`tool-category-${group.id}`}>{group.label}</h2>
             <span>{group.items.length.toString().padStart(2, "0")}</span>
           </div>
           <div className="tool-directory-grid">
@@ -97,7 +117,16 @@ export function ToolDirectory({ items, labels, locale }: Props) {
           </div>
         </section>
       ))}
-      {!results.length ? <p className="calc-empty">{labels.empty}</p> : null}
+      {!results.length ? (
+        <div className="tool-directory-empty" role="status">
+          <p className="calc-empty">{labels.empty}</p>
+          {query ? (
+            <button type="button" className="secondary-button" onClick={() => setQuery("")}>
+              {locale === "tr" ? "Aramayı temizle" : "Clear search"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   );
 }

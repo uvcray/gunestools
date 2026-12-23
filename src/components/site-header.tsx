@@ -1,6 +1,8 @@
 "use client";
+
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import { Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeToggle } from "./theme-toggle";
 import styles from "./site-header.module.css";
@@ -9,6 +11,7 @@ const languages = [
   { code: "en", name: "English" },
   { code: "tr", name: "Türkçe" },
 ] as const;
+
 function LanguageFlag({ code }: { code: string }) {
   if (code === "tr")
     return (
@@ -32,12 +35,21 @@ function LanguageFlag({ code }: { code: string }) {
     </svg>
   );
 }
+
 export function SiteHeader() {
-  const t = useTranslations("Navigation"),
-    locale = useLocale(),
-    pathname = usePathname();
-  const onHome = pathname === "/",
-    onTools = pathname === "/tools";
+  const t = useTranslations("Navigation");
+  const locale = useLocale();
+  const pathname = usePathname();
+  const onTools = pathname === "/tools";
+  const onAnalysis = pathname.startsWith("/analysis");
+  const navigationLabel = locale === "tr" ? "Ana navigasyon" : "Main navigation";
+  const mobileMenuLabel = locale === "tr" ? "Menüyü aç veya kapat" : "Open or close menu";
+
+  const closeMobileMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const menu = event.currentTarget.closest("details");
+    if (menu) menu.open = false;
+  };
+
   return (
     <header className={`${styles.header} site-header`}>
       <div className={`${styles.headerInner} header-inner`}>
@@ -52,33 +64,60 @@ export function SiteHeader() {
             className={`${styles.brandLogo} brand-logo-image`}
           />
         </Link>
-        <nav
-          className={`${styles.navigation} desktop-nav`}
-          aria-label={locale === "tr" ? "Ana navigasyon" : "Main navigation"}
+
+        <details
+          data-testid="mobile-navigation"
+          className={styles.mobileMenu}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
         >
-          <Link
-            href="/"
-            className={`${styles.navigationLink} nav-link nav-link-home${onHome ? " active" : ""}`}
-            aria-current={onHome ? "page" : undefined}
-          >
-            {t("home")}
-          </Link>
-          <Link
-            href="/tools"
-            className={`${styles.navigationLink} nav-link nav-link-discover${onTools ? " active" : ""}`}
-            aria-current={onTools ? "page" : undefined}
-          >
-            {t("allTools")}
-          </Link>
-          <Link
-            href="/analysis"
-            className={`${styles.navigationLink} nav-link nav-link-analysis${pathname.startsWith("/analysis") ? " active" : ""}`}
-            aria-current={pathname.startsWith("/analysis") ? "page" : undefined}
-          >
-            {t("analysis")}
-          </Link>
-        </nav>
+          <summary className={styles.mobileMenuTrigger} aria-label={mobileMenuLabel}>
+            <Menu size={20} aria-hidden="true" />
+            <X size={20} aria-hidden="true" />
+          </summary>
+          <nav className={styles.mobileMenuPanel} aria-label={navigationLabel}>
+            <details className={styles.mobileToolsGroup} open={onTools || onAnalysis}>
+              <summary className={`${styles.mobileNavigationLink}${onTools || onAnalysis ? ` ${styles.mobileNavigationLinkActive}` : ""}`}>
+                {t("allTools")}
+              </summary>
+              <div className={styles.mobileSubmenu}>
+                <Link href="/tools" className={styles.mobileSubmenuLink} aria-current={onTools ? "page" : undefined} onClick={closeMobileMenu}>
+                  {locale === "tr" ? "Araç Dizini" : "Tool directory"}
+                </Link>
+                <Link href="/analysis" className={styles.mobileSubmenuLink} aria-current={onAnalysis ? "page" : undefined} onClick={closeMobileMenu}>
+                  {t("analysis")}
+                </Link>
+              </div>
+            </details>
+          </nav>
+        </details>
+
+
+
         <div className={`${styles.actions} header-actions`}>
+        <nav
+          data-testid="desktop-navigation"
+          className={`${styles.navigation} desktop-nav`}
+          aria-label={navigationLabel}
+        >
+          <details className={styles.toolsDropdown}>
+            <summary className={`${styles.navigationLink} nav-link-discover${onTools || onAnalysis ? ` ${styles.navigationLinkActive} active` : ""}`}>
+              {t("allTools")}
+            </summary>
+            <div className={styles.toolsDropdownPanel}>
+              <Link href="/tools" className={styles.toolsDropdownLink} aria-current={onTools ? "page" : undefined}>
+                {locale === "tr" ? "Tüm Araçlar" : "All tools"}
+              </Link>
+              <Link href="/analysis" className={styles.toolsDropdownLink} aria-current={onAnalysis ? "page" : undefined}>
+                {t("analysis")}
+              </Link>
+            </div>
+          </details>
+        </nav>
           <details
             className="language-menu"
             onKeyDown={(event) => {
