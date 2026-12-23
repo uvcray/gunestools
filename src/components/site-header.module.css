@@ -122,7 +122,7 @@
   transform: translateY(-1px);
 }
 
-.header.site-header :global(.nav-link):focus-visible,
+.header.site-header .navigationLink:focus-visible,
 .header.site-header .mobileMenuTrigger:focus-visible,
 .header.site-header .mobileNavigationLink:focus-visible,
 .header.site-header .actionControl:focus-visible {
