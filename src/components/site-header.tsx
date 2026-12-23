@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeToggle } from "./theme-toggle";
 import styles from "./site-header.module.css";
@@ -77,8 +77,7 @@ export function SiteHeader() {
           }}
         >
           <summary className={styles.mobileMenuTrigger} aria-label={mobileMenuLabel}>
-            <Menu size={19} aria-hidden="true" />
-            <X size={19} aria-hidden="true" />
+            <Menu size={20} aria-hidden="true" />
           </summary>
           <nav className={styles.mobileMenuPanel} aria-label={navigationLabel}>
             <Link
