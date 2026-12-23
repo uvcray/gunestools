@@ -7290,3 +7290,126 @@ a {
   .tool-directory-clear { transition: none; }
   .tool-directory-card:hover { transform: none; }
 }
+
+
+/* Analysis workspaces: consistent responsive layout and readable result surfaces. */
+.gt2-tool-page .gen-workspace {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+.gt2-tool-page .gen-workspace > *,
+.gt2-tool-page .workspace-card,
+.gt2-tool-page .field-grid,
+.gt2-tool-page .calc-field {
+  min-width: 0;
+}
+.gt2-tool-page .gen-workspace > .workspace-card {
+  width: 100%;
+  max-width: none;
+}
+.gt2-tool-page .workspace-card > h3 {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.gt2-tool-page .workspace-card .field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.gt2-tool-page .workspace-card .calc-field input,
+.gt2-tool-page .workspace-card .calc-field select,
+.gt2-tool-page .workspace-card .calc-field textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.gt2-tool-page .analysis-data-import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.gt2-tool-page .analysis-data-import .secondary-button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.gt2-tool-page .workspace-card .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.gt2-tool-page .workspace-card .data-table {
+  min-width: 420px;
+}
+.gt2-tool-page .workspace-card [role="alert"] {
+  overflow-wrap: anywhere;
+}
+.gt2-tool-page .workspace-card .field-grid > div,
+.gt2-tool-page .workspace-card .field-grid > article {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+.gt2-tool-page .workspace-card .field-grid > div > span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.gt2-tool-page .workspace-card .field-grid > div > strong {
+  display: block;
+  margin-top: 7px;
+  font-size: clamp(15px, 2vw, 19px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.gt2-tool-page .workspace-card .field-grid > article > strong {
+  overflow-wrap: anywhere;
+}
+.gt2-tool-page .workspace-card button:focus-visible,
+.gt2-tool-page .workspace-card input:focus-visible,
+.gt2-tool-page .workspace-card select:focus-visible,
+.gt2-tool-page .workspace-card textarea:focus-visible {
+  outline: 2px solid var(--gunestools-accent-strong);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .gt2-tool-page .gen-workspace {
+    gap: 12px;
+  }
+  .gt2-tool-page .gen-workspace > .workspace-card {
+    padding: 16px;
+  }
+  .gt2-tool-page .workspace-card .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  .gt2-tool-page .workspace-card .data-table {
+    min-width: 390px;
+  }
+}
+@media (max-width: 420px) {
+  .gt2-tool-page .gen-workspace > .workspace-card {
+    padding: 13px;
+  }
+  .gt2-tool-page .analysis-data-import .secondary-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt2-tool-page .gen-workspace *,
+  .gt2-tool-page .gen-workspace *::before,
+  .gt2-tool-page .gen-workspace *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

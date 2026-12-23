@@ -121,3 +121,33 @@ test("[core] tool directory supports clearing search and narrow layouts", async 
   }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+
+test("[analysis] analysis workspaces remain usable on narrow screens", async ({ page }) => {
+  for (const route of [
+    "/tr/analysis/cvr-drop-analysis",
+    "/tr/analysis/search-gap-analyzer",
+    "/tr/analysis/profitability-analysis",
+  ]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route);
+    await expect(page.locator(".gen-workspace")).toBeVisible();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    expect(
+      dimensions.document,
+      `Unexpected horizontal overflow on ${route}`,
+    ).toBeLessThanOrEqual(dimensions.viewport);
+  }
+});
+
+test("[analysis] search gap workspace supports imported and pasted data on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/tr/analysis/search-gap-analyzer");
+  await expect(page.getByRole("textbox", { name: "Arama verileri" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: /İsteğe bağlı katalog/ })).toBeVisible();
+  await page.getByRole("button", { name: "Analiz et" }).click();
+  await expect(page.getByRole("heading", { name: "Bulgular" })).toBeVisible();
+});
