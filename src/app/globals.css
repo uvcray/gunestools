@@ -7413,3 +7413,88 @@ a {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* Fourth homepage workspace card: e-commerce analytics */
+.gt2-analysis-preview {
+  display: flex;
+  min-height: 230px;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--gunestools-accent) 20%, var(--line));
+  background:
+    radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--gunestools-accent) 13%, transparent), transparent 45%),
+    var(--soft);
+}
+.gt2-analysis-preview-head,
+.gt2-analysis-preview-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+.gt2-analysis-preview-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ca987;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #3ca987 14%, transparent);
+}
+.gt2-analysis-preview-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.gt2-analysis-preview-metrics > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+.gt2-analysis-preview-metrics b {
+  color: var(--text);
+  font-size: 23px;
+  letter-spacing: -.05em;
+}
+.gt2-analysis-preview-metrics small {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.gt2-analysis-chart {
+  display: flex;
+  height: 55px;
+  align-items: end;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 17px, var(--line) 18px);
+}
+.gt2-analysis-chart i {
+  width: 9%;
+  height: 32%;
+  background: color-mix(in srgb, var(--gunestools-accent) 58%, var(--surface));
+}
+.gt2-analysis-chart i:nth-child(2) { height: 48%; }
+.gt2-analysis-chart i:nth-child(3) { height: 41%; }
+.gt2-analysis-chart i:nth-child(4) { height: 65%; }
+.gt2-analysis-chart i:nth-child(5) { height: 58%; }
+.gt2-analysis-chart i:nth-child(6) { height: 78%; }
+.gt2-analysis-chart i:nth-child(7) { height: 70%; }
+.gt2-analysis-chart i:nth-child(8) { height: 94%; }
+.gt2-analysis-preview-foot b {
+  color: #299b79;
+  font-size: 12px;
+  letter-spacing: 0;
+}
