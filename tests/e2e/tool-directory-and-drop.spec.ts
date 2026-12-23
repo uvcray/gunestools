@@ -100,3 +100,24 @@ test("[analysis] CVR imports XLSX", async ({ page }) => {
   await expect(page.getByText("cvr.xlsx")).toBeVisible();
   await expect(page.locator('input[value="1200"]')).toHaveCount(1);
 });
+
+
+test("[core] tool directory supports clearing search and narrow layouts", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tr/tools");
+
+  const search = page.getByRole("textbox", { name: /Araçları adına veya işlevine göre ara/ });
+  await search.fill("olmayan-arac");
+  await expect(page.getByRole("status").first()).toContainText("0");
+  await expect(page.getByText("Aramanla eşleşen araç bulunamadı.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Aramayı temizle" }).first().click();
+  await expect(search).toHaveValue("");
+  await expect(page.locator(".tool-directory-card")).toHaveCount(39);
+
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+});
