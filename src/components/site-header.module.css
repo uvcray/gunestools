@@ -386,3 +386,89 @@
     gap: 4px !important;
   }
 }
+
+
+/* Navigation refinement: contained vertical mobile menu and a visibly grouped desktop bar. */
+.header.site-header .navigation {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 5px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: var(--surface) !important;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.header.site-header .navigationLink {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  padding: 0 17px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  color: var(--muted) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+.header.site-header .navigationLinkActive {
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+  background: var(--bg) !important;
+  box-shadow: 0 1px 3px #0000000d !important;
+}
+
+@media (max-width: 720px) {
+  .header.site-header .navigation {
+    display: none !important;
+  }
+
+  .header.site-header .mobileMenuPanel {
+    position: absolute !important;
+    z-index: 100 !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    width: min(270px, calc(100vw - 24px)) !important;
+    min-width: 210px !important;
+    padding: 10px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 14px !important;
+    background: var(--surface) !important;
+    box-shadow: 0 16px 40px #00000030 !important;
+  }
+
+  .header.site-header .mobileNavigationLink {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 0 14px !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    color: var(--text) !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+  }
+
+  .header.site-header .mobileNavigationLinkActive {
+    border-color: var(--line) !important;
+    background: var(--bg) !important;
+  }
+}
