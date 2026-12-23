@@ -7031,3 +7031,83 @@ a {
     transition: none;
   }
 }
+
+
+/* Mobile header layout correction: keep one compact row and use the dedicated menu. */
+@media (max-width: 720px) {
+  .site-header .header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 40px auto !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    min-height: 66px !important;
+    height: 66px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .site-header .brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .site-header [data-testid="mobile-navigation"] {
+    display: block !important;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    align-self: center;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    z-index: 80;
+  }
+
+  .site-header .desktop-nav {
+    display: none !important;
+  }
+
+  .site-header .header-actions {
+    display: flex !important;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0;
+    margin: 0 !important;
+  }
+
+  .site-header [data-testid="mobile-navigation"] > summary {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+  }
+
+  .site-header [data-testid="mobile-navigation"] .mobileMenuPanel {
+    right: 0;
+    top: calc(100% + 10px);
+  }
+}
+
+@media (max-width: 390px) {
+  .site-header .header-inner {
+    grid-template-columns: minmax(0, 1fr) 38px auto !important;
+    column-gap: 5px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .site-header .brand-logo-image {
+    width: 54px;
+    height: auto;
+  }
+
+  .site-header .header-actions {
+    gap: 4px !important;
+  }
+}
