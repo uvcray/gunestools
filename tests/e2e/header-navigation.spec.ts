@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("[navigation] desktop header keeps tools and analysis as primary destinations", async ({ page }) => {
+test("[core] [navigation] desktop header keeps tools and analysis as primary destinations", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/tr");
 

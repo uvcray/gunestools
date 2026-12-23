@@ -8,7 +8,7 @@ test("[core] Homepage reveals its workspaces as sections enter view", async ({ p
   await expect(hero).toHaveClass(/is-visible/);
 
   const cards = page.locator(".gt2-workspace-card[data-reveal]");
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
   await cards.first().scrollIntoViewIfNeeded();
   await expect(cards.first()).toHaveClass(/is-visible/);
   await cards.last().scrollIntoViewIfNeeded();
