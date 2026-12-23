@@ -70,7 +70,15 @@ export function SiteHeader() {
           />
         </Link>
 
-        <details className={styles.mobileMenu}>
+        <details
+          className={styles.mobileMenu}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
+        >
           <summary className={styles.mobileMenuTrigger} aria-label={mobileMenuLabel}>
             <Menu size={19} aria-hidden="true" />
             <X size={19} aria-hidden="true" />
