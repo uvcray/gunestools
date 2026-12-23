@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
 
-test("[core] [navigation] desktop header keeps tools and analysis as primary destinations", async ({ page }) => {
+test("[core] [navigation] desktop tools menu contains the directory and analysis", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/tr");
 
   const navigation = page.getByTestId("desktop-navigation");
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole("link", { name: "Araçlar" })).toBeVisible();
-  await expect(navigation.getByRole("link", { name: "Analiz" })).toBeVisible();
+  const toolsMenu = navigation.locator("details");
+  await expect(toolsMenu.locator("summary")).toHaveText("Araçlar");
+  await toolsMenu.locator("summary").click();
+  await expect(toolsMenu.getByRole("link", { name: "Tüm Araçlar" })).toBeVisible();
+  await expect(toolsMenu.getByRole("link", { name: "Analiz" })).toBeVisible();
   await expect(navigation.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Ana sayfa" })).toBeVisible();
   await expect(page.getByTestId("mobile-navigation").locator("nav")).toBeHidden();
@@ -26,7 +29,8 @@ test("[navigation] mobile menu opens, navigates and closes", async ({ page }) =>
   await expect(panel).toBeVisible();
   await expect(mobileMenu.locator("summary svg")).toHaveCount(2);
   await expect(mobileMenu.locator("summary svg").nth(1)).toBeVisible();
-  await expect(panel.getByRole("link", { name: "Araçlar" })).toBeVisible();
+  await expect(panel.locator("details > summary")).toHaveText("Araçlar");
+  await expect(panel.getByRole("link", { name: "Tüm Araçlar" })).toBeVisible();
   await expect(panel.getByRole("link", { name: "Analiz" })).toBeVisible();
   await expect(panel.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
 

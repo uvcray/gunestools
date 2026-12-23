@@ -472,3 +472,31 @@
     background: var(--bg) !important;
   }
 }
+
+/* Tools menu groups the directory and analysis workspace. */
+.header.site-header .toolsDropdown,
+.header.site-header .mobileToolsGroup { position: relative; }
+.header.site-header .toolsDropdown > summary,
+.header.site-header .mobileToolsGroup > summary { list-style: none; cursor: pointer; }
+.header.site-header .toolsDropdown > summary::-webkit-details-marker,
+.header.site-header .mobileToolsGroup > summary::-webkit-details-marker { display: none; }
+.header.site-header .toolsDropdownPanel {
+  position: absolute; z-index: 90; top: calc(100% + 9px); left: 0;
+  display: grid; min-width: 180px; gap: 4px; padding: 7px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); box-shadow: 0 14px 36px #00000024;
+}
+.header.site-header .toolsDropdownLink,
+.header.site-header .mobileSubmenuLink {
+  display: flex; align-items: center; min-height: 40px; padding: 0 12px;
+  border-radius: 8px; color: var(--text); font-size: 12px;
+  font-weight: 600; white-space: nowrap;
+}
+.header.site-header .toolsDropdownLink:hover,
+.header.site-header .mobileSubmenuLink:hover,
+.header.site-header .toolsDropdownLink[aria-current="page"],
+.header.site-header .mobileSubmenuLink[aria-current="page"] { background: var(--bg); }
+.header.site-header .mobileToolsGroup { width: 100%; }
+.header.site-header .mobileSubmenu { display: grid; gap: 3px; padding: 3px 0 4px 12px; }
+.header.site-header .mobileSubmenuLink { min-height: 40px; font-size: 13px; }
+@media (max-width: 720px) { .header.site-header .toolsDropdown { display: none; } }

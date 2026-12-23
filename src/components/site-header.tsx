@@ -80,22 +80,19 @@ export function SiteHeader() {
             <X size={20} aria-hidden="true" />
           </summary>
           <nav className={styles.mobileMenuPanel} aria-label={navigationLabel}>
-            <Link
-              href="/tools"
-              className={`${styles.mobileNavigationLink}${onTools ? ` ${styles.mobileNavigationLinkActive}` : ""}`}
-              aria-current={onTools ? "page" : undefined}
-              onClick={closeMobileMenu}
-            >
-              {t("allTools")}
-            </Link>
-            <Link
-              href="/analysis"
-              className={`${styles.mobileNavigationLink}${onAnalysis ? ` ${styles.mobileNavigationLinkActive}` : ""}`}
-              aria-current={onAnalysis ? "page" : undefined}
-              onClick={closeMobileMenu}
-            >
-              {t("analysis")}
-            </Link>
+            <details className={styles.mobileToolsGroup} open={onTools || onAnalysis}>
+              <summary className={`${styles.mobileNavigationLink}${onTools || onAnalysis ? ` ${styles.mobileNavigationLinkActive}` : ""}`}>
+                {t("allTools")}
+              </summary>
+              <div className={styles.mobileSubmenu}>
+                <Link href="/tools" className={styles.mobileSubmenuLink} aria-current={onTools ? "page" : undefined} onClick={closeMobileMenu}>
+                  {locale === "tr" ? "Tüm Araçlar" : "All tools"}
+                </Link>
+                <Link href="/analysis" className={styles.mobileSubmenuLink} aria-current={onAnalysis ? "page" : undefined} onClick={closeMobileMenu}>
+                  {t("analysis")}
+                </Link>
+              </div>
+            </details>
           </nav>
         </details>
 
@@ -104,20 +101,19 @@ export function SiteHeader() {
           className={`${styles.navigation} desktop-nav`}
           aria-label={navigationLabel}
         >
-          <Link
-            href="/tools"
-            className={`${styles.navigationLink}${onTools ? ` ${styles.navigationLinkActive}` : ""}`}
-            aria-current={onTools ? "page" : undefined}
-          >
-            {t("allTools")}
-          </Link>
-          <Link
-            href="/analysis"
-            className={`${styles.navigationLink}${onAnalysis ? ` ${styles.navigationLinkActive}` : ""}`}
-            aria-current={onAnalysis ? "page" : undefined}
-          >
-            {t("analysis")}
-          </Link>
+          <details className={styles.toolsDropdown}>
+            <summary className={`${styles.navigationLink}${onTools || onAnalysis ? ` ${styles.navigationLinkActive}` : ""}`}>
+              {t("allTools")}
+            </summary>
+            <div className={styles.toolsDropdownPanel}>
+              <Link href="/tools" className={styles.toolsDropdownLink} aria-current={onTools ? "page" : undefined}>
+                {locale === "tr" ? "Tüm Araçlar" : "All tools"}
+              </Link>
+              <Link href="/analysis" className={styles.toolsDropdownLink} aria-current={onAnalysis ? "page" : undefined}>
+                {t("analysis")}
+              </Link>
+            </div>
+          </details>
         </nav>
 
         <div className={`${styles.actions} header-actions`}>
