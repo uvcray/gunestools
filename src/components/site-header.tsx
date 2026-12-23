@@ -71,6 +71,7 @@ export function SiteHeader() {
         </Link>
 
         <details
+          data-testid="mobile-navigation"
           className={styles.mobileMenu}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
@@ -111,7 +112,11 @@ export function SiteHeader() {
           </nav>
         </details>
 
-        <nav className={`${styles.navigation} desktop-nav`} aria-label={navigationLabel}>
+        <nav
+          data-testid="desktop-navigation"
+          className={`${styles.navigation} desktop-nav`}
+          aria-label={navigationLabel}
+        >
           <Link
             href="/"
             className={`${styles.navigationLink}${onHome ? ` ${styles.navigationLinkActive}` : ""}`}
