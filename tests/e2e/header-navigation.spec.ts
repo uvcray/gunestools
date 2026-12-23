@@ -36,12 +36,12 @@ test("[navigation] mobile menu opens, navigates and closes", async ({ page }) =>
   const mobileMenu = page.getByTestId("mobile-navigation");
   await expect(mobileMenu).toBeVisible();
 
-  await mobileMenu.locator(":scope > details > summary").click();
+  await mobileMenu.locator(":scope > summary").click();
   const panel = mobileMenu.locator("nav");
   await expect(panel).toBeVisible();
-  await expect(mobileMenu.locator(":scope > details > summary svg")).toHaveCount(2);
+  await expect(mobileMenu.locator(":scope > summary svg")).toHaveCount(2);
   await expect(
-    mobileMenu.locator(":scope > details > summary svg").nth(1),
+    mobileMenu.locator(":scope > summary svg").nth(1),
   ).toBeVisible();
   await expect(panel.locator("details > summary")).toHaveText("Araçlar");
   await expect(panel.getByRole("link", { name: "Tüm Araçlar" })).toBeVisible();
@@ -65,7 +65,7 @@ test("[navigation] mobile menu closes with Escape and restores focus", async ({ 
   await page.goto("/tr");
 
   const mobileMenu = page.getByTestId("mobile-navigation");
-  const trigger = mobileMenu.locator(":scope > details > summary");
+  const trigger = mobileMenu.locator(":scope > summary");
   await trigger.click();
   await expect(mobileMenu.locator("nav")).toBeVisible();
 
