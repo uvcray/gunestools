@@ -7111,3 +7111,124 @@ a {
     gap: 4px !important;
   }
 }
+
+
+/* Homepage polish: clearer card affordances, accessible focus, and paced list reveals. */
+.gt2-workspace-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 12px 34px #20251a0b;
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    background-color 280ms ease;
+}
+
+.gt2-workspace-card:focus-visible,
+.gt2-featured-row:focus-visible,
+.gt2-primary-link:focus-visible,
+.gt2-analysis-spotlight:focus-visible {
+  outline: 2px solid var(--gunestools-accent-strong);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gt2-workspace-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--gunestools-accent) 55%, var(--line));
+    box-shadow: 0 22px 48px #20251a18;
+  }
+
+  .gt2-workspace-card:hover .gt2-card-link svg {
+    transform: translateX(5px);
+  }
+
+  .gt2-featured-row:hover {
+    padding-left: 12px;
+    padding-right: 8px;
+    background: #ffffff08;
+  }
+}
+
+.gt2-card-link svg {
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gt2-motion-ready .gt2-featured-list[data-reveal].is-visible .gt2-featured-row {
+  animation: gt2-featured-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.gt2-motion-ready .gt2-featured-list[data-reveal].is-visible .gt2-featured-row:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.gt2-motion-ready .gt2-featured-list[data-reveal].is-visible .gt2-featured-row:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.gt2-motion-ready .gt2-featured-list[data-reveal].is-visible .gt2-featured-row:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+@keyframes gt2-featured-enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.gt2-primary-link {
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gt2-primary-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #00000024;
+  }
+}
+
+@media (max-width: 420px) {
+  .gt2-hero h1 {
+    font-size: clamp(42px, 12.5vw, 53px);
+    overflow-wrap: normal;
+  }
+
+  .gt2-featured-copy small {
+    white-space: normal;
+  }
+
+  .gt2-featured-row {
+    gap: 10px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .gt2-featured-icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt2-workspace-card,
+  .gt2-card-link svg,
+  .gt2-primary-link,
+  .gt2-featured-row {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
