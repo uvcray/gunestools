@@ -11,6 +11,7 @@ import {
 } from "@/lib/file-validation";
 import { Download, ImagePlus } from "lucide-react";
 import { formatFileSize } from "@/lib/browser-files";
+import { FileLoadingBanner } from "@/components/ui/file-loading-banner";
 import { heightForWidth, widthForHeight } from "@/tools/image-resizer/logic";
 
 type Props = { slug: string; locale: "en" | "tr" };
@@ -79,6 +80,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
   const [output, setOutput] = useState("");
   const [outputSize, setOutputSize] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [loadingFile, setLoadingFile] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
 
@@ -112,6 +114,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
       setError(t("errorType"));
       return;
     }
+    setLoadingFile(true);
     try {
       let inputBlob: Blob = file;
       if (isHeic) {
@@ -119,6 +122,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
         inputBlob = await heicTo({ blob: file, type: "image/jpeg", quality: 0.94 });
       } else if (!(await hasCommonImageSignature(file))) {
         setError(t("errorType"));
+        setLoadingFile(false);
         return;
       }
       const url = URL.createObjectURL(inputBlob);
@@ -127,6 +131,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
         if (!validateImageDimensions(image.naturalWidth, image.naturalHeight).ok) {
           URL.revokeObjectURL(url);
           setError(t("errorSize"));
+          setLoadingFile(false);
           return;
         }
         setSrc(url);
@@ -137,14 +142,17 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
         setTargetWidth(image.naturalWidth);
         setTargetHeight(image.naturalHeight);
         setStatus(t("success"));
+        setLoadingFile(false);
       };
       image.onerror = () => {
         URL.revokeObjectURL(url);
         setError(t("errorType"));
+        setLoadingFile(false);
       };
       image.src = url;
     } catch {
       setError(t("errorType"));
+      setLoadingFile(false);
     }
   };
 
@@ -216,6 +224,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
 
   return (
     <div className="workspace-card image-workspace">
+      {loadingFile ? <FileLoadingBanner /> : null}
       {!src ? (
         <label className="image-upload">
           <ImagePlus size={27} />
@@ -228,7 +237,7 @@ export function ImageToolWorkspace({ slug, locale }: Props) {
                 ? "image/png,image/jpeg,image/webp,image/gif,image/bmp,.heic,.heif,image/heic,image/heif"
                 : "image/png,image/jpeg,image/webp,image/gif,image/bmp"
             }
-            disabled={busy}
+            disabled={busy || loadingFile}
             onChange={(event) => void onFile(event.target.files?.[0])}
           />
         </label>

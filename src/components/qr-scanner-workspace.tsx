@@ -8,6 +8,7 @@ import {
   validateImageDimensions,
 } from "@/lib/file-validation";
 import { Camera, CameraOff, ImagePlus, Copy } from "lucide-react";
+import { FileLoadingBanner } from "@/components/ui/file-loading-banner";
 type Props = { embedded?: boolean };
 type Detector = {
   detect: (source: ImageBitmap | HTMLVideoElement) => Promise<{ rawValue: string }[]>;
@@ -24,6 +25,7 @@ export function QrScannerWorkspace({ embedded = false }: Props) {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
   const [scanning, setScanning] = useState(false);
+  const [loadingFile, setLoadingFile] = useState(false);
   const getDetector = () => {
     const Ctor = (window as unknown as { BarcodeDetector?: DetectorCtor }).BarcodeDetector;
     return Ctor ? new Ctor({ formats: ["qr_code"] }) : null;
@@ -41,20 +43,21 @@ export function QrScannerWorkspace({ embedded = false }: Props) {
     setError("");
     setResult("");
     if (!file) return;
-    if (
-      file.size <= 0 ||
-      file.size > FILE_LIMITS.imageBytes ||
-      !(await hasCommonImageSignature(file))
-    ) {
-      setError(t("fileError"));
-      return;
-    }
-    const detector = getDetector();
-    if (!detector) {
-      setError(t("unsupported"));
-      return;
-    }
+    setLoadingFile(true);
     try {
+      if (
+        file.size <= 0 ||
+        file.size > FILE_LIMITS.imageBytes ||
+        !(await hasCommonImageSignature(file))
+      ) {
+        setError(t("fileError"));
+        return;
+      }
+      const detector = getDetector();
+      if (!detector) {
+        setError(t("unsupported"));
+        return;
+      }
       const bitmap = await createImageBitmap(file);
       try {
         if (!validateImageDimensions(bitmap.width, bitmap.height).ok) {
@@ -69,6 +72,8 @@ export function QrScannerWorkspace({ embedded = false }: Props) {
       }
     } catch {
       setError(t("empty"));
+    } finally {
+      setLoadingFile(false);
     }
   };
   useGlobalFileDrop((files) => {
@@ -132,6 +137,7 @@ export function QrScannerWorkspace({ embedded = false }: Props) {
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
+            disabled={loadingFile}
             onChange={(e) => {
               void scanFile(e.target.files?.[0]);
             }}
@@ -145,6 +151,7 @@ export function QrScannerWorkspace({ embedded = false }: Props) {
           </button>
         </div>
       </div>
+      {loadingFile ? <FileLoadingBanner /> : null}
       {result ? (
         <div className="result-area">
           <div className="workspace-heading">

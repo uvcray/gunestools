@@ -1,5 +1,7 @@
 "use client";
 
+import { FileLoadingBanner } from "@/components/ui/file-loading-banner";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Download, Eye, EyeOff, FilePlus2, Save, ZoomIn, ZoomOut } from "lucide-react";
@@ -319,11 +321,7 @@ export function PsdEditorWorkspace() {
         </div>
       </div>
       <p className="psd-editor-hint">{t("hint")}</p>
-      {busy ? (
-        <p className="psd-editor-status" role="status">
-          {t("loading")}
-        </p>
-      ) : null}
+      {busy ? <FileLoadingBanner detail={t("loading")} /> : null}
       {error ? (
         <p className="image-error" role="alert">
           {error}

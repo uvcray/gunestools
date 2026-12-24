@@ -9,6 +9,7 @@ import {
   validatePdfPageCount,
 } from "@/lib/file-validation";
 import { Download, FilePlus2, LoaderCircle, Trash2, ArrowUp, ArrowDown } from "lucide-react";
+import { FileLoadingBanner } from "@/components/ui/file-loading-banner";
 import { downloadBlob as save } from "@/lib/browser-files";
 import notoSansLatinExt from "@fontsource/noto-sans/files/noto-sans-latin-ext-400-normal.woff2";
 export function PdfAdvancedWorkspace() {
@@ -21,6 +22,7 @@ export function PdfAdvancedWorkspace() {
   const [order, setOrder] = useState<number[]>([]);
   const [removed, setRemoved] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
+  const [loadingFile, setLoadingFile] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Blob | null>(null);
   const [signature, setSignature] = useState("");
@@ -36,12 +38,13 @@ export function PdfAdvancedWorkspace() {
     setResult(null);
     setError("");
     setStatus("");
-    const metadata = validatePdfMetadata(f);
-    if (!metadata.ok || !(await hasPdfSignature(f))) {
-      setError(t("format"));
-      return;
-    }
+    setLoadingFile(true);
     try {
+      const metadata = validatePdfMetadata(f);
+      if (!metadata.ok || !(await hasPdfSignature(f))) {
+        setError(t("format"));
+        return;
+      }
       const { PDFDocument } = await import("pdf-lib");
       const d = await PDFDocument.load(await f.arrayBuffer());
       if (!validatePdfPageCount(d.getPageCount()).ok) {
@@ -53,6 +56,8 @@ export function PdfAdvancedWorkspace() {
       setRemoved([]);
     } catch {
       setError(t("error"));
+    } finally {
+      setLoadingFile(false);
     }
   };
   useGlobalFileDrop((files, target) => {
@@ -220,13 +225,14 @@ export function PdfAdvancedWorkspace() {
         <input
           type="file"
           accept="application/pdf,.pdf"
-          disabled={busy}
+          disabled={busy || loadingFile}
           onChange={(e) => {
             const f = e.target.files?.[0];
             if (f) void load(f);
           }}
         />
       </label>
+      {loadingFile ? <FileLoadingBanner /> : null}
       {file ? (
         <>
           <div className="pdf-list-heading">

@@ -1251,3 +1251,53 @@
     display: none;
   }
 }
+
+/* Shared file-upload loading banner */
+.el-file-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent-forest) 30%, var(--line));
+  border-radius: var(--radius-control);
+  background: var(--accent-forest-soft);
+  color: var(--accent-forest);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.el-file-loading > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.el-file-loading strong {
+  font-weight: 650;
+}
+
+.el-file-loading small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.el-spin {
+  flex: 0 0 auto;
+  animation: el-spin 850ms linear infinite;
+}
+
+@keyframes el-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-spin {
+    animation: none;
+  }
+}

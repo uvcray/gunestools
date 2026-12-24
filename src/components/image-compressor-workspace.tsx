@@ -5,6 +5,7 @@ import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { useTranslations } from "next-intl";
 import { Download, FileArchive, FilePlus2, LoaderCircle, Trash2, XCircle } from "lucide-react";
 import { downloadBlob, formatFileSize } from "@/lib/browser-files";
+import { FileLoadingBanner } from "@/components/ui/file-loading-banner";
 import { findBestImageEncoding } from "@/tools/image-compressor/logic";
 import {
   FILE_LIMITS,
@@ -428,12 +429,7 @@ export function ImageCompressorWorkspace() {
           }}
         />
       </label>
-      {adding ? (
-        <p className="image-compressor-loading" role="status">
-          <LoaderCircle className="spin" size={15} />
-          {t("adding")}
-        </p>
-      ) : null}
+      {adding ? <FileLoadingBanner detail={t("adding")} /> : null}
       <div className="pdf-settings">
         <label>
           {t("target")} (MB)

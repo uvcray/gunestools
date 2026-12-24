@@ -6,6 +6,7 @@ import { FileUp } from "lucide-react";
 import { parseCsv } from "@/lib/csv";
 
 import { useTranslations } from "next-intl";
+import { FileLoadingBanner } from "@/components/ui/file-loading-banner";
 
 type Props = {
   locale?: "en" | "tr";
@@ -270,6 +271,7 @@ export function AnalysisDataImport({ onLoad }: Props) {
           }}
         />
       </label>
+      {busy ? <FileLoadingBanner detail={t("reading")} /> : null}
       {error ? (
         <p className="gen-error" role="alert">
           {error}

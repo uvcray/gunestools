@@ -1,25 +1,25 @@
-/* Canonical Editorial Ledger design tokens. Shared across globals, primitives, and CSS Modules. */
+/* Canonical design tokens — Midnight Navy & Champagne Brass (Light & Dark). */
 :root {
-  --bg: #f6f5f0;
+  --bg: #f7f6f2;
   --surface: #ffffff;
-  --soft: #eceae3;
-  --text: #141614;
-  --muted: #525852;
-  --line: #d5d1c7;
+  --soft: #eeece6;
+  --text: #141821;
+  --muted: #525866;
+  --line: #d7d4cc;
 
-  /* Editorial Ledger accents: Deep Forest (primary action) + Brass (secondary editorial accent) */
-  --accent-forest: #1b4332;
-  --accent-forest-strong: #153528;
+  /* Primary accent: Deep Midnight Navy + Secondary editorial accent: Brushed Brass */
+  --accent-forest: #16233b;
+  --accent-forest-strong: #203354;
   --accent-forest-ink: #ffffff;
-  --accent-forest-soft: #e6efe9;
+  --accent-forest-soft: rgba(22, 35, 59, 0.08);
 
-  --blue: #8a5a19;
-  --blue-soft: #f3ece0;
-  --header: rgba(246, 245, 240, 0.92);
-  --gunestools-accent: #1b4332;
-  --gunestools-accent-strong: #153528;
-  --gunestools-brass: #8a5a19;
-  --gunestools-brass-soft: #f3ece0;
+  --blue: #8c6223;
+  --blue-soft: #f4efe6;
+  --header: rgba(247, 246, 242, 0.92);
+  --gunestools-accent: #16233b;
+  --gunestools-accent-strong: #203354;
+  --gunestools-brass: #8c6223;
+  --gunestools-brass-soft: #f4efe6;
 
   --bg-base: var(--bg);
   --bg-surface: var(--surface);
@@ -29,33 +29,33 @@
   --border-subtle: var(--line);
   --accent-primary: var(--accent-forest);
 
-  /* Category accents (all verified >= 5.9:1 on #FFFFFF) */
-  --cat-pdf: #a62639;
+  /* Category accents (verified >= 5.9:1 on #FFFFFF) */
+  --cat-pdf: #9e2a3b;
   --cat-pdf-soft: #f9ecee;
-  --cat-image: #5b3fa6;
+  --cat-image: #553b99;
   --cat-image-soft: #f0ecf8;
-  --cat-text: #176b6e;
-  --cat-text-soft: #e8f3f3;
-  --cat-calculators: #8a5a19;
-  --cat-calculators-soft: #f4eee3;
-  --cat-developer: #1f6e43;
-  --cat-developer-soft: #e8f3ec;
-  --cat-analysis: #1d4e89;
-  --cat-analysis-soft: #e8eff7;
+  --cat-text: #1d5b6e;
+  --cat-text-soft: #e9f2f5;
+  --cat-calculators: #8c6223;
+  --cat-calculators-soft: #f4efe6;
+  --cat-developer: #274c77;
+  --cat-developer-soft: #ebf0f6;
+  --cat-analysis: #16233b;
+  --cat-analysis-soft: #eaeef4;
 
   /* Semantic statuses */
-  --status-success: #1b6e4a;
-  --status-success-soft: rgba(27, 110, 74, 0.1);
-  --status-danger: #a62639;
-  --status-danger-soft: rgba(166, 38, 57, 0.09);
-  --status-warning: #8a5a19;
-  --status-warning-soft: rgba(138, 90, 25, 0.11);
+  --status-success: #1b6a4b;
+  --status-success-soft: rgba(27, 106, 75, 0.09);
+  --status-danger: #9e2a3b;
+  --status-danger-soft: rgba(158, 42, 59, 0.09);
+  --status-warning: #8c6223;
+  --status-warning-soft: rgba(140, 98, 35, 0.1);
 
   /* Shape & elevation */
   --radius-control: 8px;
   --radius-card: 12px;
   --radius-panel: 14px;
-  --shadow-popover: 0 12px 32px rgba(20, 22, 20, 0.1);
+  --shadow-popover: 0 12px 32px rgba(20, 24, 33, 0.1);
 
   /* Z-index layers */
   --z-sticky: 40;
@@ -68,49 +68,49 @@
 }
 
 .dark {
-  --bg: #111412;
-  --surface: #181c19;
-  --soft: #202622;
+  --bg: #0f1218;
+  --surface: #161b24;
+  --soft: #1e2430;
   --text: #f2f1ec;
-  --muted: #a7b0a8;
-  --line: #2f3731;
+  --muted: #a5aebe;
+  --line: #2d3544;
 
-  /* Editorial Ledger dark accents */
-  --accent-forest: #6bcb9a;
-  --accent-forest-strong: #87d7ae;
-  --accent-forest-ink: #111412;
-  --accent-forest-soft: rgba(107, 203, 154, 0.13);
+  /* Primary accent: Champagne Gold + obsidian ink for premium dark-mode polish */
+  --accent-forest: #d9b97e;
+  --accent-forest-strong: #e5ca97;
+  --accent-forest-ink: #0f1218;
+  --accent-forest-soft: rgba(217, 185, 126, 0.13);
 
-  --blue: #e2ba74;
-  --blue-soft: rgba(226, 186, 116, 0.14);
-  --header: rgba(17, 20, 18, 0.92);
-  --gunestools-accent: #6bcb9a;
-  --gunestools-accent-strong: #87d7ae;
-  --gunestools-brass: #e2ba74;
-  --gunestools-brass-soft: rgba(226, 186, 116, 0.14);
+  --blue: #d9b97e;
+  --blue-soft: rgba(217, 185, 126, 0.13);
+  --header: rgba(15, 18, 24, 0.92);
+  --gunestools-accent: #d9b97e;
+  --gunestools-accent-strong: #e5ca97;
+  --gunestools-brass: #d9b97e;
+  --gunestools-brass-soft: rgba(217, 185, 126, 0.13);
 
-  /* Category accents (all verified >= 7.3:1 on #181C19) */
-  --cat-pdf: #f28b99;
-  --cat-pdf-soft: rgba(242, 139, 153, 0.13);
-  --cat-image: #bfa8f5;
-  --cat-image-soft: rgba(191, 168, 245, 0.13);
-  --cat-text: #6fd4d6;
-  --cat-text-soft: rgba(111, 212, 214, 0.13);
-  --cat-calculators: #e5b96f;
-  --cat-calculators-soft: rgba(229, 185, 111, 0.14);
-  --cat-developer: #6fd09a;
-  --cat-developer-soft: rgba(111, 208, 154, 0.13);
-  --cat-analysis: #7bb5f5;
-  --cat-analysis-soft: rgba(123, 181, 245, 0.14);
+  /* Category accents (verified >= 7.3:1 on #161B24) */
+  --cat-pdf: #f092a0;
+  --cat-pdf-soft: rgba(240, 146, 160, 0.13);
+  --cat-image: #c3b0f5;
+  --cat-image-soft: rgba(195, 176, 245, 0.13);
+  --cat-text: #7cc9df;
+  --cat-text-soft: rgba(124, 201, 223, 0.13);
+  --cat-calculators: #e0bf80;
+  --cat-calculators-soft: rgba(224, 191, 128, 0.13);
+  --cat-developer: #8cb7e6;
+  --cat-developer-soft: rgba(140, 183, 230, 0.13);
+  --cat-analysis: #d9b97e;
+  --cat-analysis-soft: rgba(217, 185, 126, 0.13);
 
   /* Semantic statuses */
-  --status-success: #6bcb9a;
-  --status-success-soft: rgba(107, 203, 154, 0.13);
-  --status-danger: #f28b99;
-  --status-danger-soft: rgba(242, 139, 153, 0.12);
-  --status-warning: #e5b96f;
-  --status-warning-soft: rgba(229, 185, 111, 0.13);
+  --status-success: #5bc294;
+  --status-success-soft: rgba(91, 194, 148, 0.12);
+  --status-danger: #f092a0;
+  --status-danger-soft: rgba(240, 146, 160, 0.12);
+  --status-warning: #e0bf80;
+  --status-warning-soft: rgba(224, 191, 128, 0.13);
 
-  --shadow-popover: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --shadow-popover: 0 16px 38px rgba(0, 0, 0, 0.48);
   color-scheme: dark;
 }

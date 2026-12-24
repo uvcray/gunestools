@@ -131,11 +131,12 @@
     color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.languageTrigger {
-  min-width: 42px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.languageFlag,
+.languageFlag svg {
+  display: block;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
 }
 
 .actionControl:hover {
@@ -147,20 +148,6 @@
   border-color: var(--accent-forest);
   background: var(--accent-forest-soft);
   color: var(--accent-forest);
-}
-
-.langCodeBadge {
-  display: inline-grid;
-  place-items: center;
-  min-width: 24px;
-  height: 20px;
-  padding: 0 4px;
-  border-radius: 4px;
-  background: var(--soft);
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 .header :global(.theme-toggle) {

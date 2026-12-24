@@ -11,7 +11,7 @@ export function SiteFooter() {
           <Link href="/" className="el-footer-logo">
             <BrandMark size={24} />
             <span className="el-footer-wordmark">
-              gunes<span>tools</span>
+              g<span>tools</span>
             </span>
           </Link>
           <p>{t("footer")}</p>

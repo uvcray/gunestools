@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useState } from "react";
+import { FileLoadingBanner } from "@/components/ui/file-loading-banner";
 import { Copy } from "lucide-react";
 import { cleanText } from "@/tools/text-cleaner/logic";
 import { useGlobalFileDrop } from "@/lib/global-file-drop";
@@ -41,6 +42,7 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [fileError, setFileError] = useState("");
+  const [loadingFile, setLoadingFile] = useState(false);
   const [trim, setTrim] = useState(true),
     [spaces, setSpaces] = useState(true),
     [blank, setBlank] = useState(false),
@@ -56,11 +58,14 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
         setFileError(t.fileError);
         return;
       }
+      setLoadingFile(true);
       try {
         setInput(await file.text());
         setFileError("");
       } catch {
         setFileError(t.fileError);
+      } finally {
+        setLoadingFile(false);
       }
     },
     [t],
@@ -90,9 +95,11 @@ export function TextCleanerWorkspace({ locale }: { locale: Locale }) {
         <input
           type="file"
           accept=".txt,text/plain"
+          disabled={loadingFile}
           onChange={(e) => void loadFile(e.target.files?.[0])}
         />
       </label>
+      {loadingFile ? <FileLoadingBanner /> : null}
       {fileError ? (
         <p className="gen-error" role="alert">
           {fileError}

@@ -11,3 +11,4 @@ export {
   type BarDatum,
   type KpiTone,
 } from "./decision-cockpit";
+export { FileLoadingBanner } from "./file-loading-banner";

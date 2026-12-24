@@ -14,6 +14,7 @@ import {
 } from "@/lib/file-validation";
 import { Download, FilePlus2, FileText, LoaderCircle, Trash2 } from "lucide-react";
 import { downloadBlob, formatFileSize } from "@/lib/browser-files";
+import { FileLoadingBanner } from "@/components/ui/file-loading-banner";
 
 type Props = { slug: string };
 
@@ -39,6 +40,7 @@ export function PdfToolWorkspace({ slug }: Props) {
   const imageMode = slug === "image-to-pdf";
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
+  const [loadingFiles, setLoadingFiles] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [result, setResult] = useState<Blob | null>(null);
@@ -52,28 +54,33 @@ export function PdfToolWorkspace({ slug }: Props) {
     setError("");
     setStatus("");
     setResult(null);
-    const list = Array.from(incoming);
-    const next = [...files, ...list];
-    if (!validateFileCount(next, MAX_FILES, MAX_TOTAL).ok) {
-      setError(t("errorSize"));
-      return;
+    setLoadingFiles(true);
+    try {
+      const list = Array.from(incoming);
+      const next = [...files, ...list];
+      if (!validateFileCount(next, MAX_FILES, MAX_TOTAL).ok) {
+        setError(t("errorSize"));
+        return;
+      }
+      const allowed = (
+        await Promise.all(
+          list.map(async (f) =>
+            imageMode
+              ? ["image/png", "image/jpeg", "image/webp"].includes(f.type) &&
+                f.size <= FILE_LIMITS.imageBytes &&
+                (await hasCommonImageSignature(f))
+              : validatePdfMetadata(f).ok,
+          ),
+        )
+      ).every(Boolean);
+      if (!allowed) {
+        setError(t("errorType"));
+        return;
+      }
+      setFiles(next);
+    } finally {
+      setLoadingFiles(false);
     }
-    const allowed = (
-      await Promise.all(
-        list.map(async (f) =>
-          imageMode
-            ? ["image/png", "image/jpeg", "image/webp"].includes(f.type) &&
-              f.size <= FILE_LIMITS.imageBytes &&
-              (await hasCommonImageSignature(f))
-            : validatePdfMetadata(f).ok,
-        ),
-      )
-    ).every(Boolean);
-    if (!allowed) {
-      setError(t("errorType"));
-      return;
-    }
-    setFiles(next);
   };
   useGlobalFileDrop((incoming) => {
     void addFiles(incoming);
@@ -360,13 +367,14 @@ export function PdfToolWorkspace({ slug }: Props) {
         <input
           type="file"
           multiple={isMulti}
-          disabled={busy}
+          disabled={busy || loadingFiles}
           accept={imageMode ? "image/png,image/jpeg,image/webp" : "application/pdf,.pdf"}
           onChange={(e) => {
             void addFiles(e.target.files);
           }}
         />
       </label>
+      {loadingFiles ? <FileLoadingBanner /> : null}
       {files.length ? (
         <div className="pdf-file-list">
           <div className="pdf-list-heading">
