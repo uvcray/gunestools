@@ -160,6 +160,9 @@ const analysisWorkspaces = {
       (module) => module.DarkPatternAuditorWorkspace,
     ),
   ),
+  "data-merger": lazyWorkspace(() =>
+    import("@/tools/data-merger/workspace").then((module) => module.DataMergerWorkspace),
+  ),
 } satisfies Record<(typeof analysisTools)[number]["slug"], ToolWorkspace>;
 
 const textWorkspaces = {

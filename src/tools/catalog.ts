@@ -37,6 +37,7 @@ import { AbTestJudgeMeta } from "./ab-test-judge/meta.ts";
 import { ProfitabilityAnalysisMeta } from "./profitability-analysis/meta.ts";
 import { SearchGapAnalyzerMeta } from "./search-gap-analyzer/meta.ts";
 import { DarkPatternAuditorMeta } from "./dark-pattern-auditor/meta.ts";
+import { DataMergerMeta } from "./data-merger/meta.ts";
 
 export const pdfTools = [
   PdfMergerMeta,
@@ -93,4 +94,5 @@ export const analysisTools = [
   ProfitabilityAnalysisMeta,
   SearchGapAnalyzerMeta,
   DarkPatternAuditorMeta,
+  DataMergerMeta,
 ] as const;

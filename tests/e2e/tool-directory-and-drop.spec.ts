@@ -4,9 +4,9 @@ import { expect, test } from "@playwright/test";
 
 test("[core] analysis category count", async ({ page }) => {
   await page.goto("/tr/tools");
-  await expect(page.locator(".tool-directory-count")).toContainText("39");
+  await expect(page.locator(".tool-directory-count")).toContainText("40");
   await expect(page.locator(".tool-category-section")).toHaveCount(6);
-  await expect(page.locator(".tools-accent-analysis .tool-directory-card")).toHaveCount(5);
+  await expect(page.locator(".tools-accent-analysis .tool-directory-card")).toHaveCount(6);
 
   const accents = await page
     .locator(".tools-accent-pdf")
@@ -100,7 +100,7 @@ test("[core] tool directory supports clearing search and narrow layouts", async 
 
   await page.getByRole("button", { name: "Aramayı temizle" }).first().click();
   await expect(search).toHaveValue("");
-  await expect(page.locator(".tool-directory-card")).toHaveCount(39);
+  await expect(page.locator(".tool-directory-card")).toHaveCount(40);
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
