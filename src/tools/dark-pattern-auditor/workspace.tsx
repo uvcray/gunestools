@@ -25,13 +25,16 @@ export function DarkPatternAuditorWorkspace({ locale }: { locale: "en" | "tr" })
   const [findings, setFindings] = useState<DarkPatternFinding[] | null>(null);
   const [error, setError] = useState("");
 
-  const kindNames = {
-    urgency: t("urgency"),
-    preselected: t("preselected"),
-    "extra-fee": t("fee"),
-    persuasive: t("persuasive"),
-    "manual-review": t("manual"),
-  };
+  const kindNames = useMemo(
+    () => ({
+      urgency: t("urgency"),
+      preselected: t("preselected"),
+      "extra-fee": t("fee"),
+      persuasive: t("persuasive"),
+      "manual-review": t("manual"),
+    }),
+    [t],
+  );
 
   function run() {
     if (html.length > MAX_HTML_LENGTH) {

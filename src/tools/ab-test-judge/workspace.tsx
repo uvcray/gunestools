@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   AlertBanner,
@@ -58,13 +58,19 @@ export function AbTestJudgeWorkspace({ locale }: { locale: "en" | "tr" }) {
     treatmentRevenue,
   ]);
 
-  const pct = (value: number) =>
-    new Intl.NumberFormat(tr ? "tr-TR" : "en-US", {
-      style: "percent",
-      maximumFractionDigits: 2,
-    }).format(value);
-  const num = (value: number) =>
-    new Intl.NumberFormat(tr ? "tr-TR" : "en-US", { maximumFractionDigits: 3 }).format(value);
+  const pct = useCallback(
+    (value: number) =>
+      new Intl.NumberFormat(tr ? "tr-TR" : "en-US", {
+        style: "percent",
+        maximumFractionDigits: 2,
+      }).format(value),
+    [tr],
+  );
+  const num = useCallback(
+    (value: number) =>
+      new Intl.NumberFormat(tr ? "tr-TR" : "en-US", { maximumFractionDigits: 3 }).format(value),
+    [tr],
+  );
 
   const briefMarkdown = useMemo(() => {
     if (!result) return "";
@@ -87,7 +93,7 @@ export function AbTestJudgeWorkspace({ locale }: { locale: "en" | "tr" }) {
       "",
       `> ${t("note")}`,
     ].join("\n");
-  }, [result, t, tr]);
+  }, [num, pct, result, t]);
 
   const field = (label: string, value: string, change: (value: string) => void, min = "0") => (
     <label className="calc-field">
