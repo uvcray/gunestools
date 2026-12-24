@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeToggle } from "./theme-toggle";
 import styles from "./site-header.module.css";
 
@@ -39,6 +39,7 @@ function LanguageFlag({ code }: { code: string }) {
 export function SiteHeader() {
   const t = useTranslations("Navigation");
   const locale = useLocale();
+  const pathname = usePathname();
   return (
     <header className={`${styles.header} site-header`}>
       <div className={`${styles.headerInner} header-inner`}>
