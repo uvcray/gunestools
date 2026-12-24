@@ -113,7 +113,7 @@ export function judgeAbTest(input: AbTestInput): AbTestResult {
     ec = total * share,
     et = total * (1 - share);
   const chi = (c.visitors - ec) ** 2 / ec + (t.visitors - et) ** 2 / et,
-    srmP = 1 - erf(Math.sqrt(chi / 2)),
+    srmP = Math.max(0, Math.min(1, 1 - erf(Math.sqrt(chi / 2)))),
     ratio = (1 - share) / share;
   const needC = sampleSize(cr, mde, alpha, power, ratio),
     needT = needC === null ? null : Math.ceil(needC * ratio);

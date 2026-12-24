@@ -13,7 +13,7 @@ function normalizeSearch(value: string, locale: "en" | "tr") {
     .toLocaleLowerCase(language)
     .replace(/ı/g, "i")
     .replace(/[^\p{L}\p{N}\s-]/gu, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 

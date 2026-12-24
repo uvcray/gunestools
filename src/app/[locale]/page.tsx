@@ -24,7 +24,7 @@ import { pdfTools } from "@/config/pdf-tools";
 import { imageTools } from "@/config/image-tools";
 import { developerTools } from "@/config/developer-tools";
 import { calculatorTools } from "@/config/calculator-tools";
-import { toolRegistry } from "@/tools/registry";
+import { totalToolCount } from "@/config/categories";
 
 export async function generateMetadata({
   params,
@@ -235,7 +235,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="gt2-section-intro" data-reveal>
           <div>
             <span className="gt2-overline">
-              {tr ? "ÜÇ ODAK. TEK DENEYİM." : "THREE FOCUSES. ONE EXPERIENCE."}
+              {tr ? "DÖRT ODAK. TEK DENEYİM." : "FOUR FOCUSES. ONE EXPERIENCE."}
             </span>
             <h2>
               {tr ? (
@@ -466,11 +466,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <i />
               </div>
               <div className="gt2-analysis-preview-metrics">
-                <span><b>3.8%</b><small>CVR</small></span>
-                <span><b>24.6%</b><small>{tr ? "MARJ" : "MARGIN"}</small></span>
+                <span>
+                  <b>3.8%</b>
+                  <small>CVR</small>
+                </span>
+                <span>
+                  <b>24.6%</b>
+                  <small>{tr ? "MARJ" : "MARGIN"}</small>
+                </span>
               </div>
               <div className="gt2-analysis-chart">
-                <i /><i /><i /><i /><i /><i /><i /><i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
               </div>
               <div className="gt2-analysis-preview-foot">
                 <span>{tr ? "HAFTALIK TREND" : "WEEKLY TREND"}</span>
@@ -519,8 +532,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </h2>
             <p>
               {tr
-                ? "PDF ve belgelerden görsellere, metinden geliştirici araçlarına ve e-ticaret analizlerine kadar günlük işlerini kolaylaştıran 39 araç."
-                : "39 practical tools for documents, images, text, calculations, developer workflows and e-commerce analysis."}
+                ? `PDF ve belgelerden görsellere, metinden geliştirici araçlarına ve e-ticaret analizlerine kadar günlük işlerini kolaylaştıran ${totalToolCount} araç.`
+                : `${totalToolCount} practical tools for documents, images, text, calculations, developer workflows and e-commerce analysis.`}
             </p>
             <Link href="/tools" className="gt2-primary-link">
               {tr ? "Tüm araçları keşfet" : "Explore all tools"} <ArrowUpRight size={16} />
@@ -549,31 +562,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="gt2-tools-section section-wrap" id="all-tools">
-        <div className="gt2-section-intro" data-reveal>
-          <div>
-            <span className="gt2-overline">{tr ? "ARAÇ KÜTÜPHANESİ" : "TOOL LIBRARY"}</span>
-            <h2>{tr ? <>İhtiyacın olan araçlar,<br /><em>tek bir yerde.</em></> : <>The tools you need,<br /><em>all in one place.</em></>}</h2>
-          </div>
-          <p>{tr ? "Günlük işlerini kolaylaştıran tüm araçlara doğrudan buradan ulaş." : "Browse the complete collection and open the tool you need directly."}</p>
-        </div>
-        <div className="tool-directory-grid gt2-home-tools-grid">
-          {toolRegistry.map((tool) => (
-            <Link
-              key={tool.slug}
-              href={"/" + tool.routePrefix + "/" + tool.slug}
-              className={"tool-directory-card accent-" + (tool.category === "pdf" ? "red" : tool.category === "image" ? "violet" : tool.category === "text" ? "cyan" : tool.category === "calculators" ? "amber" : tool.category === "developer" ? "green" : "blue")}
-            >
-              <span className="tool-directory-card-copy">
-                <strong>{tool.title[lang]}</strong>
-                <small>{tool.description[lang]}</small>
-              </span>
-              <span className="tool-directory-card-arrow"><ArrowUpRight size={18} /></span>
-            </Link>
-          ))}
         </div>
       </section>
 

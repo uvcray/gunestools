@@ -338,8 +338,8 @@ export function GeneratorDeveloperWorkspace({ slug, locale, embedded = false }: 
                     const a = document.createElement("a");
                     a.href = output;
                     a.download = output.startsWith("data:image/svg+xml")
-                      ? "raykit-qr.svg"
-                      : "raykit-qr.png";
+                      ? "gunestools-qr.svg"
+                      : "gunestools-qr.png";
                     a.click();
                   }}
                 >
@@ -358,7 +358,8 @@ export function GeneratorDeveloperWorkspace({ slug, locale, embedded = false }: 
             </div>
           </div>
           {isQr ? (
-            /* eslint-disable-next-line @next/next/no-img-element */ <img
+            /* eslint-disable-next-line @next/next/no-img-element -- dynamic client blob/data URL preview */
+            <img
               className="qr-preview"
               src={output}
               alt={locale === "tr" ? "Oluşturulan QR kodu" : "Generated QR code"}

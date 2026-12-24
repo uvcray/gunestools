@@ -23,7 +23,6 @@ type Entry = {
   status: string;
   progress: number;
 };
-type Props = { locale: "en" | "tr" };
 
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp"]);
 const imageMimeByExtension: Record<string, string> = {
@@ -181,7 +180,7 @@ async function createOffscreenEncoder(bitmap: ImageBitmap): Promise<OffscreenEnc
   };
 }
 
-export function ImageCompressorWorkspace({ locale }: Props) {
+export function ImageCompressorWorkspace() {
   const t = useTranslations("ImageCompressorWorkspace");
   const [items, setItems] = useState<Entry[]>([]);
   const itemsRef = useRef<Entry[]>([]);
@@ -387,7 +386,7 @@ export function ImageCompressorWorkspace({ locale }: Props) {
       );
       downloadBlob(
         await archive.generateAsync({ type: "blob" }),
-        "raykit-compressed-images.zip",
+        "gunestools-compressed-images.zip",
         15000,
       );
     } catch {

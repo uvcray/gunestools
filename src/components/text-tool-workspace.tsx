@@ -27,7 +27,6 @@ function makeSlug(value: string, locale: "en" | "tr") {
 }
 export function TextToolWorkspace({ slug, locale }: Props) {
   const t = useTranslations("TextToolWorkspace");
-  const language = locale === "tr" ? "tr-TR" : "en-US";
   const [value, setValue] = useState("");
   const [second, setSecond] = useState("");
   const [mode, setMode] = useState<CaseMode>("upper");

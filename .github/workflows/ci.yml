@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/ui-header-navigation-refresh]
+    branches: [main]
   pull_request:
-    branches: [main, fix/tool-directory-drop-colors]
+    branches: [main]
 
 permissions:
   contents: read

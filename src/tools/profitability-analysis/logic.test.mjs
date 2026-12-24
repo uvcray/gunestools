@@ -92,6 +92,20 @@ test("reports break-even as unreachable when new contribution is zero or negativ
   );
 });
 
+test("reports break-even as unreachable when required CVR exceeds 100%", () => {
+  assert.deepEqual(
+    calculateBreakEvenCvr({
+      previousCvr: 0.2,
+      previousUnitContribution: 100,
+      newUnitContribution: 10,
+    }),
+    {
+      reachable: false,
+      requiredCvr: null,
+    },
+  );
+});
+
 test("rejects invalid rates and inconsistent order counts", () => {
   assert.throws(() =>
     calculateBreakEvenCvr({

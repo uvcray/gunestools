@@ -6,15 +6,11 @@ test("[core] analysis category count", async ({ page }) => {
   await page.goto("/tr/tools");
   await expect(page.locator(".tool-directory-count")).toContainText("39");
   await expect(page.locator(".tool-category-section")).toHaveCount(6);
-  await expect(
-    page.locator(".tools-accent-analysis .tool-directory-card"),
-  ).toHaveCount(5);
+  await expect(page.locator(".tools-accent-analysis .tool-directory-card")).toHaveCount(5);
 
   const accents = await page
     .locator(".tools-accent-pdf")
-    .evaluate((element) =>
-      getComputedStyle(element).getPropertyValue("--tool-accent").trim(),
-    );
+    .evaluate((element) => getComputedStyle(element).getPropertyValue("--tool-accent").trim());
   expect(accents).toBe("#c77d86");
 });
 
@@ -37,10 +33,7 @@ test("[developer] global drop reaches workspaces", async ({ page }) => {
   };
 
   await page.goto("/tr/developer/sha256-hash");
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-global-drop-ready",
-    "true",
-  );
+  await expect(page.locator("html")).toHaveAttribute("data-global-drop-ready", "true");
   await dropFile("sample.txt", "text/plain", "drop test");
   await page.getByRole("button", { name: "İşle" }).click();
   await expect(page.locator(".result-text")).toHaveText(
@@ -49,17 +42,13 @@ test("[developer] global drop reaches workspaces", async ({ page }) => {
 
   await page.goto("/tr/developer/csv-json-converter");
   await dropFile("sample.csv", "text/csv", "name,city\nAda,Istanbul");
-  await expect(page.getByRole("textbox", { name: "Girdi" })).toHaveValue(
-    "name,city\nAda,Istanbul",
-  );
+  await expect(page.getByRole("textbox", { name: "Girdi" })).toHaveValue("name,city\nAda,Istanbul");
   await page.getByRole("button", { name: "Dönüştür" }).click();
   await expect(page.locator(".csv-output")).toContainText('"name": "Ada"');
 
   await page.goto("/tr/tools/text-cleaner");
   await dropFile("sample.txt", "text/plain", "hello   world");
-  await expect(page.locator("textarea.tool-textarea")).toHaveValue(
-    "hello   world",
-  );
+  await expect(page.locator("textarea.tool-textarea")).toHaveValue("hello   world");
   await page.getByRole("button", { name: "Metni temizle" }).click();
   await expect(page.locator(".result-text")).toHaveText("hello world");
 });
@@ -93,14 +82,12 @@ test("[analysis] CVR imports XLSX", async ({ page }) => {
   await page.goto("/tr/analysis/cvr-drop-analysis");
   await page.locator(".analysis-data-import input").setInputFiles({
     name: "cvr.xlsx",
-    mimeType:
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     buffer,
   });
   await expect(page.getByText("cvr.xlsx")).toBeVisible();
   await expect(page.locator('input[value="1200"]')).toHaveCount(1);
 });
-
 
 test("[core] tool directory supports clearing search and narrow layouts", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -122,7 +109,6 @@ test("[core] tool directory supports clearing search and narrow layouts", async 
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
 
-
 test("[analysis] analysis workspaces remain usable on narrow screens", async ({ page }) => {
   for (const route of [
     "/tr/analysis/cvr-drop-analysis",
@@ -136,14 +122,15 @@ test("[analysis] analysis workspaces remain usable on narrow screens", async ({ 
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
     }));
-    expect(
-      dimensions.document,
-      `Unexpected horizontal overflow on ${route}`,
-    ).toBeLessThanOrEqual(dimensions.viewport);
+    expect(dimensions.document, `Unexpected horizontal overflow on ${route}`).toBeLessThanOrEqual(
+      dimensions.viewport,
+    );
   }
 });
 
-test("[analysis] search gap workspace supports imported and pasted data on mobile", async ({ page }) => {
+test("[analysis] search gap workspace supports imported and pasted data on mobile", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/tr/analysis/search-gap-analyzer");
   await expect(page.getByRole("textbox", { name: "Arama verileri" })).toBeVisible();

@@ -93,8 +93,13 @@ export function calculateBreakEvenCvr(input: BreakEvenInput) {
   if (!Number.isFinite(input.newUnitContribution))
     throw new Error("newUnitContribution must be finite");
   if (input.newUnitContribution <= 0) return { reachable: false as const, requiredCvr: null };
+  const requiredCvr =
+    (input.previousCvr * input.previousUnitContribution) / input.newUnitContribution;
+  if (!Number.isFinite(requiredCvr) || requiredCvr > 1) {
+    return { reachable: false as const, requiredCvr: null };
+  }
   return {
     reachable: true as const,
-    requiredCvr: (input.previousCvr * input.previousUnitContribution) / input.newUnitContribution,
+    requiredCvr,
   };
 }

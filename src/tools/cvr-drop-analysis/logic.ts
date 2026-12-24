@@ -23,7 +23,7 @@ function validatePeriod(rows: CvrSegmentInput[], label: string) {
   for (const row of rows) {
     const name = row.segment.trim();
     if (!name) throw new Error(`${label}: segment name is required`);
-    const key = name.toLocaleLowerCase();
+    const key = name.toLowerCase();
     if (seen.has(key)) throw new Error(`${label}: segment names must be unique`);
     seen.add(key);
     if (!Number.isInteger(row.sessions) || row.sessions <= 0)
@@ -43,15 +43,15 @@ export function decomposeCvrChange(
   const totalCurrentSessions = current.reduce((sum, row) => sum + row.sessions, 0);
   const previousCvr = previous.reduce((sum, row) => sum + row.orders, 0) / totalPreviousSessions;
   const currentCvr = current.reduce((sum, row) => sum + row.orders, 0) / totalCurrentSessions;
-  const previousByName = new Map(
-    previous.map((row) => [row.segment.trim().toLocaleLowerCase(), row]),
-  );
-  const currentByName = new Map(
-    current.map((row) => [row.segment.trim().toLocaleLowerCase(), row]),
-  );
-  const names = [...new Set([...previous, ...current].map((row) => row.segment.trim()))];
-  const rows = names.map((segment) => {
-    const key = segment.toLocaleLowerCase();
+  const previousByName = new Map(previous.map((row) => [row.segment.trim().toLowerCase(), row]));
+  const currentByName = new Map(current.map((row) => [row.segment.trim().toLowerCase(), row]));
+  const namesByKey = new Map<string, string>();
+  for (const row of [...previous, ...current]) {
+    const trimmed = row.segment.trim();
+    const key = trimmed.toLowerCase();
+    if (!namesByKey.has(key)) namesByKey.set(key, trimmed);
+  }
+  const rows = [...namesByKey.entries()].map(([key, segment]) => {
     const before = previousByName.get(key);
     const after = currentByName.get(key);
     const previousShare = before ? before.sessions / totalPreviousSessions : 0;

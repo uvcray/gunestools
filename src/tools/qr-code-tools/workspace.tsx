@@ -34,7 +34,7 @@ export function QrToolsWorkspace({ locale }: { locale: "en" | "tr" }) {
       {tab === "generate" ? (
         <GeneratorDeveloperWorkspace slug="qr-code-generator" locale={locale} embedded />
       ) : (
-        <QrScannerWorkspace locale={locale} embedded />
+        <QrScannerWorkspace embedded />
       )}
     </div>
   );

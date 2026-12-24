@@ -46,18 +46,26 @@ export default async function ToolPage({
   const t = await getTranslations({ locale, namespace: tool.namespace });
   const lang = locale === "tr" ? "tr" : "en";
   const family = tool.category === "pdf" ? "pdf" : tool.category === "image" ? "visual" : "data";
-  const familyLabel =
+  const backHref = category.id === "text" ? "/tools/text" : `/${routePrefix}`;
+  const familyLabels =
     locale === "tr"
-      ? family === "pdf"
-        ? "PDF ÇALIŞMA ALANI"
-        : family === "visual"
-          ? "GÖRSEL ÇALIŞMA ALANI"
-          : "VERİ ÇALIŞMA ALANI"
-      : family === "pdf"
-        ? "PDF WORKSPACE"
-        : family === "visual"
-          ? "VISUAL WORKSPACE"
-          : "DATA WORKSPACE";
+      ? {
+          pdf: "PDF ÇALIŞMA ALANI",
+          image: "GÖRSEL ÇALIŞMA ALANI",
+          analysis: "ANALİZ ÇALIŞMA ALANI",
+          calculators: "HESAPLAMA ALANI",
+          text: "METİN ÇALIŞMA ALANI",
+          developer: "VERİ ÇALIŞMA ALANI",
+        }
+      : {
+          pdf: "PDF WORKSPACE",
+          image: "VISUAL WORKSPACE",
+          analysis: "ANALYSIS WORKSPACE",
+          calculators: "CALCULATOR WORKSPACE",
+          text: "TEXT WORKSPACE",
+          developer: "DATA WORKSPACE",
+        };
+  const familyLabel = familyLabels[tool.category];
 
   return (
     <>
@@ -69,7 +77,7 @@ export default async function ToolPage({
         category={tool.category === "developer" ? "DeveloperApplication" : "UtilitiesApplication"}
       />
       <section className={`tool-page section-wrap gt2-tool-page gt2-tool-${family}`}>
-        <Link href={`/${routePrefix}`} className="back-link">
+        <Link href={backHref} className="back-link">
           <ArrowLeft size={15} />
           {t("back")}
         </Link>

@@ -58,7 +58,7 @@ export function FinancialCalculatorsWorkspace({ locale }: { locale: Locale }) {
         role="group"
         aria-label={locale === "tr" ? "Hesaplama türü" : "Calculation type"}
       >
-        {(["percentage", "discount", "vat", "tip"] as Tab[]).map((key, index) => (
+        {(["percentage", "discount", "vat", "tip"] as Tab[]).map((key) => (
           <button
             key={key}
             type="button"

@@ -2,6 +2,6 @@
 
 import { PdfToolWorkspace as BaseWorkspace } from "@/components/pdf-tool-workspace";
 
-export function PdfRotateWorkspace({ locale }: { locale: "en" | "tr" }) {
-  return <BaseWorkspace locale={locale} slug="pdf-rotate" />;
+export function PdfRotateWorkspace() {
+  return <BaseWorkspace slug="pdf-rotate" />;
 }

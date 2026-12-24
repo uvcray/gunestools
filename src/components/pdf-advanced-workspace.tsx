@@ -11,9 +11,7 @@ import {
 import { Download, FilePlus2, LoaderCircle, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 import { downloadBlob as save } from "@/lib/browser-files";
 import notoSansLatinExt from "@fontsource/noto-sans/files/noto-sans-latin-ext-400-normal.woff2";
-type Props = { locale: "en" | "tr" };
-
-export function PdfAdvancedWorkspace({ locale }: Props) {
+export function PdfAdvancedWorkspace() {
   const t = useTranslations("PdfAdvancedWorkspace");
   const cancelRef = useRef(false);
   const insertUploadRef = useRef<HTMLLabelElement>(null);

@@ -5,7 +5,12 @@ export type SearchGapInput = {
   clicks: number;
 };
 
-export type SearchGapClass = "possible-typo" | "synonym-gap" | "not-in-catalog" | "no-click";
+export type SearchGapClass =
+  | "possible-typo"
+  | "synonym-gap"
+  | "not-in-catalog"
+  | "no-click"
+  | "index-gap";
 
 export type SearchGapFinding = {
   term: string;
@@ -107,26 +112,29 @@ export function analyzeSearchGaps(
       .sort((a, b) => b.similarity - a.similarity || b.tokens - a.tokens);
     const best = ranked[0];
     let classification: SearchGapClass | null = null;
-    if (row.results > 0 && row.clicks === 0) classification = "no-click";
-    else if (normalizedCatalog.length && best && best.similarity >= 0.55 && best.similarity < 1)
-      classification = "possible-typo";
-    else if (
-      normalizedCatalog.length &&
-      row.results === 0 &&
-      best &&
-      best.tokens > 0 &&
-      best.similarity < 0.55
-    )
-      classification = "synonym-gap";
-    else if (normalizedCatalog.length && row.results === 0 && (!best || best.similarity < 0.25))
-      classification = "not-in-catalog";
+    if (row.results > 0 && row.clicks === 0) {
+      classification = "no-click";
+    } else if (row.results === 0 && normalizedCatalog.length) {
+      if (best && best.similarity === 1) {
+        classification = "index-gap";
+      } else if (best && best.similarity >= 0.55) {
+        classification = "possible-typo";
+      } else if (best && best.tokens > 0) {
+        classification = "synonym-gap";
+      } else {
+        classification = "not-in-catalog";
+      }
+    }
     return {
       term: row.term,
       searches: row.searches,
       results: row.results,
       clicks: row.clicks,
       classification,
-      suggestedMatch: best && best.similarity >= 0.55 && best.similarity < 1 ? best.label : null,
+      suggestedMatch:
+        row.results === 0 && best && best.similarity >= 0.55 && best.similarity <= 1
+          ? best.label
+          : null,
       similarity: best ? best.similarity : null,
     };
   });

@@ -5,6 +5,7 @@
 @import "@fontsource/noto-sans/700.css";
 @import "./styles/design-tokens.css";
 @import "./styles/typography.css";
+@import "./styles/primitives.css";
 
 * {
   box-sizing: border-box;
@@ -22,15 +23,6 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-}
-.site-header {
-  height: 76px;
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: var(--header);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--line);
 }
 .header-inner,
 .footer-inner {
@@ -2344,26 +2336,18 @@ a {
 .nav-link-discover::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -8px;
-  height: 2px;
+  left: 10px;
+  right: 10px;
+  bottom: -4px;
+  height: 1.5px;
   border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    #8b7ce8 0 17%,
-    #32a99d 17% 34%,
-    #d59a55 34% 51%,
-    #5d94d5 51% 68%,
-    #c8799f 68% 84%,
-    #69a985 84%
-  );
-  opacity: 0.75;
-  transform: scaleX(0.58);
+  background: var(--gunestools-accent);
+  opacity: 0;
+  transform: scaleX(0.5);
   transform-origin: center;
   transition:
-    transform 0.22s ease,
-    opacity 0.22s ease;
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 .nav-link-discover.active::after,
 .nav-link-discover:hover::after,
@@ -7035,87 +7019,6 @@ a {
   }
 }
 
-
-/* Mobile header layout correction: keep one compact row and use the dedicated menu. */
-@media (max-width: 720px) {
-  .site-header .header-inner {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 40px auto !important;
-    align-items: center !important;
-    column-gap: 8px !important;
-    min-height: 66px !important;
-    height: 66px !important;
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-  }
-
-  .site-header .brand {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-    min-width: 0;
-  }
-
-  .site-header [data-testid="mobile-navigation"] {
-    display: block !important;
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-    align-self: center;
-    position: relative;
-    width: 40px;
-    height: 40px;
-    z-index: 80;
-  }
-
-  .site-header .desktop-nav {
-    display: none !important;
-  }
-
-  .site-header .header-actions {
-    display: flex !important;
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-    align-items: center !important;
-    gap: 6px !important;
-    min-width: 0;
-    margin: 0 !important;
-  }
-
-  .site-header [data-testid="mobile-navigation"] > summary {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    margin: 0;
-  }
-
-  .site-header [data-testid="mobile-navigation"] .mobileMenuPanel {
-    right: 0;
-    top: calc(100% + 10px);
-  }
-}
-
-@media (max-width: 390px) {
-  .site-header .header-inner {
-    grid-template-columns: minmax(0, 1fr) 38px auto !important;
-    column-gap: 5px !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
-
-  .site-header .brand-logo-image {
-    width: 54px;
-    height: auto;
-  }
-
-  .site-header .header-actions {
-    gap: 4px !important;
-  }
-}
-
-
 /* Homepage polish: clearer card affordances, accessible focus, and paced list reveals. */
 .gt2-workspace-card {
   position: relative;
@@ -7236,10 +7139,13 @@ a {
   }
 }
 
-
 /* Tool directory responsive and keyboard interaction refinements. */
-.tool-directory-search { gap: 11px; }
-.tool-directory-search input { min-width: 0; }
+.tool-directory-search {
+  gap: 11px;
+}
+.tool-directory-search input {
+  min-width: 0;
+}
 .tool-directory-clear {
   display: grid;
   place-items: center;
@@ -7251,7 +7157,10 @@ a {
   color: var(--muted);
   background: var(--soft);
   cursor: pointer;
-  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
 }
 .tool-directory-clear:hover {
   color: var(--text);
@@ -7264,9 +7173,13 @@ a {
   outline: 2px solid var(--gunestools-accent-strong);
   outline-offset: 3px;
 }
-.tool-directory-card { min-width: 0; }
+.tool-directory-card {
+  min-width: 0;
+}
 .tool-directory-card-copy strong,
-.tool-directory-card-copy small { overflow-wrap: anywhere; }
+.tool-directory-card-copy small {
+  overflow-wrap: anywhere;
+}
 .tool-directory-empty {
   display: flex;
   flex-direction: column;
@@ -7276,24 +7189,44 @@ a {
   margin: 22px auto 0;
 }
 @media (max-width: 900px) {
-  .tool-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tool-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .tool-category-section,
   .tool-directory-count,
-  .tool-directory-empty { max-width: 100%; }
+  .tool-directory-empty {
+    max-width: 100%;
+  }
 }
 @media (max-width: 600px) {
-  .tool-directory-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
-  .tool-category-section { margin-top: 27px; }
-  .tool-directory-card { min-height: 86px; padding: 14px; }
-  .tool-directory-card-copy { gap: 5px; }
-  .tool-directory-count { margin-top: 14px; margin-bottom: 20px; }
+  .tool-directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .tool-category-section {
+    margin-top: 27px;
+  }
+  .tool-directory-card {
+    min-height: 86px;
+    padding: 14px;
+  }
+  .tool-directory-card-copy {
+    gap: 5px;
+  }
+  .tool-directory-count {
+    margin-top: 14px;
+    margin-bottom: 20px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tool-directory-card,
-  .tool-directory-clear { transition: none; }
-  .tool-directory-card:hover { transform: none; }
+  .tool-directory-clear {
+    transition: none;
+  }
+  .tool-directory-card:hover {
+    transform: none;
+  }
 }
-
 
 /* Analysis workspaces: consistent responsive layout and readable result surfaces. */
 .gt2-tool-page .gen-workspace {
@@ -7417,7 +7350,6 @@ a {
   }
 }
 
-
 /* Fourth homepage workspace card: e-commerce analytics */
 .gt2-analysis-preview {
   display: flex;
@@ -7429,7 +7361,11 @@ a {
   padding: 18px;
   border: 1px solid color-mix(in srgb, var(--gunestools-accent) 20%, var(--line));
   background:
-    radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--gunestools-accent) 13%, transparent), transparent 45%),
+    radial-gradient(
+      circle at 85% 10%,
+      color-mix(in srgb, var(--gunestools-accent) 13%, transparent),
+      transparent 45%
+    ),
     var(--soft);
 }
 .gt2-analysis-preview-head,
@@ -7441,7 +7377,7 @@ a {
   color: var(--muted);
   font-size: 9px;
   font-weight: 750;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 .gt2-analysis-preview-head i {
   width: 7px;
@@ -7466,13 +7402,13 @@ a {
 .gt2-analysis-preview-metrics b {
   color: var(--text);
   font-size: 23px;
-  letter-spacing: -.05em;
+  letter-spacing: -0.05em;
 }
 .gt2-analysis-preview-metrics small {
   color: var(--muted);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 .gt2-analysis-chart {
   display: flex;
@@ -7482,20 +7418,39 @@ a {
   gap: 7px;
   padding: 0 8px;
   border-bottom: 1px solid var(--line);
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent 17px, var(--line) 18px);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 17px,
+    var(--line) 18px
+  );
 }
 .gt2-analysis-chart i {
   width: 9%;
   height: 32%;
   background: color-mix(in srgb, var(--gunestools-accent) 58%, var(--surface));
 }
-.gt2-analysis-chart i:nth-child(2) { height: 48%; }
-.gt2-analysis-chart i:nth-child(3) { height: 41%; }
-.gt2-analysis-chart i:nth-child(4) { height: 65%; }
-.gt2-analysis-chart i:nth-child(5) { height: 58%; }
-.gt2-analysis-chart i:nth-child(6) { height: 78%; }
-.gt2-analysis-chart i:nth-child(7) { height: 70%; }
-.gt2-analysis-chart i:nth-child(8) { height: 94%; }
+.gt2-analysis-chart i:nth-child(2) {
+  height: 48%;
+}
+.gt2-analysis-chart i:nth-child(3) {
+  height: 41%;
+}
+.gt2-analysis-chart i:nth-child(4) {
+  height: 65%;
+}
+.gt2-analysis-chart i:nth-child(5) {
+  height: 58%;
+}
+.gt2-analysis-chart i:nth-child(6) {
+  height: 78%;
+}
+.gt2-analysis-chart i:nth-child(7) {
+  height: 70%;
+}
+.gt2-analysis-chart i:nth-child(8) {
+  height: 94%;
+}
 .gt2-analysis-preview-foot b {
   color: #299b79;
   font-size: 12px;

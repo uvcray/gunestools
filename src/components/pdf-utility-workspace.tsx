@@ -12,8 +12,6 @@ import {
 } from "@/lib/file-validation";
 import { normalizePdfPageText } from "@/tools/pdf-text-extractor/logic";
 
-type Props = { slug: "pdf-text-extractor"; locale: "en" | "tr" };
-
 function save(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -23,7 +21,7 @@ function save(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function PdfUtilityWorkspace(_props: Props) {
+export function PdfUtilityWorkspace() {
   const t = useTranslations("PdfWorkspace");
   const [file, setFile] = useState<File | null>(null);
   const [pages, setPages] = useState<string[]>([]);

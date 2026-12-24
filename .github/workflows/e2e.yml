@@ -1,14 +1,16 @@
 name: End-to-end tests
 
 on:
+  push:
+    branches: [main]
   pull_request:
-    branches: [main, fix/tool-directory-drop-colors]
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: raykit-e2e
+  group: gunestools-e2e-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -43,6 +45,12 @@ jobs:
         run: npm run test:e2e -- --project=chromium --grep "\\[core\\]"
       - name: Header navigation (desktop and mobile)
         run: npm run test:e2e -- --project=chromium tests/e2e/header-navigation.spec.ts
+      - name: Text workflows (desktop)
+        run: npm run test:e2e -- --project=chromium --grep "\\[text\\]"
+      - name: Analysis workflows (desktop and mobile)
+        run: |
+          npm run test:e2e -- --project=chromium tests/e2e/ab-test-judge.spec.ts tests/e2e/dark-pattern-auditor.spec.ts tests/e2e/profitability-analysis.spec.ts tests/e2e/search-gap-analyzer.spec.ts
+          npm run test:e2e -- --project=chromium --grep "\\[analysis\\]"
       - name: PDF workflows (desktop)
         run: npm run test:e2e -- --project=chromium --grep "\\[pdf\\]"
       - name: Image workflows (desktop)

@@ -1,89 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  AlertBanner,
+  ExportButton,
+  KpiCard,
+  KpiGrid,
+  MethodologyNote,
+  SectionCard,
+  StatusBadge,
+} from "@/components/ui";
 import { analyzeDarkPatterns, type DarkPatternFinding } from "./logic.ts";
 
 const MAX_HTML_LENGTH = 200_000;
-const manualOptions = {
-  tr: [
-    "Reddetme seçeneği kabul seçeneğinden daha zor bulunuyor",
-    "Abonelik veya satın alma iptali gereksiz derecede zor",
-    "Toplam ücret veya zorunlu maliyetler geç gösteriliyor",
-    "Önemli koşullar karar anında gizleniyor",
-  ],
-  en: [
-    "Decline is harder to find than accept",
-    "Canceling a subscription or purchase is unnecessarily difficult",
-    "Total price or mandatory costs appear late",
-    "Important terms are hidden at the decision point",
-  ],
-};
 
 export function DarkPatternAuditorWorkspace({ locale }: { locale: "en" | "tr" }) {
-  const tr = locale === "tr";
+  const t = useTranslations("DarkPatternAuditor");
+  const manualOptions = t.raw("manualOptions") as string[];
   const [html, setHtml] = useState(
     '<p>Son 2 ürün! Yalnızca bugün geçerli.</p><label><input type="checkbox" checked> Bülten aboneliği</label><p>Ek ücret checkout aşamasında gösterilir.</p>',
   );
   const [checks, setChecks] = useState<string[]>([]);
   const [findings, setFindings] = useState<DarkPatternFinding[] | null>(null);
   const [error, setError] = useState("");
-  const t = tr
-    ? {
-        html: "İncelenecek HTML",
-        hint: "HTML metni tarayıcıda DOMParser ile incelenir. İçerik sayfaya eklenmez veya çalıştırılmaz.",
-        checklist: "Manuel kontrol listesi",
-        analyze: "Denetimi çalıştır",
-        findings: "İncelenmesi gereken bulgular",
-        none: "Belirgin otomatik bulgu yok. Manuel kontrol listesini de gözden geçir.",
-        urgency: "Aciliyet veya kıtlık ifadesi",
-        preselected: "Önceden seçili kutu",
-        fee: "Ek ücret ifadesi",
-        persuasive: "Yönlendirici ifade",
-        manual: "Manuel inceleme",
-        evidence: "Kanıt",
-        confidence: "Güven",
-        recommendation: "Düzeltme önerisi",
-        low: "Düşük",
-        medium: "Orta",
-        high: "Yüksek",
-        error: "HTML 200 KB sınırını aşmamalı.",
-        disclaimer:
-          "Bu araç yalnızca inceleme sinyalleri sunar. Bulgular hukuki ihlal tespiti değildir ve hukuki görüş değildir.",
-        local: "HTML yalnızca tarayıcında işlenir; sunucuya gönderilmez ve saklanmaz.",
-      }
-    : {
-        html: "HTML to review",
-        hint: "HTML is inspected in the browser with DOMParser. It is never inserted into the page or executed.",
-        checklist: "Manual review checklist",
-        analyze: "Run audit",
-        findings: "Findings to review",
-        none: "No clear automated signals. Review the manual checklist as well.",
-        urgency: "Urgency or scarcity wording",
-        preselected: "Preselected checkbox",
-        fee: "Extra-fee wording",
-        persuasive: "Persuasive wording",
-        manual: "Manual review",
-        evidence: "Evidence",
-        confidence: "Confidence",
-        recommendation: "Recommendation",
-        low: "Low",
-        medium: "Medium",
-        high: "High",
-        error: "HTML must not exceed 200 KB.",
-        disclaimer:
-          "This tool provides review signals only. Findings are not legal violations and this is not legal advice.",
-        local: "HTML is processed in your browser only. It is not sent to a server or stored.",
-      };
-  const kindNames = {
-    urgency: t.urgency,
-    preselected: t.preselected,
-    "extra-fee": t.fee,
-    persuasive: t.persuasive,
-    "manual-review": t.manual,
-  };
+
+  const kindNames = useMemo(
+    () => ({
+      urgency: t("urgency"),
+      preselected: t("preselected"),
+      "extra-fee": t("fee"),
+      persuasive: t("persuasive"),
+      "manual-review": t("manual"),
+    }),
+    [t],
+  );
+
   function run() {
     if (html.length > MAX_HTML_LENGTH) {
-      setError(t.error);
+      setError(t("error"));
       setFindings(null);
       return;
     }
@@ -101,71 +56,142 @@ export function DarkPatternAuditorWorkspace({ locale }: { locale: "en" | "tr" })
           : "";
         return label || linked || "Checked checkbox";
       });
-      setFindings(analyzeDarkPatterns({ text, preselectedCheckboxes, manualChecks: checks }));
+      setFindings(
+        analyzeDarkPatterns({ text, preselectedCheckboxes, manualChecks: checks, locale }),
+      );
       setError("");
     } catch {
       setFindings(null);
-      setError(t.error);
+      setError(t("error"));
     }
   }
+
+  const summary = useMemo(() => {
+    if (!findings) return null;
+    return {
+      total: findings.length,
+      high: findings.filter((item) => item.confidence === "high").length,
+      medium: findings.filter((item) => item.confidence === "medium").length,
+      low: findings.filter((item) => item.confidence === "low").length,
+    };
+  }, [findings]);
+
+  const markdownReport = useMemo(() => {
+    if (!findings || !findings.length) return "";
+    return [
+      `# ${t("findings")}`,
+      "",
+      ...findings.flatMap((finding, index) => [
+        `## ${index + 1}. ${kindNames[finding.kind]} (${t(finding.confidence)})`,
+        `- **${t("evidence")}:** ${finding.evidence}`,
+        `- **${t("recommendation")}:** ${finding.recommendation}`,
+        "",
+      ]),
+      `> ${t("disclaimer")}`,
+    ].join("\n");
+  }, [findings, kindNames, t]);
+
   return (
-    <div className="gen-workspace">
-      <section className="workspace-card">
-        <h3>{t.html}</h3>
-        <label className="calc-field">
-          <span>{t.html}</span>
-          <textarea rows={9} value={html} onChange={(event) => setHtml(event.target.value)} />
-        </label>
-        <p className="workspace-note">{t.hint}</p>
-        <h3>{t.checklist}</h3>
-        <div className="field-grid">
-          {manualOptions[tr ? "tr" : "en"].map((option) => (
-            <label key={option}>
-              <input
-                type="checkbox"
-                checked={checks.includes(option)}
-                onChange={(event) =>
-                  setChecks((current) =>
-                    event.target.checked
-                      ? [...current, option]
-                      : current.filter((item) => item !== option),
-                  )
-                }
-              />
-              {option}
-            </label>
-          ))}
+    <div className="gen-workspace ui-cockpit">
+      <SectionCard title={t("html")} subtitle={t("hint")}>
+        <div style={{ display: "grid", gap: 14 }}>
+          <label className="calc-field">
+            <span>{t("html")}</span>
+            <textarea rows={9} value={html} onChange={(event) => setHtml(event.target.value)} />
+          </label>
+          <div>
+            <h4 className="ui-card-title" style={{ marginBottom: 10 }}>
+              {t("checklist")}
+            </h4>
+            <div className="field-grid">
+              {manualOptions.map((option) => (
+                <label key={option} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <input
+                    type="checkbox"
+                    checked={checks.includes(option)}
+                    onChange={(event) =>
+                      setChecks((current) =>
+                        event.target.checked
+                          ? [...current, option]
+                          : current.filter((item) => item !== option),
+                      )
+                    }
+                  />
+                  <span>{option}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="ui-toolbar">
+            <button type="button" className="primary-button" onClick={run}>
+              {t("analyze")}
+            </button>
+          </div>
+          {error ? (
+            <AlertBanner tone="danger" role="alert">
+              {error}
+            </AlertBanner>
+          ) : null}
         </div>
-        <button type="button" className="workspace-button" onClick={run}>
-          {t.analyze}
-        </button>
-        {error ? <p role="alert">{error}</p> : null}
-      </section>
-      {findings ? (
-        <section className="workspace-card">
-          <h3>{t.findings}</h3>
+      </SectionCard>
+
+      {findings && summary ? (
+        <SectionCard
+          title={t("findings")}
+          ariaLive="polite"
+          actions={
+            <ExportButton
+              label={t("exportMarkdown")}
+              filename="dark-pattern-audit.md"
+              content={markdownReport}
+              mimeType="text/markdown;charset=utf-8"
+              disabled={!markdownReport}
+            />
+          }
+        >
+          <KpiGrid>
+            <KpiCard label={t("total")} value={String(summary.total)} />
+            <KpiCard
+              label={t("high")}
+              value={String(summary.high)}
+              tone={summary.high > 0 ? "negative" : "neutral"}
+            />
+            <KpiCard
+              label={t("medium")}
+              value={String(summary.medium)}
+              tone={summary.medium > 0 ? "warning" : "neutral"}
+            />
+            <KpiCard label={t("low")} value={String(summary.low)} />
+          </KpiGrid>
+
           {findings.length ? (
-            findings.map((finding, index) => (
-              <article key={`${finding.kind}-${index}`}>
-                <h4>{kindNames[finding.kind]}</h4>
-                <p>
-                  <strong>{t.evidence}:</strong> {finding.evidence}
-                </p>
-                <p>
-                  <strong>{t.confidence}:</strong> {t[finding.confidence]}
-                </p>
-                <p>
-                  <strong>{t.recommendation}:</strong> {finding.recommendation}
-                </p>
-              </article>
-            ))
+            <div className="ui-finding-grid" style={{ marginTop: 16 }}>
+              {findings.map((finding, index) => (
+                <article className="ui-finding-card" key={`${finding.kind}-${index}`}>
+                  <div className="ui-finding-head">
+                    <strong>{kindNames[finding.kind]}</strong>
+                    <StatusBadge tone={finding.confidence}>
+                      {t("confidence")}: {t(finding.confidence)}
+                    </StatusBadge>
+                  </div>
+                  <p>
+                    <strong>{t("evidence")}:</strong> {finding.evidence}
+                  </p>
+                  <p>
+                    <strong>{t("recommendation")}:</strong> {finding.recommendation}
+                  </p>
+                </article>
+              ))}
+            </div>
           ) : (
-            <p>{t.none}</p>
+            <div style={{ marginTop: 14 }}>
+              <AlertBanner tone="success">{t("none")}</AlertBanner>
+            </div>
           )}
-        </section>
+        </SectionCard>
       ) : null}
-      <p className="workspace-note">{t.disclaimer}</p>
-      <p className="workspace-note">{t.local}</p>
+
+      <MethodologyNote localText={t("local")} disclaimerText={t("disclaimer")} />
     </div>
   );
 }
