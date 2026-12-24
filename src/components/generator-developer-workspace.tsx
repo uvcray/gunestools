@@ -358,6 +358,7 @@ export function GeneratorDeveloperWorkspace({ slug, locale, embedded = false }: 
             </div>
           </div>
           {isQr ? (
+            /* eslint-disable-next-line @next/next/no-img-element -- dynamic client blob/data URL preview */
             <img
               className="qr-preview"
               src={output}

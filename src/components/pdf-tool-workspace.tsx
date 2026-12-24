@@ -15,7 +15,7 @@ import {
 import { Download, FilePlus2, FileText, LoaderCircle, Trash2 } from "lucide-react";
 import { downloadBlob, formatFileSize } from "@/lib/browser-files";
 
-type Props = { slug: string; locale: "en" | "tr" };
+type Props = { slug: string };
 
 const MAX_TOTAL = FILE_LIMITS.totalBytes,
   MAX_FILES = FILE_LIMITS.fileCount;
@@ -31,7 +31,7 @@ async function canvasBlob(canvas: HTMLCanvasElement, type: string, quality: numb
 function isPdf(bytes: Uint8Array) {
   return new TextDecoder().decode(bytes.slice(0, 5)) === "%PDF-";
 }
-export function PdfToolWorkspace({ slug, locale }: Props) {
+export function PdfToolWorkspace({ slug }: Props) {
   const t = useTranslations("PdfToolWorkspace");
   const cancelRef = useRef(false);
   const pdfWorkerRef = useRef<Worker | null>(null);

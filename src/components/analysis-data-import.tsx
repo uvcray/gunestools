@@ -5,8 +5,10 @@ import JSZip, { type JSZipObject } from "jszip";
 import { FileUp } from "lucide-react";
 import { parseCsv } from "@/lib/csv";
 
+import { useTranslations } from "next-intl";
+
 type Props = {
-  locale: "en" | "tr";
+  locale?: "en" | "tr";
   onLoad: (headers: string[], rows: string[][], fileName: string) => void;
 };
 
@@ -204,25 +206,15 @@ function trimTrailingEmptyColumns(parsed: string[][]) {
   };
 }
 
-export function AnalysisDataImport({ locale, onLoad }: Props) {
-  const tr = locale === "tr";
+export function AnalysisDataImport({ onLoad }: Props) {
+  const t = useTranslations("AnalysisDataImport");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const tooLargeMessage = tr ? "Dosya 5 MB sınırını aşıyor." : "The file exceeds the 5 MB limit.";
-  const invalidFileMessage = tr
-    ? "CSV, TSV veya XLSX biçiminde bir dosya seç."
-    : "Choose a CSV, TSV or XLSX file.";
-  const readErrorMessage = tr
-    ? "Dosya okunamadı. İlk sayfanın başlıklarını ve tablo biçimini kontrol et."
-    : "Could not read the file. Check the first sheet's headers and table format.";
-  const fileLabel = busy
-    ? tr
-      ? "Dosya okunuyor…"
-      : "Reading file…"
-    : tr
-      ? "CSV / XLSX dosyası içe aktar"
-      : "Import CSV / XLSX";
+  const tooLargeMessage = t("tooLarge");
+  const invalidFileMessage = t("invalidFile");
+  const readErrorMessage = t("readError");
+  const fileLabel = busy ? t("reading") : t("importLabel");
 
   const load = async (file?: File) => {
     if (!file) return;

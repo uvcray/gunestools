@@ -9,7 +9,6 @@ import { downloadBlob as download } from "@/lib/browser-files";
 import { useGlobalFileDrop } from "@/lib/global-file-drop";
 import { validateFileSize } from "@/lib/file-validation";
 
-type Locale = "en" | "tr";
 const MAX_PSD_PIXELS = 40_000_000;
 const MAX_PSD_DIMENSION = 30_000;
 
@@ -85,7 +84,7 @@ function useLayerPreviewUrls(layers: Array<{ layer: PsdLayer }>) {
   return urls;
 }
 
-export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
+export function PsdEditorWorkspace() {
   const t = useTranslations("PsdEditorWorkspace");
   const [psd, setPsd] = useState<Psd | null>(null);
   const [filename, setFilename] = useState("design");
@@ -371,6 +370,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                     >
                       <span className="psd-layer-thumb">
                         {layer.canvas ? (
+                          /* eslint-disable-next-line @next/next/no-img-element -- dynamic client blob/data URL preview */
                           <img src={previewUrls.get(layer.canvas)} alt="" />
                         ) : (
                           <span />
@@ -416,6 +416,7 @@ export function PsdEditorWorkspace({ locale }: { locale: Locale }) {
                     {layers
                       .filter((item) => item.layer.canvas && !item.layer.hidden)
                       .map(({ layer }, index) => (
+                        /* eslint-disable-next-line @next/next/no-img-element -- dynamic client blob/data URL preview */
                         <img
                           key={index}
                           src={previewUrls.get(layer.canvas!)}

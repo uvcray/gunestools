@@ -1,11 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { analyzeSearchGaps, parseSearchGapRows, type SearchGapFinding } from "./logic.ts";
+import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import { encodeCsv } from "@/lib/csv";
 import { AnalysisDataImport } from "@/components/analysis-data-import";
+import {
+  AlertBanner,
+  ExportButton,
+  KpiCard,
+  KpiGrid,
+  MethodologyNote,
+  SectionCard,
+  StatusBadge,
+} from "@/components/ui";
+import {
+  analyzeSearchGaps,
+  parseSearchGapRows,
+  type SearchGapClass,
+  type SearchGapFinding,
+} from "./logic.ts";
+
+const badgeTone: Record<SearchGapClass, "danger" | "warning" | "medium" | "neutral"> = {
+  "index-gap": "danger",
+  "possible-typo": "warning",
+  "synonym-gap": "medium",
+  "not-in-catalog": "neutral",
+  "no-click": "warning",
+};
 
 export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) {
-  const tr = locale === "tr";
+  const t = useTranslations("SearchGapAnalyzer");
   const [rows, setRows] = useState(
     "kirmizi elbise | 24 | 0 | 0\nspor ayakabi | 18 | 0 | 0\nmasa lambası | 12 | 7 | 0",
   );
@@ -13,50 +37,15 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
   const [findings, setFindings] = useState<SearchGapFinding[] | null>(null);
   const [error, setError] = useState("");
   const [confirmed, setConfirmed] = useState<string[]>([]);
-  const labels = tr
-    ? {
-        input: "Arama verileri",
-        hint: "Her satır: arama terimi | arama sayısı | sonuç sayısı | tıklama. Sekmeyle ayrılmış veriyi de yapıştırabilirsin.",
-        catalog: "İsteğe bağlı katalog (her satırda bir ürün)",
-        analyze: "Analiz et",
-        result: "Bulgular",
-        typo: "Olası yazım hatası",
-        synonym: "Eş anlamlı eksiği",
-        missing: "Katalogda yok",
-        indexGap: "Katalogda var ama sonuç yok",
-        noClick: "Tıklanmayan sonuç",
-        none: "Belirgin bulgu yok",
-        suggestion: "Olası katalog eşleşmesi",
-        confirm: "Eşleşmeyi onayla",
-        confirmed: "Eşleşme onaylandı",
-        local: "Veriler yalnızca bu tarayıcıda işlenir ve saklanmaz.",
-        invalid: "Girdileri kontrol et. Sayı alanları sıfır veya pozitif tam sayı olmalı.",
-      }
-    : {
-        input: "Search data",
-        hint: "Each row: search term | search count | result count | clicks. Tab-separated data can also be pasted.",
-        catalog: "Optional catalog (one product per line)",
-        analyze: "Analyze",
-        result: "Findings",
-        typo: "Possible spelling issue",
-        synonym: "Synonym gap",
-        missing: "Not in catalog",
-        indexGap: "In catalog with zero results",
-        noClick: "Result with no clicks",
-        none: "No clear finding",
-        suggestion: "Possible catalog match",
-        confirm: "Confirm match",
-        confirmed: "Match confirmed",
-        local: "Data is processed in this browser only and is not stored.",
-        invalid: "Check the inputs. Counts must be zero or positive whole numbers.",
-      };
-  const names = {
-    "possible-typo": labels.typo,
-    "synonym-gap": labels.synonym,
-    "not-in-catalog": labels.missing,
-    "index-gap": labels.indexGap,
-    "no-click": labels.noClick,
+
+  const classLabels: Record<SearchGapClass, string> = {
+    "possible-typo": t("typo"),
+    "synonym-gap": t("synonym"),
+    "not-in-catalog": t("missing"),
+    "index-gap": t("indexGap"),
+    "no-click": t("noClick"),
   };
+
   function run() {
     try {
       const parsed = parseSearchGapRows(rows);
@@ -69,18 +58,16 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
       setError("");
     } catch {
       setFindings(null);
-      setError(labels.invalid);
+      setError(t("invalid"));
     }
   }
+
   function importRows(headers: string[], data: string[][]) {
     const normalize = (value: string) =>
       value
         .trim()
         .toLowerCase()
         .replace(/[\s-]+/g, "_");
-    const headerError = tr
-      ? "Gerekli sütunlar: search_term, searches, results, clicks."
-      : "Required columns: search_term, searches, results, clicks.";
     const normalizedHeaders = headers.map(normalize);
     const column = (...names: string[]) =>
       normalizedHeaders.findIndex((header) => names.includes(header));
@@ -92,7 +79,7 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
     };
     if (Object.values(indexes).some((index) => index < 0)) {
       setFindings(null);
-      setError(headerError);
+      setError(t("headerError"));
       return;
     }
     const sanitizeTerm = (value: string) =>
@@ -102,59 +89,141 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
         .trim();
     const imported = data
       .filter((row) => row.some((value) => value.trim()))
-      .map((row) => {
-        const values = [
+      .map((row) =>
+        [
           sanitizeTerm(row[indexes.term] ?? ""),
           (row[indexes.searches] ?? "").trim(),
           (row[indexes.results] ?? "").trim(),
           (row[indexes.clicks] ?? "").trim(),
-        ];
-        return values.join(" | ");
-      })
+        ].join(" | "),
+      )
       .join("\n");
     setRows(imported);
     setFindings(null);
     setConfirmed([]);
     setError("");
   }
+
+  const confirmedCsv = useMemo(() => {
+    if (!findings || !confirmed.length) return "";
+    const selected = findings.filter((finding, index) =>
+      confirmed.includes(`${finding.term}::${index}`),
+    );
+    if (!selected.length) return "";
+    return encodeCsv(
+      [
+        ["term", "suggested_match", "classification", "searches", "results", "clicks"],
+        ...selected.map((finding) => [
+          finding.term,
+          finding.suggestedMatch ?? "",
+          finding.classification ?? "",
+          String(finding.searches),
+          String(finding.results),
+          String(finding.clicks),
+        ]),
+      ],
+      ",",
+    );
+  }, [confirmed, findings]);
+
+  const summary = useMemo(() => {
+    if (!findings) return null;
+    return {
+      total: findings.length,
+      zeroResults: findings.filter((item) => item.results === 0).length,
+      noClicks: findings.filter((item) => item.classification === "no-click").length,
+      typos: findings.filter((item) => item.classification === "possible-typo").length,
+      indexGaps: findings.filter((item) => item.classification === "index-gap").length,
+      confirmed: confirmed.length,
+    };
+  }, [confirmed.length, findings]);
+
   return (
-    <div className="gen-workspace">
-      <section className="workspace-card">
-        <h3>{labels.input}</h3>
-        <AnalysisDataImport locale={locale} onLoad={importRows} />
-        <label className="calc-field">
-          <span>{labels.input}</span>
-          <textarea rows={6} value={rows} onChange={(event) => setRows(event.target.value)} />
-        </label>
-        <p className="workspace-note">{labels.hint}</p>
-        <label className="calc-field">
-          <span>{labels.catalog}</span>
-          <textarea rows={5} value={catalog} onChange={(event) => setCatalog(event.target.value)} />
-        </label>
-        <button type="button" className="primary-button" onClick={run}>
-          {labels.analyze}
-        </button>
-        {error ? (
-          <p className="gen-error" role="alert">
-            {error}
-          </p>
-        ) : null}
-      </section>
-      {findings ? (
-        <section className="workspace-card">
-          <h3>{labels.result}</h3>
-          <div className="field-grid">
+    <div className="gen-workspace ui-cockpit">
+      <SectionCard
+        title={t("input")}
+        subtitle={t("hint")}
+        actions={<AnalysisDataImport locale={locale} onLoad={importRows} />}
+      >
+        <div style={{ display: "grid", gap: 14 }}>
+          <label className="calc-field">
+            <span>{t("input")}</span>
+            <textarea rows={6} value={rows} onChange={(event) => setRows(event.target.value)} />
+          </label>
+          <label className="calc-field">
+            <span>{t("catalog")}</span>
+            <textarea
+              rows={5}
+              value={catalog}
+              onChange={(event) => setCatalog(event.target.value)}
+            />
+          </label>
+          <div className="ui-toolbar">
+            <button type="button" className="primary-button" onClick={run}>
+              {t("analyze")}
+            </button>
+          </div>
+          {error ? (
+            <AlertBanner tone="danger" role="alert">
+              {error}
+            </AlertBanner>
+          ) : null}
+        </div>
+      </SectionCard>
+
+      {findings && summary ? (
+        <SectionCard
+          title={t("result")}
+          ariaLive="polite"
+          actions={
+            <ExportButton
+              label={t("exportConfirmed")}
+              filename="search-gap-confirmed-matches.csv"
+              content={confirmedCsv}
+              mimeType="text/csv;charset=utf-8"
+              disabled={!confirmedCsv}
+            />
+          }
+        >
+          <KpiGrid>
+            <KpiCard label={t("totalTerms")} value={String(summary.total)} />
+            <KpiCard
+              label={t("zeroResults")}
+              value={String(summary.zeroResults)}
+              tone={summary.zeroResults > 0 ? "warning" : "positive"}
+            />
+            <KpiCard
+              label={t("indexGaps")}
+              value={String(summary.indexGaps)}
+              tone={summary.indexGaps > 0 ? "negative" : "neutral"}
+            />
+            <KpiCard label={t("typos")} value={String(summary.typos)} />
+            <KpiCard label={t("noClicks")} value={String(summary.noClicks)} />
+            <KpiCard
+              label={t("confirmedCount")}
+              value={String(summary.confirmed)}
+              tone={summary.confirmed > 0 ? "positive" : "neutral"}
+            />
+          </KpiGrid>
+
+          <div className="ui-finding-grid" style={{ marginTop: 16 }}>
             {findings.map((finding, index) => {
               const confirmKey = `${finding.term}::${index}`;
               const isConfirmed = confirmed.includes(confirmKey);
               return (
-                <article key={confirmKey}>
-                  <strong>{finding.term}</strong>
-                  <p>{finding.classification ? names[finding.classification] : labels.none}</p>
+                <article className="ui-finding-card" key={confirmKey}>
+                  <div className="ui-finding-head">
+                    <strong>{finding.term}</strong>
+                    <StatusBadge
+                      tone={finding.classification ? badgeTone[finding.classification] : "neutral"}
+                    >
+                      {finding.classification ? classLabels[finding.classification] : t("none")}
+                    </StatusBadge>
+                  </div>
                   {finding.suggestedMatch ? (
-                    <div>
+                    <div style={{ display: "grid", gap: 8 }}>
                       <p>
-                        {labels.suggestion}: {finding.suggestedMatch}
+                        {t("suggestion")}: <strong>{finding.suggestedMatch}</strong>
                       </p>
                       <button
                         type="button"
@@ -168,20 +237,25 @@ export function SearchGapAnalyzerWorkspace({ locale }: { locale: "en" | "tr" }) 
                           )
                         }
                       >
-                        {isConfirmed ? labels.confirmed : labels.confirm}
+                        {isConfirmed ? t("confirmed") : t("confirm")}
                       </button>
                     </div>
                   ) : null}
-                  <small>
-                    {finding.searches} · {finding.results} · {finding.clicks}
+                  <small className="ui-finding-meta">
+                    {t("metrics", {
+                      searches: finding.searches,
+                      results: finding.results,
+                      clicks: finding.clicks,
+                    })}
                   </small>
                 </article>
               );
             })}
           </div>
-        </section>
+        </SectionCard>
       ) : null}
-      <p className="workspace-note">{labels.local}</p>
+
+      <MethodologyNote localText={t("local")} />
     </div>
   );
 }

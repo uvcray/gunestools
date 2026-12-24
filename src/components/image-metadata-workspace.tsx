@@ -112,6 +112,7 @@ export function ImageMetadataWorkspace({ locale }: Props) {
       ) : null}
       {preview ? (
         <div className="image-preview-frame">
+          {/* eslint-disable-next-line @next/next/no-img-element -- dynamic client blob/data URL preview */}
           <img
             src={preview}
             alt={locale === "tr" ? "Temizlenmiş JPG önizlemesi" : "Cleaned JPG preview"}

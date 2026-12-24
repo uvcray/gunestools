@@ -1,8 +1,19 @@
 "use client";
+
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  AlertBanner,
+  ExportButton,
+  KpiCard,
+  KpiGrid,
+  MethodologyNote,
+  SectionCard,
+} from "@/components/ui";
 import { judgeAbTest } from "./logic.ts";
 
 export function AbTestJudgeWorkspace({ locale }: { locale: "en" | "tr" }) {
+  const t = useTranslations("AbTestJudge");
   const tr = locale === "tr";
   const [controlVisitors, setControlVisitors] = useState("10000");
   const [controlConversions, setControlConversions] = useState("1000");
@@ -14,6 +25,7 @@ export function AbTestJudgeWorkspace({ locale }: { locale: "en" | "tr" }) {
   const [treatmentRevenue, setTreatmentRevenue] = useState("");
   const [submitted, setSubmitted] = useState(true);
   const [error, setError] = useState("");
+
   const result = useMemo(() => {
     if (!submitted) return null;
     try {
@@ -45,208 +57,188 @@ export function AbTestJudgeWorkspace({ locale }: { locale: "en" | "tr" }) {
     controlRevenue,
     treatmentRevenue,
   ]);
-  const pct = (v: number) =>
+
+  const pct = (value: number) =>
     new Intl.NumberFormat(tr ? "tr-TR" : "en-US", {
       style: "percent",
       maximumFractionDigits: 2,
-    }).format(v);
-  const num = (v: number) =>
-    new Intl.NumberFormat(tr ? "tr-TR" : "en-US", { maximumFractionDigits: 3 }).format(v);
-  const t = tr
-    ? {
-        control: "Kontrol varyantı",
-        treatment: "Test varyantı",
-        visitors: "Ziyaretçi",
-        conversions: "Dönüşüm",
-        revenue: "Gelir toplamı (isteğe bağlı)",
-        share: "Planlanan kontrol trafik payı (%)",
-        mde: "Minimum tespit edilebilir etki (%)",
-        run: "Testi değerlendir",
-        cvr: "Dönüşüm oranı",
-        lift: "Mutlak fark",
-        relative: "Göreli fark",
-        p: "İki yönlü p-değeri",
-        ci: "%95 güven aralığı",
-        srm: "Örneklem oranı kontrolü (SRM)",
-        srmBad: "SRM tespit edildi. Kazanan ilan edilemez.",
-        srmGood: "SRM tespit edilmedi.",
-        early: "Planlanan örnekleme ulaşılmadı. Sonuç erken olabilir.",
-        enough: "Planlanan örneklem eşiğine ulaşıldı.",
-        needed: "Hedef örneklem (kontrol / test)",
-        revenuePer: "Ziyaretçi başı gelir (betimsel)",
-        note: "Gelir yalnızca betimsel gösterilir, anlamlılık testi yapılmaz. Sonuçlar nedensellik garantisi değildir.",
-        error: "Girdileri kontrol et. Ziyaretçi ve dönüşüm sayıları geçerli olmalı.",
-      }
-    : {
-        control: "Control variant",
-        treatment: "Treatment variant",
-        visitors: "Visitors",
-        conversions: "Conversions",
-        revenue: "Total revenue (optional)",
-        share: "Planned control traffic share (%)",
-        mde: "Minimum detectable effect (%)",
-        run: "Evaluate test",
-        cvr: "Conversion rate",
-        lift: "Absolute difference",
-        relative: "Relative difference",
-        p: "Two-sided p-value",
-        ci: "95% confidence interval",
-        srm: "Sample-ratio mismatch (SRM)",
-        srmBad: "SRM detected. A winner must not be declared.",
-        srmGood: "No SRM detected.",
-        early: "Planned sample size not reached. This may be an early look.",
-        enough: "Planned sample threshold reached.",
-        needed: "Required sample (control / treatment)",
-        revenuePer: "Revenue per visitor (descriptive)",
-        note: "Revenue is descriptive only and is not significance-tested. Results do not establish causality.",
-        error: "Check inputs. Visitor and conversion counts must be valid.",
-      };
-  const field = (label: string, value: string, change: (v: string) => void, min = "0") => (
+    }).format(value);
+  const num = (value: number) =>
+    new Intl.NumberFormat(tr ? "tr-TR" : "en-US", { maximumFractionDigits: 3 }).format(value);
+
+  const briefMarkdown = useMemo(() => {
+    if (!result) return "";
+    return [
+      `# ${t("summaryTitle")}`,
+      "",
+      `- **${t("control")} · ${t("cvr")}:** ${pct(result.controlRate)}`,
+      `- **${t("treatment")} · ${t("cvr")}:** ${pct(result.treatmentRate)}`,
+      `- **${t("lift")}:** ${pct(result.absoluteLift)}`,
+      `- **${t("relative")}:** ${result.relativeLift === null ? t("notAvailable") : pct(result.relativeLift)}`,
+      `- **${t("p")}:** ${num(result.pValue)}`,
+      `- **${t("ci")}:** ${pct(result.confidenceInterval[0])} ${t("rangeSeparator")} ${pct(result.confidenceInterval[1])}`,
+      `- **SRM:** ${result.srmDetected ? t("srmBad") : t("srmGood")} (p = ${num(result.srmPValue)})`,
+      `- **${t("needed")}:** ${
+        result.requiredControl === null
+          ? t("notAvailable")
+          : `${num(result.requiredControl)} / ${num(result.requiredTreatment!)}`
+      }`,
+      `- ${result.earlyLook ? t("early") : t("enough")}`,
+      "",
+      `> ${t("note")}`,
+    ].join("\n");
+  }, [result, t, tr]);
+
+  const field = (label: string, value: string, change: (value: string) => void, min = "0") => (
     <label className="calc-field">
       <span>{label}</span>
       <input
         type="number"
         min={min}
         value={value}
-        onChange={(e) => {
-          change(e.target.value);
+        onChange={(event) => {
+          change(event.target.value);
           setSubmitted(false);
         }}
       />
     </label>
   );
+
+  const run = () => {
+    try {
+      judgeAbTest({
+        control: {
+          visitors: Number(controlVisitors),
+          conversions: Number(controlConversions),
+          ...(controlRevenue === "" ? {} : { revenue: Number(controlRevenue) }),
+        },
+        treatment: {
+          visitors: Number(treatmentVisitors),
+          conversions: Number(treatmentConversions),
+          ...(treatmentRevenue === "" ? {} : { revenue: Number(treatmentRevenue) }),
+        },
+        plannedControlShare: Number(share) / 100,
+        relativeMde: Number(mde) / 100,
+      });
+      setError("");
+      setSubmitted(true);
+    } catch {
+      setError(t("error"));
+      setSubmitted(false);
+    }
+  };
+
   return (
-    <div className="gen-workspace">
+    <div className="gen-workspace ui-cockpit">
       <div className="field-grid">
-        <section className="workspace-card">
-          <h3>{t.control}</h3>
-          {field(t.visitors, controlVisitors, setControlVisitors, "1")}
-          {field(t.conversions, controlConversions, setControlConversions)}
-          {field(t.revenue, controlRevenue, setControlRevenue)}
-        </section>
-        <section className="workspace-card">
-          <h3>{t.treatment}</h3>
-          {field(t.visitors, treatmentVisitors, setTreatmentVisitors, "1")}
-          {field(t.conversions, treatmentConversions, setTreatmentConversions)}
-          {field(t.revenue, treatmentRevenue, setTreatmentRevenue)}
-        </section>
+        <SectionCard title={t("control")}>
+          {field(t("visitors"), controlVisitors, setControlVisitors, "1")}
+          {field(t("conversions"), controlConversions, setControlConversions)}
+          {field(t("revenue"), controlRevenue, setControlRevenue)}
+        </SectionCard>
+        <SectionCard title={t("treatment")}>
+          {field(t("visitors"), treatmentVisitors, setTreatmentVisitors, "1")}
+          {field(t("conversions"), treatmentConversions, setTreatmentConversions)}
+          {field(t("revenue"), treatmentRevenue, setTreatmentRevenue)}
+        </SectionCard>
       </div>
-      <div className="field-grid">
-        {field(t.share, share, setShare, "1")}
-        {field(t.mde, mde, setMde, "1")}
+
+      <SectionCard title={t("settingsTitle")}>
+        <div className="field-grid">
+          {field(t("share"), share, setShare, "1")}
+          {field(t("mde"), mde, setMde, "1")}
+        </div>
+      </SectionCard>
+
+      <div className="ui-toolbar">
+        <button type="button" className="primary-button" onClick={run}>
+          {t("run")}
+        </button>
       </div>
-      <button
-        type="button"
-        className="primary-button"
-        onClick={() => {
-          try {
-            judgeAbTest({
-              control: {
-                visitors: Number(controlVisitors),
-                conversions: Number(controlConversions),
-                ...(controlRevenue === "" ? {} : { revenue: Number(controlRevenue) }),
-              },
-              treatment: {
-                visitors: Number(treatmentVisitors),
-                conversions: Number(treatmentConversions),
-                ...(treatmentRevenue === "" ? {} : { revenue: Number(treatmentRevenue) }),
-              },
-              plannedControlShare: Number(share) / 100,
-              relativeMde: Number(mde) / 100,
-            });
-            setError("");
-            setSubmitted(true);
-          } catch {
-            setError(t.error);
-            setSubmitted(false);
-          }
-        }}
-      >
-        {t.run}
-      </button>
+
       {error ? (
-        <p className="gen-error" role="alert">
+        <AlertBanner tone="danger" role="alert">
           {error}
-        </p>
+        </AlertBanner>
       ) : null}
+
       {result ? (
-        <section className="workspace-card" aria-live="polite">
-          {result.srmDetected ? (
-            <p className="gen-error" role="alert">
-              {t.srmBad} (p = {num(result.srmPValue)})
-            </p>
-          ) : (
-            <p className="tool-hint">
-              {t.srmGood} (p = {num(result.srmPValue)})
-            </p>
-          )}
-          <div className="field-grid">
-            <div>
-              <span>
-                {t.control} · {t.cvr}
-              </span>
-              <strong>{pct(result.controlRate)}</strong>
-            </div>
-            <div>
-              <span>
-                {t.treatment} · {t.cvr}
-              </span>
-              <strong>{pct(result.treatmentRate)}</strong>
-            </div>
-            <div>
-              <span>{t.lift}</span>
-              <strong>{pct(result.absoluteLift)}</strong>
-            </div>
-            <div>
-              <span>{t.relative}</span>
-              <strong>
-                {result.relativeLift === null
-                  ? tr
-                    ? "Hesaplanamadı"
-                    : "N/A"
-                  : pct(result.relativeLift)}
-              </strong>
-            </div>
-            <div>
-              <span>{t.p}</span>
-              <strong>{num(result.pValue)}</strong>
-            </div>
-            <div>
-              <span>{t.ci}</span>
-              <strong>
-                {pct(result.confidenceInterval[0])} {tr ? "ile" : "to"}{" "}
-                {pct(result.confidenceInterval[1])}
-              </strong>
-            </div>
+        <SectionCard
+          title={t("summaryTitle")}
+          ariaLive="polite"
+          actions={
+            <ExportButton
+              label={t("exportBrief")}
+              filename="ab-test-decision-brief.md"
+              content={briefMarkdown}
+              mimeType="text/markdown;charset=utf-8"
+            />
+          }
+        >
+          <div style={{ display: "grid", gap: 10, marginBottom: 16 }}>
+            {result.srmDetected ? (
+              <AlertBanner tone="danger" role="alert">
+                {t("srmBad")} (p = {num(result.srmPValue)})
+              </AlertBanner>
+            ) : (
+              <AlertBanner tone="success">
+                {t("srmGood")} (p = {num(result.srmPValue)})
+              </AlertBanner>
+            )}
+            <AlertBanner tone={result.earlyLook ? "warning" : "success"}>
+              {result.earlyLook ? t("early") : t("enough")}
+            </AlertBanner>
           </div>
-          <h3>{t.needed}</h3>
-          <p>
-            {result.requiredControl === null
-              ? tr
-                ? "Hesaplanamadı"
-                : "N/A"
-              : `${num(result.requiredControl)} / ${num(result.requiredTreatment!)}`}
-          </p>
-          <p className={result.earlyLook ? "gen-error" : "tool-hint"}>
-            {result.earlyLook ? t.early : t.enough}
-          </p>
-          {result.controlRevenuePerVisitor !== null &&
-          result.treatmentRevenuePerVisitor !== null ? (
-            <>
-              <h3>{t.revenuePer}</h3>
-              <p>
-                {num(result.controlRevenuePerVisitor)} / {num(result.treatmentRevenuePerVisitor)}
-              </p>
-            </>
-          ) : null}
-          <p className="tool-hint">{t.note}</p>
-        </section>
+
+          <KpiGrid>
+            <KpiCard label={`${t("control")} · ${t("cvr")}`} value={pct(result.controlRate)} />
+            <KpiCard label={`${t("treatment")} · ${t("cvr")}`} value={pct(result.treatmentRate)} />
+            <KpiCard
+              label={t("lift")}
+              value={pct(result.absoluteLift)}
+              tone={
+                result.srmDetected
+                  ? "neutral"
+                  : result.absoluteLift > 0
+                    ? "positive"
+                    : result.absoluteLift < 0
+                      ? "negative"
+                      : "neutral"
+              }
+            />
+            <KpiCard
+              label={t("relative")}
+              value={result.relativeLift === null ? t("notAvailable") : pct(result.relativeLift)}
+            />
+            <KpiCard
+              label={t("p")}
+              value={num(result.pValue)}
+              tone={result.pValue < 0.05 && !result.srmDetected ? "positive" : "neutral"}
+            />
+            <KpiCard
+              label={t("ci")}
+              value={`${pct(result.confidenceInterval[0])} ${t("rangeSeparator")} ${pct(result.confidenceInterval[1])}`}
+            />
+            <KpiCard
+              label={t("needed")}
+              value={
+                result.requiredControl === null
+                  ? t("notAvailable")
+                  : `${num(result.requiredControl)} / ${num(result.requiredTreatment!)}`
+              }
+            />
+            {result.controlRevenuePerVisitor !== null &&
+            result.treatmentRevenuePerVisitor !== null ? (
+              <KpiCard
+                label={t("revenuePer")}
+                value={`${num(result.controlRevenuePerVisitor)} / ${num(result.treatmentRevenuePerVisitor)}`}
+              />
+            ) : null}
+          </KpiGrid>
+        </SectionCard>
       ) : null}
-      <p className="calc-local-note">
-        {tr
-          ? "Hesaplamalar tarayıcında yapılır. Veriler sunucuya gönderilmez."
-          : "Calculations run in your browser. Data is not sent to a server."}
-      </p>
+
+      <MethodologyNote localText={t("local")} noteText={t("note")} />
     </div>
   );
 }

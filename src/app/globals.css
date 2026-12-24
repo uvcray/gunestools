@@ -5,6 +5,7 @@
 @import "@fontsource/noto-sans/700.css";
 @import "./styles/design-tokens.css";
 @import "./styles/typography.css";
+@import "./styles/primitives.css";
 
 * {
   box-sizing: border-box;
@@ -22,15 +23,6 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-}
-.site-header {
-  height: 76px;
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: var(--header);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--line);
 }
 .header-inner,
 .footer-inner {
@@ -2344,26 +2336,18 @@ a {
 .nav-link-discover::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -8px;
-  height: 2px;
+  left: 10px;
+  right: 10px;
+  bottom: -4px;
+  height: 1.5px;
   border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    #8b7ce8 0 17%,
-    #32a99d 17% 34%,
-    #d59a55 34% 51%,
-    #5d94d5 51% 68%,
-    #c8799f 68% 84%,
-    #69a985 84%
-  );
-  opacity: 0.75;
-  transform: scaleX(0.58);
+  background: var(--gunestools-accent);
+  opacity: 0;
+  transform: scaleX(0.5);
   transform-origin: center;
   transition:
-    transform 0.22s ease,
-    opacity 0.22s ease;
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 .nav-link-discover.active::after,
 .nav-link-discover:hover::after,

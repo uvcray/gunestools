@@ -8,13 +8,13 @@ import {
   validateImageDimensions,
 } from "@/lib/file-validation";
 import { Camera, CameraOff, ImagePlus, Copy } from "lucide-react";
-type Props = { locale: "en" | "tr"; embedded?: boolean };
+type Props = { embedded?: boolean };
 type Detector = {
   detect: (source: ImageBitmap | HTMLVideoElement) => Promise<{ rawValue: string }[]>;
 };
 type DetectorCtor = new (options: { formats: string[] }) => Detector;
 
-export function QrScannerWorkspace({ locale, embedded = false }: Props) {
+export function QrScannerWorkspace({ embedded = false }: Props) {
   const t = useTranslations("QrScannerWorkspace");
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);

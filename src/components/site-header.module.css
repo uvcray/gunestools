@@ -1,7 +1,7 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: var(--z-sticky);
   height: 72px;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 76%, transparent);
   background: var(--header);
@@ -79,7 +79,7 @@
   min-height: 38px;
   padding: 0 13px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
@@ -114,17 +114,17 @@
 
 .toolsDropdownPanel {
   position: absolute;
-  z-index: 90;
+  z-index: var(--z-dropdown);
   top: calc(100% + 10px);
   right: 0;
   display: grid;
-  min-width: 188px;
+  min-width: 196px;
   gap: 4px;
   padding: 7px;
   border: 1px solid var(--line);
   border-radius: 13px;
   background: var(--surface);
-  box-shadow: 0 16px 40px #00000024;
+  box-shadow: var(--shadow-popover);
   animation: header-menu-enter 160ms ease-out both;
 }
 
@@ -231,11 +231,12 @@
     gap: 6px;
   }
 
+  /* Keep positioning on .headerInner so the mobile menu anchors cleanly to the header's right edge. */
   .mobileMenu {
-    position: relative;
+    position: static;
     display: block;
     justify-self: end;
-    z-index: 60;
+    z-index: var(--z-dropdown);
   }
 
   .mobileMenuTrigger {
@@ -278,18 +279,18 @@
 
   .mobileMenuPanel {
     position: absolute;
-    z-index: 90;
-    top: calc(100% + 10px);
-    right: 0;
+    z-index: var(--z-dropdown);
+    top: calc(100% + 8px);
+    right: 16px;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    width: min(264px, calc(100vw - 24px));
+    width: min(280px, calc(100vw - 32px));
     padding: 8px;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: var(--radius-card);
     background: var(--surface);
-    box-shadow: 0 18px 44px #0000002c;
+    box-shadow: var(--shadow-popover);
     animation: header-menu-enter 160ms ease-out both;
   }
 
@@ -303,7 +304,7 @@
     min-height: 44px;
     padding: 0 12px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
     color: var(--text);
     font-size: 14px;
     font-weight: 700;
@@ -361,6 +362,11 @@
     height: 36px;
     min-width: 36px;
     min-height: 36px;
+  }
+
+  .mobileMenuPanel {
+    right: 12px;
+    width: calc(100vw - 24px);
   }
 }
 

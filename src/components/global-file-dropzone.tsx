@@ -3,10 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { CloudUpload } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { dispatchGlobalFileDrop } from "@/lib/global-file-drop";
+
 export function GlobalFileDropzone() {
   const t = useTranslations("GlobalDrop");
   const [active, setActive] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
   const depth = useRef(0);
+
   useEffect(() => {
     const hasFiles = (event: DragEvent) =>
       Boolean(event.dataTransfer && Array.from(event.dataTransfer.types).includes("Files"));
@@ -31,7 +34,10 @@ export function GlobalFileDropzone() {
       setActive(false);
       event.preventDefault();
       const files = Array.from(event.dataTransfer?.files ?? []);
-      if (files.length) dispatchGlobalFileDrop(files, event.target);
+      if (files.length) {
+        setAnnouncement(t("dropped", { count: files.length }));
+        dispatchGlobalFileDrop(files, event.target);
+      }
     };
     document.addEventListener("dragenter", enter);
     document.addEventListener("dragover", over);
@@ -45,14 +51,22 @@ export function GlobalFileDropzone() {
       document.removeEventListener("drop", drop);
       delete document.documentElement.dataset.globalDropReady;
     };
-  }, []);
-  return active ? (
-    <div className="global-file-drop-overlay" aria-hidden="true">
-      <div className="global-file-drop-panel">
-        <CloudUpload size={34} />
-        <strong>{t("title")}</strong>
-        <span>{t("description")}</span>
+  }, [t]);
+
+  return (
+    <>
+      <div className="ui-sr-only" role="status" aria-live="polite">
+        {active ? t("title") : announcement}
       </div>
-    </div>
-  ) : null;
+      {active ? (
+        <div className="global-file-drop-overlay" aria-hidden="true">
+          <div className="global-file-drop-panel">
+            <CloudUpload size={34} />
+            <strong>{t("title")}</strong>
+            <span>{t("description")}</span>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
 }

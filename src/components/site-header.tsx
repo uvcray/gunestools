@@ -41,12 +41,8 @@ export function SiteHeader() {
   const t = useTranslations("Navigation");
   const locale = useLocale();
   const pathname = usePathname();
-  const tr = locale === "tr";
   const onTools = pathname === "/tools";
   const onAnalysis = pathname.startsWith("/analysis");
-  const navigationLabel = tr ? "Ana navigasyon" : "Main navigation";
-  const mobileMenuLabel = tr ? "Menüyü aç veya kapat" : "Open or close menu";
-  const mobileToolsLabel = tr ? "Araçlar" : "Tools";
 
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
@@ -80,13 +76,40 @@ export function SiteHeader() {
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, []);
 
-  const handleMenuEscape = (event: KeyboardEvent<HTMLDetailsElement>) => {
-    if (event.key !== "Escape") return;
-    if (!event.currentTarget.open) return;
+  const handleMenuKeyDown = (event: KeyboardEvent<HTMLDetailsElement>) => {
+    const menu = event.currentTarget;
+    if (event.key === "Escape") {
+      if (!menu.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      menu.open = false;
+      menu.querySelector<HTMLElement>(":scope > summary")?.focus();
+      return;
+    }
+
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    if (!menu.open) {
+      if (event.key === "ArrowDown" && document.activeElement === menu.querySelector("summary")) {
+        event.preventDefault();
+        menu.open = true;
+        menu.querySelector<HTMLElement>("a[href]")?.focus();
+      }
+      return;
+    }
+
+    const items = Array.from(menu.querySelectorAll<HTMLElement>("a[href]"));
+    if (!items.length) return;
+    const currentIndex = items.findIndex((item) => item === document.activeElement);
     event.preventDefault();
-    event.stopPropagation();
-    event.currentTarget.open = false;
-    event.currentTarget.querySelector<HTMLElement>(":scope > summary")?.focus();
+    if (event.key === "Home") {
+      items[0].focus();
+    } else if (event.key === "End") {
+      items[items.length - 1].focus();
+    } else if (event.key === "ArrowDown") {
+      items[(currentIndex + 1) % items.length].focus();
+    } else if (event.key === "ArrowUp") {
+      items[(currentIndex - 1 + items.length) % items.length].focus();
+    }
   };
 
   const handleMenuLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -114,18 +137,18 @@ export function SiteHeader() {
           ref={mobileMenuRef}
           data-testid="mobile-navigation"
           className={styles.mobileMenu}
-          onKeyDown={handleMenuEscape}
+          onKeyDown={handleMenuKeyDown}
         >
-          <summary className={styles.mobileMenuTrigger} aria-label={mobileMenuLabel}>
+          <summary className={styles.mobileMenuTrigger} aria-label={t("mobileMenu")}>
             <Menu size={20} className={styles.iconOpen} aria-hidden="true" />
             <X size={20} className={styles.iconClose} aria-hidden="true" />
           </summary>
-          <nav className={styles.mobileMenuPanel} aria-label={navigationLabel}>
+          <nav className={styles.mobileMenuPanel} aria-label={t("mainNav")}>
             <details className={styles.mobileToolsGroup} open>
               <summary
                 className={`${styles.mobileNavigationLink}${onTools || onAnalysis ? ` ${styles.mobileNavigationLinkActive}` : ""}`}
               >
-                {mobileToolsLabel}
+                {t("toolsGroup")}
               </summary>
               <div className={styles.mobileSubmenu}>
                 <Link
@@ -134,7 +157,7 @@ export function SiteHeader() {
                   aria-current={onTools ? "page" : undefined}
                   onClick={handleMenuLinkClick}
                 >
-                  {t("allTools")}
+                  {t("toolDirectory")}
                 </Link>
                 <Link
                   href="/analysis"
@@ -153,12 +176,12 @@ export function SiteHeader() {
           <nav
             data-testid="desktop-navigation"
             className={styles.navigation}
-            aria-label={navigationLabel}
+            aria-label={t("mainNav")}
           >
             <details
               ref={desktopMenuRef}
               className={styles.toolsDropdown}
-              onKeyDown={handleMenuEscape}
+              onKeyDown={handleMenuKeyDown}
             >
               <summary
                 className={`${styles.navigationLink} nav-link-discover${onTools || onAnalysis ? ` ${styles.navigationLinkActive}` : ""}`}
@@ -173,7 +196,7 @@ export function SiteHeader() {
                   aria-current={onTools ? "page" : undefined}
                   onClick={handleMenuLinkClick}
                 >
-                  {t("allTools")}
+                  {t("toolDirectory")}
                 </Link>
                 <Link
                   href="/analysis"
@@ -190,20 +213,17 @@ export function SiteHeader() {
           <details
             ref={languageMenuRef}
             className={`${styles.languageMenu} language-menu`}
-            onKeyDown={handleMenuEscape}
+            onKeyDown={handleMenuKeyDown}
           >
             <summary
               className={`${styles.actionControl} language-switch language-switch-button`}
-              aria-label={tr ? "Dil seç" : "Choose language"}
+              aria-label={t("chooseLanguage")}
             >
               <span className={styles.languageFlag}>
                 <LanguageFlag code={locale} />
               </span>
             </summary>
-            <nav
-              className="language-menu-popover"
-              aria-label={tr ? "Dil seçimi" : "Language selection"}
-            >
+            <nav className="language-menu-popover" aria-label={t("languageSelection")}>
               {languages.map((lang) => (
                 <Link
                   key={lang.code}
