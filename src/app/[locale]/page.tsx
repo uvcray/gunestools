@@ -24,6 +24,7 @@ import { pdfTools } from "@/config/pdf-tools";
 import { imageTools } from "@/config/image-tools";
 import { developerTools } from "@/config/developer-tools";
 import { calculatorTools } from "@/config/calculator-tools";
+import { toolRegistry } from "@/tools/registry";
 
 export async function generateMetadata({
   params,
@@ -548,6 +549,31 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="gt2-tools-section section-wrap" id="all-tools">
+        <div className="gt2-section-intro" data-reveal>
+          <div>
+            <span className="gt2-overline">{tr ? "ARAÇ KÜTÜPHANESİ" : "TOOL LIBRARY"}</span>
+            <h2>{tr ? <>İhtiyacın olan araçlar,<br /><em>tek bir yerde.</em></> : <>The tools you need,<br /><em>all in one place.</em></>}</h2>
+          </div>
+          <p>{tr ? "Günlük işlerini kolaylaştıran tüm araçlara doğrudan buradan ulaş." : "Browse the complete collection and open the tool you need directly."}</p>
+        </div>
+        <div className="tool-directory-grid gt2-home-tools-grid">
+          {toolRegistry.map((tool) => (
+            <Link
+              key={tool.slug}
+              href={"/" + tool.routePrefix + "/" + tool.slug}
+              className={"tool-directory-card accent-" + (tool.category === "pdf" ? "red" : tool.category === "image" ? "violet" : tool.category === "text" ? "cyan" : tool.category === "calculators" ? "amber" : tool.category === "developer" ? "green" : "blue")}
+            >
+              <span className="tool-directory-card-copy">
+                <strong>{tool.title[lang]}</strong>
+                <small>{tool.description[lang]}</small>
+              </span>
+              <span className="tool-directory-card-arrow"><ArrowUpRight size={18} /></span>
+            </Link>
+          ))}
         </div>
       </section>
 
