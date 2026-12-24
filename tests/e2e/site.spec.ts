@@ -18,7 +18,9 @@ test("[core] header tools label and homepage autocomplete layout are clear in bo
     ["en", "All tools"],
   ]) {
     await page.goto("/" + locale + "/");
-    await expect(page.getByTestId("desktop-navigation").locator("summary")).toHaveText(label);
+    await expect(
+      page.getByTestId("desktop-navigation").getByRole("link", { name: label }),
+    ).toBeVisible();
   }
 
   await page.goto("/tr/");

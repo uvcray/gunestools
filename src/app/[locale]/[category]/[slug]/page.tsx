@@ -47,25 +47,6 @@ export default async function ToolPage({
   const lang = locale === "tr" ? "tr" : "en";
   const family = tool.category === "pdf" ? "pdf" : tool.category === "image" ? "visual" : "data";
   const backHref = category.id === "text" ? "/tools/text" : `/${routePrefix}`;
-  const familyLabels =
-    locale === "tr"
-      ? {
-          pdf: "PDF ÇALIŞMA ALANI",
-          image: "GÖRSEL ÇALIŞMA ALANI",
-          analysis: "ANALİZ ÇALIŞMA ALANI",
-          calculators: "HESAPLAMA ALANI",
-          text: "METİN ÇALIŞMA ALANI",
-          developer: "VERİ ÇALIŞMA ALANI",
-        }
-      : {
-          pdf: "PDF WORKSPACE",
-          image: "VISUAL WORKSPACE",
-          analysis: "ANALYSIS WORKSPACE",
-          calculators: "CALCULATOR WORKSPACE",
-          text: "TEXT WORKSPACE",
-          developer: "DATA WORKSPACE",
-        };
-  const familyLabel = familyLabels[tool.category];
 
   return (
     <>
@@ -77,17 +58,16 @@ export default async function ToolPage({
         category={tool.category === "developer" ? "DeveloperApplication" : "UtilitiesApplication"}
       />
       <section className={`tool-page section-wrap gt2-tool-page gt2-tool-${family}`}>
-        <Link href={backHref} className="back-link">
-          <ArrowLeft size={15} />
+        <Link href={backHref} className="el-back-link">
+          <ArrowLeft size={15} aria-hidden="true" />
           {t("back")}
         </Link>
-        <div className="tool-page-heading">
-          <span className="gt2-tool-family">{familyLabel}</span>
-          <span className="section-eyebrow">{t("category")}</span>
+        <div className="tool-page-heading el-tool-heading">
+          <span className="el-eyebrow">{t("category")}</span>
           <h1>{tool.title[lang]}</h1>
           <p>{tool.description[lang]}</p>
           <div className="local-badge">
-            <CheckCircle2 size={14} />
+            <CheckCircle2 size={14} aria-hidden="true" />
             {t("localBadge")}
           </div>
         </div>

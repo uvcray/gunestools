@@ -1,57 +1,69 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeToggle } from "./theme-toggle";
 import styles from "./site-header.module.css";
 
 const languages = [
-  { code: "en", name: "English" },
-  { code: "tr", name: "Türkçe" },
+  { code: "en", name: "English", short: "EN" },
+  { code: "tr", name: "Türkçe", short: "TR" },
 ] as const;
 
-function LanguageFlag({ code }: { code: string }) {
-  if (code === "tr")
-    return (
-      <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false">
-        <rect width="24" height="16" rx="2" fill="#E30A17" />
-        <circle cx="9" cy="8" r="4.2" fill="#fff" />
-        <circle cx="10.2" cy="8" r="3.35" fill="#E30A17" />
-        <path
-          d="m15.2 4.9 1 2.1 2.3.2-1.7 1.5.5 2.2-2.1-1.1-2 1.1.4-2.2-1.7-1.5 2.3-.2z"
-          fill="#fff"
-        />
-      </svg>
-    );
+export function BrandMark({ size = 28 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false">
-      <rect width="24" height="16" rx="2" fill="#012169" />
-      <path d="m0 0 24 16M24 0 0 16" stroke="#fff" strokeWidth="4" />
-      <path d="m0 0 24 16M24 0 0 16" stroke="#C8102E" strokeWidth="1.5" />
-      <path d="M12 0v16M0 8h24" stroke="#fff" strokeWidth="6" />
-      <path d="M12 0v16M0 8h24" stroke="#C8102E" strokeWidth="3" />
+    <svg
+      viewBox="0 0 32 32"
+      width={size}
+      height={size}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={styles.brandSvg}
+    >
+      <rect
+        x="0.5"
+        y="0.5"
+        width="31"
+        height="31"
+        rx="7.5"
+        fill="#1B4332"
+        stroke="rgba(226, 186, 116, 0.28)"
+      />
+      <path d="M8 20.5h16" stroke="#E2BA74" strokeWidth="2" strokeLinecap="round" />
+      <path d="M11 20.5a5 5 0 0 1 10 0" fill="#E2BA74" />
+      <path
+        d="M16 9.5v2.2M10.4 11.9l1.55 1.55M21.6 11.9l-1.55 1.55M7.8 16.5h2M22.2 16.5h2"
+        stroke="#E2BA74"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 export function SiteHeader() {
   const t = useTranslations("Navigation");
+  const th = useTranslations("Home");
   const locale = useLocale();
   const pathname = usePathname();
-  const onTools = pathname === "/tools";
-  const onAnalysis = pathname.startsWith("/analysis");
+  const onTools =
+    pathname === "/tools" ||
+    pathname.startsWith("/tools/") ||
+    pathname.startsWith("/analysis") ||
+    pathname.startsWith("/pdf") ||
+    pathname.startsWith("/images") ||
+    pathname.startsWith("/developer") ||
+    pathname.startsWith("/calculators");
 
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
-  const desktopMenuRef = useRef<HTMLDetailsElement>(null);
   const languageMenuRef = useRef<HTMLDetailsElement>(null);
 
   const closeAllMenus = () => {
     if (mobileMenuRef.current) mobileMenuRef.current.open = false;
-    if (desktopMenuRef.current) desktopMenuRef.current.open = false;
     if (languageMenuRef.current) languageMenuRef.current.open = false;
   };
 
@@ -66,7 +78,7 @@ export function SiteHeader() {
         closeAllMenus();
         return;
       }
-      for (const ref of [mobileMenuRef, desktopMenuRef, languageMenuRef]) {
+      for (const ref of [mobileMenuRef, languageMenuRef]) {
         if (ref.current?.open && !ref.current.contains(event.target)) {
           ref.current.open = false;
         }
@@ -118,59 +130,17 @@ export function SiteHeader() {
     closeAllMenus();
   };
 
+  const currentLangShort = locale === "tr" ? "TR" : "EN";
+
   return (
     <header ref={headerRef} className={`${styles.header} site-header`}>
       <div className={styles.headerInner}>
         <Link href="/" className={`${styles.brand} brand gunestools-brand`} aria-label={t("home")}>
-          <Image
-            src="/gunestools-logo.svg"
-            alt=""
-            aria-hidden="true"
-            width={64}
-            height={40}
-            priority
-            className={`${styles.brandLogo} brand-logo-image`}
-          />
+          <BrandMark size={28} />
+          <span className={styles.wordmark}>
+            gunes<span className={styles.wordmarkAccent}>tools</span>
+          </span>
         </Link>
-
-        <details
-          ref={mobileMenuRef}
-          data-testid="mobile-navigation"
-          className={styles.mobileMenu}
-          onKeyDown={handleMenuKeyDown}
-        >
-          <summary className={styles.mobileMenuTrigger} aria-label={t("mobileMenu")}>
-            <Menu size={20} className={styles.iconOpen} aria-hidden="true" />
-            <X size={20} className={styles.iconClose} aria-hidden="true" />
-          </summary>
-          <nav className={styles.mobileMenuPanel} aria-label={t("mainNav")}>
-            <details className={styles.mobileToolsGroup} open>
-              <summary
-                className={`${styles.mobileNavigationLink}${onTools || onAnalysis ? ` ${styles.mobileNavigationLinkActive}` : ""}`}
-              >
-                {t("toolsGroup")}
-              </summary>
-              <div className={styles.mobileSubmenu}>
-                <Link
-                  href="/tools"
-                  className={styles.mobileSubmenuLink}
-                  aria-current={onTools ? "page" : undefined}
-                  onClick={handleMenuLinkClick}
-                >
-                  {t("toolDirectory")}
-                </Link>
-                <Link
-                  href="/analysis"
-                  className={styles.mobileSubmenuLink}
-                  aria-current={onAnalysis ? "page" : undefined}
-                  onClick={handleMenuLinkClick}
-                >
-                  {t("analysis")}
-                </Link>
-              </div>
-            </details>
-          </nav>
-        </details>
 
         <div className={styles.actions}>
           <nav
@@ -178,36 +148,13 @@ export function SiteHeader() {
             className={styles.navigation}
             aria-label={t("mainNav")}
           >
-            <details
-              ref={desktopMenuRef}
-              className={styles.toolsDropdown}
-              onKeyDown={handleMenuKeyDown}
+            <Link
+              href="/tools"
+              aria-current={pathname === "/tools" ? "page" : undefined}
+              className={`${styles.navigationLink} nav-link-discover${onTools ? ` ${styles.navigationLinkActive}` : ""}`}
             >
-              <summary
-                className={`${styles.navigationLink} nav-link-discover${onTools || onAnalysis ? ` ${styles.navigationLinkActive}` : ""}`}
-              >
-                {t("allTools")}
-                <ChevronDown size={14} className={styles.chevron} aria-hidden="true" />
-              </summary>
-              <div className={styles.toolsDropdownPanel}>
-                <Link
-                  href="/tools"
-                  className={styles.toolsDropdownLink}
-                  aria-current={onTools ? "page" : undefined}
-                  onClick={handleMenuLinkClick}
-                >
-                  {t("toolDirectory")}
-                </Link>
-                <Link
-                  href="/analysis"
-                  className={styles.toolsDropdownLink}
-                  aria-current={onAnalysis ? "page" : undefined}
-                  onClick={handleMenuLinkClick}
-                >
-                  {t("analysis")}
-                </Link>
-              </div>
-            </details>
+              {t("allTools")}
+            </Link>
           </nav>
 
           <details
@@ -216,12 +163,10 @@ export function SiteHeader() {
             onKeyDown={handleMenuKeyDown}
           >
             <summary
-              className={`${styles.actionControl} language-switch language-switch-button`}
+              className={`${styles.actionControl} ${styles.languageTrigger} language-switch language-switch-button`}
               aria-label={t("chooseLanguage")}
             >
-              <span className={styles.languageFlag}>
-                <LanguageFlag code={locale} />
-              </span>
+              <span>{currentLangShort}</span>
             </summary>
             <nav className="language-menu-popover" aria-label={t("languageSelection")}>
               {languages.map((lang) => (
@@ -233,9 +178,7 @@ export function SiteHeader() {
                   className={lang.code === locale ? "active" : ""}
                   onClick={handleMenuLinkClick}
                 >
-                  <span className="language-option-flag">
-                    <LanguageFlag code={lang.code} />
-                  </span>
+                  <span className={styles.langCodeBadge}>{lang.short}</span>
                   <span>{lang.name}</span>
                   {lang.code === locale ? <span className="language-current-mark">✓</span> : null}
                 </Link>
@@ -244,6 +187,44 @@ export function SiteHeader() {
           </details>
 
           <ThemeToggle />
+
+          <details
+            ref={mobileMenuRef}
+            data-testid="mobile-navigation"
+            className={styles.mobileMenu}
+            onKeyDown={handleMenuKeyDown}
+          >
+            <summary className={styles.mobileMenuTrigger} aria-label={t("mobileMenu")}>
+              <Menu size={19} className={styles.iconOpen} aria-hidden="true" />
+              <X size={19} className={styles.iconClose} aria-hidden="true" />
+            </summary>
+            <nav className={styles.mobileMenuPanel} aria-label={t("mainNav")}>
+              <Link
+                href="/tools"
+                className={`${styles.mobileNavigationLink}${onTools ? ` ${styles.mobileNavigationLinkActive}` : ""}`}
+                aria-current={pathname === "/tools" ? "page" : undefined}
+                onClick={handleMenuLinkClick}
+              >
+                <span>{t("allTools")}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+              <div className={styles.mobileDivider} aria-hidden="true" />
+              <Link
+                href="/about"
+                className={styles.mobileSecondaryLink}
+                onClick={handleMenuLinkClick}
+              >
+                {th("footerAbout")}
+              </Link>
+              <Link
+                href="/privacy"
+                className={styles.mobileSecondaryLink}
+                onClick={handleMenuLinkClick}
+              >
+                {th("footerPrivacy")}
+              </Link>
+            </nav>
+          </details>
         </div>
       </div>
     </header>

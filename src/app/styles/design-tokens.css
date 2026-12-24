@@ -1,57 +1,116 @@
-/* Canonical design tokens. Shared across globals, primitives, and CSS Modules. */
+/* Canonical Editorial Ledger design tokens. Shared across globals, primitives, and CSS Modules. */
 :root {
-  --bg: #f5f4f1;
+  --bg: #f6f5f0;
   --surface: #ffffff;
-  --soft: #eeece7;
-  --text: #191b20;
-  --muted: #656a73;
-  --line: #d5d1c8;
-  --blue: #805b27;
-  --blue-soft: #f3ecdf;
-  --header: rgba(245, 244, 241, 0.88);
-  --gunestools-accent: #c9a66b;
-  --gunestools-accent-strong: #d8b982;
+  --soft: #eceae3;
+  --text: #141614;
+  --muted: #525852;
+  --line: #d5d1c7;
+
+  /* Editorial Ledger accents: Deep Forest (primary action) + Brass (secondary editorial accent) */
+  --accent-forest: #1b4332;
+  --accent-forest-strong: #153528;
+  --accent-forest-ink: #ffffff;
+  --accent-forest-soft: #e6efe9;
+
+  --blue: #8a5a19;
+  --blue-soft: #f3ece0;
+  --header: rgba(246, 245, 240, 0.92);
+  --gunestools-accent: #1b4332;
+  --gunestools-accent-strong: #153528;
+  --gunestools-brass: #8a5a19;
+  --gunestools-brass-soft: #f3ece0;
+
   --bg-base: var(--bg);
   --bg-surface: var(--surface);
   --bg-elevated: var(--soft);
   --text-primary: var(--text);
   --text-secondary: var(--muted);
   --border-subtle: var(--line);
-  --accent-primary: var(--blue);
-  --status-success: #1f7a57;
-  --status-success-soft: rgba(31, 122, 87, 0.11);
-  --status-danger: #b42336;
-  --status-danger-soft: rgba(180, 35, 54, 0.1);
-  --status-warning: #9a5b13;
-  --status-warning-soft: rgba(154, 91, 19, 0.11);
-  --radius-control: 10px;
-  --radius-card: 14px;
-  --radius-panel: 16px;
-  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.14);
+  --accent-primary: var(--accent-forest);
+
+  /* Category accents (all verified >= 5.9:1 on #FFFFFF) */
+  --cat-pdf: #a62639;
+  --cat-pdf-soft: #f9ecee;
+  --cat-image: #5b3fa6;
+  --cat-image-soft: #f0ecf8;
+  --cat-text: #176b6e;
+  --cat-text-soft: #e8f3f3;
+  --cat-calculators: #8a5a19;
+  --cat-calculators-soft: #f4eee3;
+  --cat-developer: #1f6e43;
+  --cat-developer-soft: #e8f3ec;
+  --cat-analysis: #1d4e89;
+  --cat-analysis-soft: #e8eff7;
+
+  /* Semantic statuses */
+  --status-success: #1b6e4a;
+  --status-success-soft: rgba(27, 110, 74, 0.1);
+  --status-danger: #a62639;
+  --status-danger-soft: rgba(166, 38, 57, 0.09);
+  --status-warning: #8a5a19;
+  --status-warning-soft: rgba(138, 90, 25, 0.11);
+
+  /* Shape & elevation */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+  --shadow-popover: 0 12px 32px rgba(20, 22, 20, 0.1);
+
+  /* Z-index layers */
   --z-sticky: 40;
   --z-dropdown: 70;
   --z-overlay: 90;
   --z-modal: 110;
+
+  --container-max: 1200px;
   color-scheme: light;
 }
+
 .dark {
-  --bg: #0b0d12;
-  --surface: #12161e;
-  --soft: #1a202b;
-  --text: #e9ecf1;
-  --muted: #aeb6c3;
-  --line: #343c49;
-  --blue: #dfc18d;
-  --blue-soft: #30291f;
-  --header: rgba(11, 13, 18, 0.88);
-  --gunestools-accent: #c9a66b;
-  --gunestools-accent-strong: #dfc18d;
-  --status-success: #43c995;
-  --status-success-soft: rgba(67, 201, 149, 0.13);
-  --status-danger: #ff7a8a;
-  --status-danger-soft: rgba(255, 122, 138, 0.12);
-  --status-warning: #f0b25c;
-  --status-warning-soft: rgba(240, 178, 92, 0.13);
-  --shadow-popover: 0 18px 44px rgba(0, 0, 0, 0.42);
+  --bg: #111412;
+  --surface: #181c19;
+  --soft: #202622;
+  --text: #f2f1ec;
+  --muted: #a7b0a8;
+  --line: #2f3731;
+
+  /* Editorial Ledger dark accents */
+  --accent-forest: #6bcb9a;
+  --accent-forest-strong: #87d7ae;
+  --accent-forest-ink: #111412;
+  --accent-forest-soft: rgba(107, 203, 154, 0.13);
+
+  --blue: #e2ba74;
+  --blue-soft: rgba(226, 186, 116, 0.14);
+  --header: rgba(17, 20, 18, 0.92);
+  --gunestools-accent: #6bcb9a;
+  --gunestools-accent-strong: #87d7ae;
+  --gunestools-brass: #e2ba74;
+  --gunestools-brass-soft: rgba(226, 186, 116, 0.14);
+
+  /* Category accents (all verified >= 7.3:1 on #181C19) */
+  --cat-pdf: #f28b99;
+  --cat-pdf-soft: rgba(242, 139, 153, 0.13);
+  --cat-image: #bfa8f5;
+  --cat-image-soft: rgba(191, 168, 245, 0.13);
+  --cat-text: #6fd4d6;
+  --cat-text-soft: rgba(111, 212, 214, 0.13);
+  --cat-calculators: #e5b96f;
+  --cat-calculators-soft: rgba(229, 185, 111, 0.14);
+  --cat-developer: #6fd09a;
+  --cat-developer-soft: rgba(111, 208, 154, 0.13);
+  --cat-analysis: #7bb5f5;
+  --cat-analysis-soft: rgba(123, 181, 245, 0.14);
+
+  /* Semantic statuses */
+  --status-success: #6bcb9a;
+  --status-success-soft: rgba(107, 203, 154, 0.13);
+  --status-danger: #f28b99;
+  --status-danger-soft: rgba(242, 139, 153, 0.12);
+  --status-warning: #e5b96f;
+  --status-warning-soft: rgba(229, 185, 111, 0.13);
+
+  --shadow-popover: 0 16px 36px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }

@@ -1,30 +1,22 @@
 import { expect, test } from "@playwright/test";
 
-test("[core] [navigation] desktop tools menu contains the directory and analysis", async ({
-  page,
-}) => {
+test("[core] [navigation] desktop header has a direct All Tools link", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/tr");
 
   const navigation = page.getByTestId("desktop-navigation");
   await expect(navigation).toBeVisible();
-  const toolsMenu = navigation.locator("details");
-  await expect(toolsMenu.locator("summary")).toHaveText("Tüm Araçlar");
-  await expect(toolsMenu.locator("summary")).toHaveClass(/nav-link-discover/);
-  await toolsMenu.locator("summary").click();
-  await expect(toolsMenu.getByRole("link", { name: "Araç Dizini" })).toBeVisible();
-  await expect(toolsMenu.getByRole("link", { name: "Analiz" })).toBeVisible();
+  const toolsLink = navigation.getByRole("link", { name: "Tüm Araçlar" });
+  await expect(toolsLink).toBeVisible();
+  await expect(toolsLink).toHaveAttribute("href", "/tr/tools");
+  await expect(toolsLink).toHaveClass(/nav-link-discover/);
   await expect(navigation.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Ana sayfa", exact: true })).toBeVisible();
   await expect(page.getByTestId("mobile-navigation")).toBeHidden();
 
-  await page.keyboard.press("ArrowDown");
-  await expect(toolsMenu.getByRole("link", { name: "Araç Dizini" })).toBeFocused();
-  await page.keyboard.press("ArrowDown");
-  await expect(toolsMenu.getByRole("link", { name: "Analiz" })).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(toolsMenu).not.toHaveAttribute("open", "");
-  await expect(toolsMenu.locator("summary")).toBeFocused();
+  await toolsLink.click();
+  await expect(page).toHaveURL((url) => url.pathname === "/tr/tools");
+  await expect(page.getByRole("heading", { name: "Analiz", exact: true })).toBeVisible();
 });
 
 test("[navigation] mobile menu opens, navigates and closes", async ({ page }) => {
@@ -40,13 +32,10 @@ test("[navigation] mobile menu opens, navigates and closes", async ({ page }) =>
   await expect(panel).toBeVisible();
   await expect(mobileMenu.locator(":scope > summary svg").nth(0)).toBeHidden();
   await expect(mobileMenu.locator(":scope > summary svg").nth(1)).toBeVisible();
-  await expect(panel.locator("details > summary")).toHaveText("Araçlar");
-  await expect(panel.getByRole("link", { name: "Araç Dizini" })).toBeVisible();
-  await expect(panel.getByRole("link", { name: "Analiz" })).toBeVisible();
-  await expect(panel.getByRole("link", { name: "Ana sayfa" })).toHaveCount(0);
+  await expect(panel.getByRole("link", { name: "Tüm Araçlar" })).toBeVisible();
 
-  await mobileMenu.getByRole("link", { name: "Analiz" }).click();
-  await expect(page).toHaveURL((url) => url.pathname === "/tr/analysis");
+  await mobileMenu.getByRole("link", { name: "Tüm Araçlar" }).click();
+  await expect(page).toHaveURL((url) => url.pathname === "/tr/tools");
   await expect(mobileMenu).not.toHaveAttribute("open", "");
 });
 

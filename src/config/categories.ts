@@ -1,9 +1,10 @@
 import {
-  FileText,
+  FileStack,
   Image as ImageIcon,
+  Type,
   Calculator,
-  Code2,
-  BarChart3,
+  Braces,
+  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import { getToolsByCategory, toolCategories, type ToolCategoryId } from "@/tools/registry";
@@ -16,12 +17,12 @@ export type Category = {
 };
 
 const icons: Record<ToolCategoryId, LucideIcon> = {
-  pdf: FileText,
+  pdf: FileStack,
   image: ImageIcon,
-  text: FileText,
+  text: Type,
   calculators: Calculator,
-  developer: Code2,
-  analysis: BarChart3,
+  developer: Braces,
+  analysis: TrendingUp,
 };
 
 const accents: Record<ToolCategoryId, string> = {

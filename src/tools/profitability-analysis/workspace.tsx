@@ -115,10 +115,28 @@ export function ProfitabilityAnalysisWorkspace({ locale }: { locale: "en" | "tr"
   const field = (label: string, value: string, set: (value: string) => void, suffix = "") => (
     <label className="calc-field">
       <span>{label}</span>
-      <input type="number" min="0" value={value} onChange={(event) => set(event.target.value)} />
-      {suffix ? <small>{suffix}</small> : null}
+      {suffix ? (
+        <span className="el-input-group">
+          <input
+            type="number"
+            min="0"
+            value={value}
+            onChange={(event) => set(event.target.value)}
+          />
+          <span className="el-input-suffix" aria-hidden="true">
+            {suffix}
+          </span>
+        </span>
+      ) : (
+        <input type="number" min="0" value={value} onChange={(event) => set(event.target.value)} />
+      )}
     </label>
   );
+
+  const breakEvenLabel = `${new Intl.NumberFormat(tr ? "tr-TR" : "en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(1)}x`;
 
   const adSpendValue = Number(adSpend);
   const profitAfterAds = result ? result.contributionBeforeAds - adSpendValue : 0;
@@ -178,7 +196,7 @@ export function ProfitabilityAnalysisWorkspace({ locale }: { locale: "en" | "tr"
                 value={result.poas === null ? t("noPoas") : `${currency(result.poas)}x`}
                 tone={result.poas === null ? "warning" : result.poas >= 1 ? "positive" : "negative"}
               />
-              <KpiCard label={t("breakEven")} value="1.00x" />
+              <KpiCard label={t("breakEven")} value={breakEvenLabel} />
               <KpiCard label={t("netOrders")} value={currency(result.netOrders)} />
               <KpiCard label={t("netCvr")} value={percent(result.netCvr)} />
             </KpiGrid>

@@ -1,22 +1,22 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { BrandMark } from "./site-header";
+
 export function SiteFooter() {
   const t = useTranslations("Home");
   return (
-    <footer className="site-footer">
+    <footer className="site-footer el-footer">
       <div className="footer-inner">
-        <div className="brand footer-brand gunestools-brand">
-          <Image
-            src="/gunestools-logo.svg"
-            alt="gunestools"
-            width={56}
-            height={35}
-            className="brand-logo-image"
-          />
+        <div className="el-footer-brand">
+          <Link href="/" className="el-footer-logo">
+            <BrandMark size={24} />
+            <span className="el-footer-wordmark">
+              gunes<span>tools</span>
+            </span>
+          </Link>
+          <p>{t("footer")}</p>
         </div>
-        <p>{t("footer")}</p>
-        <nav className="footer-legal">
+        <nav className="footer-legal" aria-label="Footer">
           <Link href="/about">{t("footerAbout")}</Link>
           <Link href="/privacy">{t("footerPrivacy")}</Link>
           <Link href="/terms">{t("footerTerms")}</Link>
