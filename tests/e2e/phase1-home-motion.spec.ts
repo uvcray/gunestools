@@ -24,7 +24,6 @@ test("[core] Homepage motion respects reduced-motion preferences", async ({ page
   await expect(page.locator(".gt2-workspace-card").first()).toHaveCSS("opacity", "1");
 });
 
-
 test("[core] Homepage remains usable at narrow mobile widths", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/tr/");

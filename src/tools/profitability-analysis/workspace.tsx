@@ -19,7 +19,6 @@ export function ProfitabilityAnalysisWorkspace({ locale }: { locale: "en" | "tr"
   const [previousCvr, setPreviousCvr] = useState("2");
   const [oldContribution, setOldContribution] = useState("100");
   const [newContribution, setNewContribution] = useState("80");
-  const [error, setError] = useState("");
 
   const result = useMemo(() => {
     try {
@@ -104,10 +103,11 @@ export function ProfitabilityAnalysisWorkspace({ locale }: { locale: "en" | "tr"
         oldUnit: "Eski birim katkı",
         newUnit: "Yeni birim katkı",
         required: "Gereken CVR",
-        unreachable: "Yeni birim katkı sıfır veya negatif. Başabaş CVR mümkün değil.",
+        unreachable:
+          "Yeni birim katkı sıfır/negatif veya gereken CVR %100'ü aşıyor. Başabaş CVR mümkün değil.",
         invalid: "Girdileri kontrol et. Sayılar geçerli ve sipariş sayıları tutarlı olmalı.",
         local: "Hesaplamalar tarayıcında yapılır. Girdiler sunucuya gönderilmez.",
-        note: "Varsayım: liste fiyatı toplamı KDV dahil ve indirim öncesidir. Komisyon ve ödeme maliyeti, indirim sonrası tahsilat üzerinden hesaplanır. Ürün maliyeti toplamı, kampanyadaki siparişlerin toplam maliyetidir.",
+        note: "Varsayım: liste fiyatı toplamı KDV dahil ve indirim öncesidir. Komisyon ve ödeme maliyeti, indirim sonrası tahsilat üzerinden hesaplanır. İptal ve iade sayıları yalnızca net sipariş ve net CVR metriklerini etkiler; ciro ve ürün maliyetinden otomatik düşülmez.",
         overlapHint:
           "Hem iptal hem iade olarak sayılan siparişleri burada belirt. Bu sayı net sipariş hesabında bir kez geri eklenir.",
       }
@@ -137,10 +137,11 @@ export function ProfitabilityAnalysisWorkspace({ locale }: { locale: "en" | "tr"
         oldUnit: "Previous unit contribution",
         newUnit: "New unit contribution",
         required: "Required CVR",
-        unreachable: "New unit contribution is zero or negative. Break-even CVR is unreachable.",
+        unreachable:
+          "New unit contribution is zero/negative or required CVR exceeds 100%. Break-even CVR is unreachable.",
         invalid: "Check your inputs. Values must be valid and order counts consistent.",
         local: "Calculations run in your browser. Inputs are not sent to a server.",
-        note: "Assumption: list-price revenue includes VAT and is before discounts. Commission and payment costs are calculated on collected revenue after discounts. Total product cost covers all campaign orders.",
+        note: "Assumption: list-price revenue includes VAT and is before discounts. Commission and payment costs are calculated on collected revenue after discounts. Canceled and returned orders adjust net orders and net CVR only; they are not automatically deducted from revenue or product cost.",
         overlapHint:
           "Enter orders counted as both canceled and returned. They are added back once in the net-order calculation.",
       };

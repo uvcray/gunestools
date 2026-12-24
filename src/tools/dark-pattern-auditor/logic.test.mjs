@@ -36,3 +36,19 @@ test("includes manual checklist findings", () => {
 test("returns no findings for neutral content", () => {
   assert.deepEqual(analyzeDarkPatterns({ text: "Sepet özeti ve toplam tutar" }), []);
 });
+
+test("matches Turkish uppercase phrases with Unicode boundaries and localizes recommendations", () => {
+  const findings = analyzeDarkPatterns({
+    text: "İŞLEM ÜCRETİ uygulanır. HEMEN SATIN AL! Son 2 ürün! Son şans!",
+    locale: "tr",
+  });
+  assert.ok(findings.some((finding) => finding.kind === "extra-fee"));
+  assert.ok(findings.some((finding) => finding.kind === "persuasive"));
+  assert.ok(findings.some((finding) => finding.kind === "urgency"));
+  assert.ok(
+    findings.every(
+      (finding) =>
+        /[çğıöşü]/i.test(finding.recommendation) || finding.recommendation.includes("onay"),
+    ),
+  );
+});

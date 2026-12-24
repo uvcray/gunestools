@@ -44,15 +44,14 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         sessions: "Oturum",
         orders: "Sipariş",
         add: "Segment ekle",
+        remove: "Kaldır",
         run: "CVR değişimini ayrıştır",
         total: "Toplam CVR",
         mix: "Karma etkisi",
         performance: "Performans etkisi",
         detail: "Segment katkıları",
-        error:
-          "Benzersiz segment adı, sıfırdan büyük oturum ve oturumu aşmayan sipariş gir.",
-        local:
-          "Hesaplamalar tarayıcında yapılır. Veriler sunucuya gönderilmez.",
+        error: "Benzersiz segment adı, sıfırdan büyük oturum ve oturumu aşmayan sipariş gir.",
+        local: "Hesaplamalar tarayıcında yapılır. Veriler sunucuya gönderilmez.",
         note: "Karma ve performans etkilerinin toplamı, toplam CVR değişimine eşittir.",
       }
     : {
@@ -66,6 +65,7 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         sessions: "Sessions",
         orders: "Orders",
         add: "Add segment",
+        remove: "Remove",
         run: "Decompose CVR change",
         total: "Overall CVR",
         mix: "Mix effect",
@@ -73,8 +73,7 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         detail: "Segment contributions",
         error:
           "Enter unique segment names, sessions above zero, and orders no greater than sessions.",
-        local:
-          "Calculations run in your browser. Data is not sent to a server.",
+        local: "Calculations run in your browser. Data is not sent to a server.",
         note: "The mix and performance effects sum to the total CVR change.",
       };
   const result = useMemo(() => {
@@ -90,18 +89,11 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       style: "percent",
       maximumFractionDigits: 2,
     }).format(v);
-  const update = (
-    p: "before" | "after",
-    i: number,
-    key: keyof CvrSegmentInput,
-    value: string,
-  ) => {
+  const update = (p: "before" | "after", i: number, key: keyof CvrSegmentInput, value: string) => {
     const setter = p === "before" ? setBefore : setAfter;
     setter((rows) =>
       rows.map((row, index) =>
-        index === i
-          ? { ...row, [key]: key === "segment" ? value : Number(value) }
-          : row,
+        index === i ? { ...row, [key]: key === "segment" ? value : Number(value) } : row,
       ),
     );
     setReady(false);
@@ -113,6 +105,12 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
     ]);
     setReady(false);
   };
+  const remove = (p: "before" | "after", i: number) => {
+    (p === "before" ? setBefore : setAfter)((rows) =>
+      rows.length > 1 ? rows.filter((_, index) => index !== i) : rows,
+    );
+    setReady(false);
+  };
   const editor = (p: "before" | "after", rows: CvrSegmentInput[]) => (
     <section className="workspace-card">
       <h3>{p === "before" ? t.before : t.after}</h3>
@@ -120,10 +118,7 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         <div className="field-grid" key={i}>
           <label className="calc-field">
             <span>{t.segment}</span>
-            <input
-              value={row.segment}
-              onChange={(e) => update(p, i, "segment", e.target.value)}
-            />
+            <input value={row.segment} onChange={(e) => update(p, i, "segment", e.target.value)} />
           </label>
           <label className="calc-field">
             <span>{t.sessions}</span>
@@ -143,6 +138,16 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
               onChange={(e) => update(p, i, "orders", e.target.value)}
             />
           </label>
+          {rows.length > 1 ? (
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => remove(p, i)}
+              aria-label={`${t.remove}: ${row.segment || i + 1}`}
+            >
+              {t.remove}
+            </button>
+          ) : null}
         </div>
       ))}
       <button type="button" className="secondary-button" onClick={() => add(p)}>
@@ -160,11 +165,14 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       setReady(false);
     }
   };
-  const importRows = (
-    headers: string[],
-    rows: string[][],
-    fileName: string,
-  ) => {
+  const parseWholeCell = (raw: string | undefined) => {
+    const trimmed = (raw ?? "").trim();
+    if (!trimmed) throw new Error("empty-number");
+    const parsed = Number(trimmed);
+    if (!Number.isFinite(parsed)) throw new Error("invalid-number");
+    return parsed;
+  };
+  const importRows = (headers: string[], rows: string[][], fileName: string) => {
     const normalize = (value: string) =>
       value
         .trim()
@@ -175,17 +183,9 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
       normalizedHeaders.findIndex((header) => names.includes(header));
     const indexes = {
       segment: column("segment", "channel", "device", "destination"),
-      beforeSessions: column(
-        "previous_sessions",
-        "sessions_before",
-        "before_sessions",
-      ),
+      beforeSessions: column("previous_sessions", "sessions_before", "before_sessions"),
       beforeOrders: column("previous_orders", "orders_before", "before_orders"),
-      afterSessions: column(
-        "current_sessions",
-        "sessions_after",
-        "after_sessions",
-      ),
+      afterSessions: column("current_sessions", "sessions_after", "after_sessions"),
       afterOrders: column("current_orders", "orders_after", "after_orders"),
     };
     if (Object.values(indexes).some((index) => index < 0)) {
@@ -197,19 +197,11 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
         .filter((row) => row.some((value) => value.trim()))
         .map((row) => {
           const segment = row[indexes.segment]?.trim() ?? "";
-          const previousSessions = Number(row[indexes.beforeSessions]);
-          const previousOrders = Number(row[indexes.beforeOrders]);
-          const currentSessions = Number(row[indexes.afterSessions]);
-          const currentOrders = Number(row[indexes.afterOrders]);
-          if (
-            !segment ||
-            !Number.isFinite(previousSessions) ||
-            !Number.isFinite(previousOrders) ||
-            !Number.isFinite(currentSessions) ||
-            !Number.isFinite(currentOrders)
-          ) {
-            throw new Error("invalid-row");
-          }
+          if (!segment) throw new Error("invalid-row");
+          const previousSessions = parseWholeCell(row[indexes.beforeSessions]);
+          const previousOrders = parseWholeCell(row[indexes.beforeOrders]);
+          const currentSessions = parseWholeCell(row[indexes.afterSessions]);
+          const currentOrders = parseWholeCell(row[indexes.afterOrders]);
           return {
             before: {
               segment,
@@ -240,13 +232,7 @@ export function CvrDropAnalysisWorkspace({ locale }: { locale: "en" | "tr" }) {
     <div className="gen-workspace">
       <label className="calc-field">
         <span>{t.dimension}</span>
-        <select
-          value={dimension}
-          onChange={(e) => {
-            setDimension(e.target.value);
-            setReady(false);
-          }}
-        >
+        <select value={dimension} onChange={(e) => setDimension(e.target.value)}>
           <option value="channel">{t.channel}</option>
           <option value="device">{t.device}</option>
           <option value="destination">{t.destination}</option>

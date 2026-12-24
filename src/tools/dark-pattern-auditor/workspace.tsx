@@ -101,7 +101,9 @@ export function DarkPatternAuditorWorkspace({ locale }: { locale: "en" | "tr" })
           : "";
         return label || linked || "Checked checkbox";
       });
-      setFindings(analyzeDarkPatterns({ text, preselectedCheckboxes, manualChecks: checks }));
+      setFindings(
+        analyzeDarkPatterns({ text, preselectedCheckboxes, manualChecks: checks, locale }),
+      );
       setError("");
     } catch {
       setFindings(null);
@@ -136,10 +138,14 @@ export function DarkPatternAuditorWorkspace({ locale }: { locale: "en" | "tr" })
             </label>
           ))}
         </div>
-        <button type="button" className="workspace-button" onClick={run}>
+        <button type="button" className="primary-button" onClick={run}>
           {t.analyze}
         </button>
-        {error ? <p role="alert">{error}</p> : null}
+        {error ? (
+          <p className="gen-error" role="alert">
+            {error}
+          </p>
+        ) : null}
       </section>
       {findings ? (
         <section className="workspace-card">

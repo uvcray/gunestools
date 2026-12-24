@@ -24,6 +24,7 @@ import { pdfTools } from "@/config/pdf-tools";
 import { imageTools } from "@/config/image-tools";
 import { developerTools } from "@/config/developer-tools";
 import { calculatorTools } from "@/config/calculator-tools";
+import { totalToolCount } from "@/config/categories";
 
 export async function generateMetadata({
   params,
@@ -234,7 +235,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="gt2-section-intro" data-reveal>
           <div>
             <span className="gt2-overline">
-              {tr ? "ÜÇ ODAK. TEK DENEYİM." : "THREE FOCUSES. ONE EXPERIENCE."}
+              {tr ? "DÖRT ODAK. TEK DENEYİM." : "FOUR FOCUSES. ONE EXPERIENCE."}
             </span>
             <h2>
               {tr ? (
@@ -465,11 +466,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <i />
               </div>
               <div className="gt2-analysis-preview-metrics">
-                <span><b>3.8%</b><small>CVR</small></span>
-                <span><b>24.6%</b><small>{tr ? "MARJ" : "MARGIN"}</small></span>
+                <span>
+                  <b>3.8%</b>
+                  <small>CVR</small>
+                </span>
+                <span>
+                  <b>24.6%</b>
+                  <small>{tr ? "MARJ" : "MARGIN"}</small>
+                </span>
               </div>
               <div className="gt2-analysis-chart">
-                <i /><i /><i /><i /><i /><i /><i /><i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
               </div>
               <div className="gt2-analysis-preview-foot">
                 <span>{tr ? "HAFTALIK TREND" : "WEEKLY TREND"}</span>
@@ -518,8 +532,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </h2>
             <p>
               {tr
-                ? "PDF ve belgelerden görsellere, metinden geliştirici araçlarına ve e-ticaret analizlerine kadar günlük işlerini kolaylaştıran 39 araç."
-                : "39 practical tools for documents, images, text, calculations, developer workflows and e-commerce analysis."}
+                ? `PDF ve belgelerden görsellere, metinden geliştirici araçlarına ve e-ticaret analizlerine kadar günlük işlerini kolaylaştıran ${totalToolCount} araç.`
+                : `${totalToolCount} practical tools for documents, images, text, calculations, developer workflows and e-commerce analysis.`}
             </p>
             <Link href="/tools" className="gt2-primary-link">
               {tr ? "Tüm araçları keşfet" : "Explore all tools"} <ArrowUpRight size={16} />

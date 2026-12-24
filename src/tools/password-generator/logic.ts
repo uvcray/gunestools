@@ -1,4 +1,3 @@
-const symbols = "!@#$%^&*()-_=+[]{};:,.?";
 const ambiguous = new Set("0O1lI");
 
 function randomInt(max: number) {

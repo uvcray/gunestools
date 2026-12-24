@@ -75,3 +75,18 @@ test("rejects empty periods, duplicate names, impossible order counts, and fract
     ),
   );
 });
+
+test("reconciles segment names case-insensitively across periods", () => {
+  const r = decomposeCvrChange(
+    [
+      { segment: "Organic", sessions: 1000, orders: 100 },
+      { segment: "Paid", sessions: 500, orders: 25 },
+    ],
+    [
+      { segment: "organic", sessions: 600, orders: 66 },
+      { segment: "Paid", sessions: 900, orders: 36 },
+    ],
+  );
+  assert.equal(r.rows.length, 2);
+  close(r.mixEffect + r.performanceEffect, r.change);
+});

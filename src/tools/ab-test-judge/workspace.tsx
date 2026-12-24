@@ -199,7 +199,13 @@ export function AbTestJudgeWorkspace({ locale }: { locale: "en" | "tr" }) {
             </div>
             <div>
               <span>{t.relative}</span>
-              <strong>{result.relativeLift === null ? "N/A" : pct(result.relativeLift)}</strong>
+              <strong>
+                {result.relativeLift === null
+                  ? tr
+                    ? "Hesaplanamadı"
+                    : "N/A"
+                  : pct(result.relativeLift)}
+              </strong>
             </div>
             <div>
               <span>{t.p}</span>
@@ -208,14 +214,17 @@ export function AbTestJudgeWorkspace({ locale }: { locale: "en" | "tr" }) {
             <div>
               <span>{t.ci}</span>
               <strong>
-                {pct(result.confidenceInterval[0])} to {pct(result.confidenceInterval[1])}
+                {pct(result.confidenceInterval[0])} {tr ? "ile" : "to"}{" "}
+                {pct(result.confidenceInterval[1])}
               </strong>
             </div>
           </div>
           <h3>{t.needed}</h3>
           <p>
             {result.requiredControl === null
-              ? "N/A"
+              ? tr
+                ? "Hesaplanamadı"
+                : "N/A"
               : `${num(result.requiredControl)} / ${num(result.requiredTreatment!)}`}
           </p>
           <p className={result.earlyLook ? "gen-error" : "tool-hint"}>

@@ -44,3 +44,25 @@ test("flags results with no clicks", () => {
   ]);
   assert.equal(finding.classification, "no-click");
 });
+
+test("flags exact catalog matches with zero results as index gaps", () => {
+  const [finding] = analyzeSearchGaps(
+    [{ term: "kirmizi elbise", searches: 10, results: 0, clicks: 0 }],
+    ["Kırmızı elbise"],
+  );
+  assert.equal(finding.classification, "index-gap");
+  assert.equal(finding.suggestedMatch, "Kırmızı elbise");
+});
+
+test("does not flag healthy clicked queries as typos and covers mid-similarity zero-result terms", () => {
+  const [healthy, mid] = analyzeSearchGaps(
+    [
+      { term: "masa lamba", searches: 10, results: 5, clicks: 4 },
+      { term: "kirmiz xyz", searches: 10, results: 0, clicks: 0 },
+    ],
+    ["Masa lambası", "Kırmızı elbise"],
+  );
+  assert.equal(healthy.classification, null);
+  assert.equal(healthy.suggestedMatch, null);
+  assert.equal(mid.classification, "not-in-catalog");
+});
