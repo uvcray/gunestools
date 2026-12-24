@@ -524,3 +524,25 @@
     right: auto;
   }
 }
+
+
+/* Desktop header: keep language and theme controls pinned to the right edge. */
+@media (min-width: 721px) {
+  .header.site-header .headerInner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+  }
+
+  .header.site-header .brand {
+    grid-column: 1 !important;
+    justify-self: start !important;
+  }
+
+  .header.site-header .actions {
+    grid-column: 2 !important;
+    justify-self: end !important;
+    margin-left: auto !important;
+    transform: none !important;
+  }
+}
