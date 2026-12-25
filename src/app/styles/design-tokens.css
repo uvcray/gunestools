@@ -15,7 +15,16 @@
 
   --blue: #8c6223;
   --blue-soft: #f4efe6;
-  --header: rgba(247, 246, 242, 0.92);
+  --header: #16233b;
+  --header-ink: #f4f2ec;
+  --header-muted: #c7cedb;
+  --header-line: rgba(217, 185, 126, 0.22);
+  --header-control-bg: rgba(255, 255, 255, 0.06);
+  --header-control-border: rgba(217, 185, 126, 0.28);
+  --hero-bg: #16233b;
+  --hero-ink: #f4f2ec;
+  --hero-muted: #c7cedb;
+  --hero-gold: #d9b97e;
   --gunestools-accent: #16233b;
   --gunestools-accent-strong: #203354;
   --gunestools-brass: #8c6223;
@@ -83,7 +92,16 @@
 
   --blue: #d9b97e;
   --blue-soft: rgba(217, 185, 126, 0.13);
-  --header: rgba(15, 18, 24, 0.92);
+  --header: #0d1422;
+  --header-ink: #f4f2ec;
+  --header-muted: #b7c0d0;
+  --header-line: rgba(217, 185, 126, 0.2);
+  --header-control-bg: rgba(255, 255, 255, 0.05);
+  --header-control-border: rgba(217, 185, 126, 0.25);
+  --hero-bg: #121c2e;
+  --hero-ink: #f4f2ec;
+  --hero-muted: #c2cad8;
+  --hero-gold: #d9b97e;
   --gunestools-accent: #d9b97e;
   --gunestools-accent-strong: #e5ca97;
   --gunestools-brass: #d9b97e;

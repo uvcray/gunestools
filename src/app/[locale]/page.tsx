@@ -10,6 +10,7 @@ import {
   Coins,
   FileStack,
   GitCompare,
+  GitMerge,
   Image as ImageIcon,
   LockKeyhole,
   Scale,
@@ -43,6 +44,7 @@ const analysisIconMap = {
   "profitability-analysis": Coins,
   "search-gap-analyzer": SearchCheck,
   "dark-pattern-auditor": ShieldAlert,
+  "data-merger": GitMerge,
 } as const;
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -80,16 +82,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const quickLinks = tr
     ? [
-        { label: "Kârlılık & POAS", href: "/analysis/profitability-analysis" },
+        { label: "Kârlılık", href: "/analysis/profitability-analysis" },
         { label: "CVR Düşüşü", href: "/analysis/cvr-drop-analysis" },
-        { label: "PDF Birleştir", href: "/pdf/pdf-merger" },
-        { label: "Görsel Sıkıştır", href: "/images/image-compressor" },
+        { label: "Veri Birleştir", href: "/analysis/data-merger" },
+        { label: "PDF Düzenleyici", href: "/pdf/pdf-editor" },
       ]
     : [
-        { label: "Profitability & POAS", href: "/analysis/profitability-analysis" },
+        { label: "Profitability", href: "/analysis/profitability-analysis" },
         { label: "CVR Drop", href: "/analysis/cvr-drop-analysis" },
-        { label: "Merge PDF", href: "/pdf/pdf-merger" },
-        { label: "Compress Image", href: "/images/image-compressor" },
+        { label: "Data Merger", href: "/analysis/data-merger" },
+        { label: "PDF Editor", href: "/pdf/pdf-editor" },
       ];
 
   const structuredData = {
@@ -114,120 +116,65 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         }}
       />
 
-      <section className="el-hero gt2-hero">
-        <div className="el-container el-hero-grid">
-          <div className="el-hero-copy">
-            <span className="el-eyebrow">
-              {tr ? "E-TİCARET & TARAYICI ARAÇLARI" : "E-COMMERCE & BROWSER UTILITIES"}
-            </span>
-            <h1 className="el-hero-title">
-              {tr ? (
-                <>
-                  Günlük operasyonlar için sade, hızlı ve <span>yerel çalışma masası.</span>
-                </>
-              ) : (
-                <>
-                  A quiet, fast and <span>local workbench</span> for everyday ops.
-                </>
-              )}
-            </h1>
-            <p className="el-hero-desc">
-              {tr
-                ? `PDF, görsel, metin, geliştirici, hesaplama ve e-ticaret analizini tek yerde toplayan ${totalToolCount} araç. Dosyalar sunucuya yüklenmez.`
-                : `${totalToolCount} focused tools for PDF, images, text, developer tasks, calculations and e-commerce analytics. Nothing leaves your browser.`}
-            </p>
+      <section className="gt4-hero gt2-hero">
+        <div className="gt4-grid-bg" aria-hidden="true" />
+        <div className="gt4-sheen" aria-hidden="true" />
+        <div className="gt4-horizon-line" aria-hidden="true" />
 
-            <div className="el-hero-search">
-              <ToolSearch />
-            </div>
+        <div className="el-container gt4-hero-inner">
+          <span className="gt4-badge gt4-enter gt4-d1">
+            {tr
+              ? `${totalToolCount} Araç · %100 Tarayıcı İçi`
+              : `${totalToolCount} Tools · 100% Client-Side`}
+          </span>
 
-            <div className="gt2-hero-trust el-hero-trust">
-              <span>
-                <LockKeyhole size={14} aria-hidden="true" />
-                {tr ? "Hesap gerekmez" : "No account needed"}
-              </span>
-              <span className="el-dot" aria-hidden="true" />
-              <span>
-                <ShieldCheck size={14} aria-hidden="true" />
-                {tr ? "Dosyalar cihazında kalır" : "Files stay on device"}
-              </span>
-            </div>
+          <h1 className="gt4-title gt4-enter gt4-d2">
+            {tr ? (
+              <>
+                E-ticaret ve günlük işler için{" "}
+                <span className="gt4-accent-word">odaklı araç kutusu.</span>
+              </>
+            ) : (
+              <>
+                A focused toolbox for{" "}
+                <span className="gt4-accent-word">e-commerce and daily work.</span>
+              </>
+            )}
+          </h1>
 
-            <div className="el-quick-chips" aria-label={tr ? "Hızlı erişim" : "Quick access"}>
-              {quickLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="el-chip">
-                  {item.label}
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
+          <p className="gt4-desc gt4-enter gt4-d3">
+            {tr
+              ? "Hesap açmadan, dosya yüklemeden analiz et, düzenle ve dönüştür."
+              : "Analyze, edit and convert locally — no sign-up, no uploads."}
+          </p>
+
+          <div className="el-hero-search gt4-hero-search gt4-enter gt4-d4">
+            <ToolSearch />
           </div>
 
-          <aside
-            className="el-ledger-preview"
-            aria-label={tr ? "Analiz kokpiti özeti" : "Analytics cockpit preview"}
+          <div className="gt2-hero-trust gt4-trust gt4-enter gt4-d4">
+            <span>
+              <LockKeyhole size={14} aria-hidden="true" />
+              {tr ? "Hesap gerekmez" : "No account needed"}
+            </span>
+            <span className="gt4-dot" aria-hidden="true" />
+            <span>
+              <ShieldCheck size={14} aria-hidden="true" />
+              {tr ? "Dosyalar cihazında kalır" : "Files stay on device"}
+            </span>
+          </div>
+
+          <div
+            className="gt4-chips gt4-enter gt4-d5"
+            aria-label={tr ? "Hızlı erişim" : "Quick access"}
           >
-            <div className="el-ledger-head">
-              <div>
-                <span className="el-ledger-kicker">
-                  {tr ? "E-TİCARET KARAR KOKPİTİ" : "E-COMMERCE DECISION COCKPIT"}
-                </span>
-                <h2>{tr ? "Haftalık Birim Ekonomi Özeti" : "Weekly Unit Economics"}</h2>
-              </div>
-              <span className="el-ledger-badge">{tr ? "Canlı örnek" : "Sample"}</span>
-            </div>
-
-            <div className="el-ledger-metrics">
-              <div className="el-ledger-metric">
-                <span>{tr ? "NET CVR" : "NET CVR"}</span>
-                <strong>{tr ? "%3,84" : "3.84%"}</strong>
-                <small className="is-positive">{tr ? "+0,42p" : "+0.42pp"}</small>
-              </div>
-              <div className="el-ledger-metric">
-                <span>POAS</span>
-                <strong>{tr ? "2,14x" : "2.14x"}</strong>
-                <small className="is-positive">{tr ? "Başabaş üstü" : "Above break-even"}</small>
-              </div>
-              <div className="el-ledger-metric">
-                <span>{tr ? "KATKI MARJI" : "CONTRIBUTION"}</span>
-                <strong>{tr ? "%24,6" : "24.6%"}</strong>
-                <small className="is-muted">{tr ? "Reklam öncesi" : "Before ads"}</small>
-              </div>
-            </div>
-
-            <div className="el-ledger-bars" aria-hidden="true">
-              <div className="el-ledger-bars-head">
-                <span>{tr ? "KANAL KATKISI" : "CHANNEL CONTRIBUTION"}</span>
-                <span>{tr ? "SON 7 GÜN" : "LAST 7 DAYS"}</span>
-              </div>
-              <div className="el-bar-row">
-                <span>Organic</span>
-                <div className="el-bar-track">
-                  <div className="el-bar-fill is-forest" style={{ width: "82%" }} />
-                </div>
-                <strong>{tr ? "+%0,33" : "+0.33%"}</strong>
-              </div>
-              <div className="el-bar-row">
-                <span>Direct</span>
-                <div className="el-bar-track">
-                  <div className="el-bar-fill is-brass" style={{ width: "56%" }} />
-                </div>
-                <strong>{tr ? "+%0,18" : "+0.18%"}</strong>
-              </div>
-              <div className="el-bar-row">
-                <span>Paid Search</span>
-                <div className="el-bar-track">
-                  <div className="el-bar-fill is-danger" style={{ width: "38%" }} />
-                </div>
-                <strong>{tr ? "-%0,09" : "-0.09%"}</strong>
-              </div>
-            </div>
-
-            <Link href="/analysis" className="el-ledger-cta">
-              <span>{tr ? "Analiz araçlarını aç" : "Open analytics tools"}</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </aside>
+            {quickLinks.map((item) => (
+              <Link key={item.href} href={item.href} className="gt4-chip">
+                {item.label}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

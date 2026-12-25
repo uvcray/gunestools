@@ -10,6 +10,7 @@ import {
   Coins,
   FileStack,
   GitCompare,
+  GitMerge,
   Image as ImageIcon,
   Scale,
   Search,
@@ -49,6 +50,7 @@ const analysisIconMap: Record<string, typeof TrendingUp> = {
   "profitability-analysis": Coins,
   "search-gap-analyzer": SearchCheck,
   "dark-pattern-auditor": ShieldAlert,
+  "data-merger": GitMerge,
 };
 
 function CategoryIcon({ category, slug }: { category: string; slug: string }) {

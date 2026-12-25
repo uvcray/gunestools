@@ -8,6 +8,7 @@ import {
   Coins,
   FileStack,
   GitCompare,
+  GitMerge,
   Image as ImageIcon,
   Scale,
   SearchCheck,
@@ -39,6 +40,7 @@ const analysisIconMap: Record<string, typeof TrendingUp> = {
   "profitability-analysis": Coins,
   "search-gap-analyzer": SearchCheck,
   "dark-pattern-auditor": ShieldAlert,
+  "data-merger": GitMerge,
 };
 
 export async function generateMetadata({
