@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GlobalFileDropzone } from "@/components/global-file-dropzone";
+import { PolarMotion } from "@/components/polar-motion";
 import "../globals.css";
 import "../styles/editorial-ledger.css";
 
@@ -35,6 +36,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
+            <PolarMotion />
             <SiteHeader />
             <main>{children}</main>
             <SiteFooter />

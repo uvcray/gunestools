@@ -77,30 +77,30 @@
 }
 
 .dark {
-  --bg: #0f1218;
-  --surface: #161b24;
-  --soft: #1e2430;
-  --text: #f2f1ec;
-  --muted: #a5aebe;
-  --line: #2d3544;
+  --bg: #08080a;
+  --surface: #111114;
+  --soft: #17171c;
+  --text: #f5f5f7;
+  --muted: #9898a3;
+  --line: rgba(255, 255, 255, 0.09);
 
   /* Primary accent: Champagne Gold + obsidian ink for premium dark-mode polish */
   --accent-forest: #d9b97e;
   --accent-forest-strong: #e5ca97;
-  --accent-forest-ink: #0f1218;
+  --accent-forest-ink: #08080a;
   --accent-forest-soft: rgba(217, 185, 126, 0.13);
 
   --blue: #d9b97e;
   --blue-soft: rgba(217, 185, 126, 0.13);
-  --header: #0d1422;
-  --header-ink: #f4f2ec;
-  --header-muted: #b7c0d0;
-  --header-line: rgba(217, 185, 126, 0.2);
-  --header-control-bg: rgba(255, 255, 255, 0.05);
-  --header-control-border: rgba(217, 185, 126, 0.25);
-  --hero-bg: #121c2e;
-  --hero-ink: #f4f2ec;
-  --hero-muted: #c2cad8;
+  --header: #0b0e14;
+  --header-ink: #f5f5f7;
+  --header-muted: #a6aab8;
+  --header-line: rgba(217, 185, 126, 0.18);
+  --header-control-bg: rgba(255, 255, 255, 0.045);
+  --header-control-border: rgba(255, 255, 255, 0.13);
+  --hero-bg: #0e1522;
+  --hero-ink: #f5f5f7;
+  --hero-muted: #b4bccb;
   --hero-gold: #d9b97e;
   --gunestools-accent: #d9b97e;
   --gunestools-accent-strong: #e5ca97;

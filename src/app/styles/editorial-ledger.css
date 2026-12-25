@@ -1710,3 +1710,258 @@
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   polar.sh Motion Language — Route Sweep, Hairline Cards, Cursor Spotlight
+   ========================================================================== */
+
+/* Top route-transition progress hairline */
+.pl-route-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #d9b97e 40%, #f5e6c8 60%, transparent);
+  transform-origin: left center;
+  animation: pl-route-sweep 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pl-route-sweep {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* Subtle non-blocking page enter micro-lift (never hides content at opacity 0) */
+.pl-page-enter {
+  animation: pl-page-lift 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pl-page-lift {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Upgrade hero entrance with polar.sh blur-to-sharp feel */
+.gt4-enter {
+  filter: blur(4px);
+  animation: pl-hero-sharp 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pl-hero-sharp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Subtle breathing halo on sunrise SVG emblem */
+.gt4-hero-emblem svg {
+  filter: drop-shadow(0 0 18px rgba(217, 185, 126, 0.14));
+  animation: pl-emblem-breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes pl-emblem-breathe {
+  from {
+    filter: drop-shadow(0 0 12px rgba(217, 185, 126, 0.1));
+    transform: translateY(0);
+  }
+  to {
+    filter: drop-shadow(0 0 26px rgba(217, 185, 126, 0.24));
+    transform: translateY(-4px);
+  }
+}
+
+/* Polar hairline specular top edge + cursor-tracking spotlight */
+.el-tool-card,
+.el-cat-card,
+.el-privacy-bar,
+.gt4-chip {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.el-tool-card::before,
+.el-cat-card::before,
+.el-privacy-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--el-cat, var(--gunestools-brass)) 38%, rgba(255, 255, 255, 0.22)),
+    transparent
+  );
+  opacity: 0.45;
+  transition: opacity 220ms ease;
+}
+
+.el-tool-card:hover::before,
+.el-cat-card:hover::before,
+.el-privacy-bar:hover::before {
+  opacity: 1;
+}
+
+.el-tool-card::after,
+.el-cat-card::after,
+.el-privacy-bar::after,
+.gt4-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    260px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in srgb, var(--el-cat, var(--gunestools-brass)) 14%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.gt4-chip::after {
+  background: radial-gradient(
+    110px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(217, 185, 126, 0.24),
+    transparent 70%
+  );
+}
+
+.el-tool-card:hover::after,
+.el-cat-card:hover::after,
+.el-privacy-bar:hover::after,
+.gt4-chip:hover::after {
+  opacity: 1;
+}
+
+/* Refined icon & card micro-choreography */
+.el-tool-card,
+.el-cat-card {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.el-tool-card:hover,
+.el-cat-card:hover {
+  transform: translateY(-2px);
+}
+
+.el-tool-icon {
+  border: 1px solid color-mix(in srgb, var(--el-cat, var(--accent-forest)) 18%, transparent);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.el-tool-card:hover .el-tool-icon,
+.el-cat-card:hover .el-tool-icon {
+  transform: translateY(-1px) scale(1.06);
+  border-color: color-mix(in srgb, var(--el-cat, var(--accent-forest)) 48%, transparent);
+}
+
+.el-tool-card:hover .el-tool-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Crisp dark-mode card edges matching polar.sh */
+.dark .el-tool-card,
+.dark .el-cat-card,
+.dark .el-privacy-bar,
+.dark .ui-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.dark .el-tool-card:hover,
+.dark .el-cat-card:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--el-cat, var(--gunestools-brass)) 48%,
+    rgba(255, 255, 255, 0.14)
+  );
+}
+
+/* Staggered card settle animation (opacity stays crisp and readable) */
+.el-analysis-grid .el-tool-card,
+.el-cat-grid .el-cat-card {
+  animation: pl-card-settle 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.el-analysis-grid .el-tool-card:nth-child(2),
+.el-cat-grid .el-cat-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+.el-analysis-grid .el-tool-card:nth-child(3),
+.el-cat-grid .el-cat-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+.el-analysis-grid .el-tool-card:nth-child(4),
+.el-cat-grid .el-cat-card:nth-child(4) {
+  animation-delay: 135ms;
+}
+.el-analysis-grid .el-tool-card:nth-child(5),
+.el-cat-grid .el-cat-card:nth-child(5) {
+  animation-delay: 180ms;
+}
+.el-analysis-grid .el-tool-card:nth-child(6) {
+  animation-delay: 225ms;
+}
+
+@keyframes pl-card-settle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-route-bar,
+  .pl-page-enter,
+  .gt4-enter,
+  .gt4-hero-emblem svg,
+  .el-analysis-grid .el-tool-card,
+  .el-cat-grid .el-cat-card {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .el-tool-card:hover,
+  .el-cat-card:hover,
+  .el-tool-card:hover .el-tool-icon,
+  .el-cat-card:hover .el-tool-icon {
+    transform: none !important;
+  }
+
+  .el-tool-card::after,
+  .el-cat-card::after,
+  .el-privacy-bar::after,
+  .gt4-chip::after {
+    display: none;
+  }
+}
