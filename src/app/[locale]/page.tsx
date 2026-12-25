@@ -122,58 +122,129 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="gt4-horizon-line" aria-hidden="true" />
 
         <div className="el-container gt4-hero-inner">
-          <span className="gt4-badge gt4-enter gt4-d1">
-            {tr
-              ? `${totalToolCount} Araç · %100 Tarayıcı İçi`
-              : `${totalToolCount} Tools · 100% Client-Side`}
-          </span>
+          <div className="gt4-hero-copy">
+            <span className="gt4-badge gt4-enter gt4-d1">
+              {tr
+                ? `${totalToolCount} Araç · %100 Tarayıcı İçi`
+                : `${totalToolCount} Tools · 100% Client-Side`}
+            </span>
 
-          <h1 className="gt4-title gt4-enter gt4-d2">
-            {tr ? (
-              <>
-                E-ticaret ve günlük işler için{" "}
-                <span className="gt4-accent-word">odaklı araç kutusu.</span>
-              </>
-            ) : (
-              <>
-                A focused toolbox for{" "}
-                <span className="gt4-accent-word">e-commerce and daily work.</span>
-              </>
-            )}
-          </h1>
+            <h1 className="gt4-title gt4-enter gt4-d2">
+              {tr ? (
+                <>
+                  E-ticaret ve günlük işler için{" "}
+                  <span className="gt4-accent-word">odaklı araç kutusu.</span>
+                </>
+              ) : (
+                <>
+                  A focused toolbox for{" "}
+                  <span className="gt4-accent-word">e-commerce and daily work.</span>
+                </>
+              )}
+            </h1>
 
-          <p className="gt4-desc gt4-enter gt4-d3">
-            {tr
-              ? "Hesap açmadan, dosya yüklemeden analiz et, düzenle ve dönüştür."
-              : "Analyze, edit and convert locally — no sign-up, no uploads."}
-          </p>
+            <p className="gt4-desc gt4-enter gt4-d3">
+              {tr
+                ? "Hesap açmadan, dosya yüklemeden analiz et, düzenle ve dönüştür."
+                : "Analyze, edit and convert locally — no sign-up, no uploads."}
+            </p>
 
-          <div className="el-hero-search gt4-hero-search gt4-enter gt4-d4">
-            <ToolSearch />
+            <div className="el-hero-search gt4-hero-search gt4-enter gt4-d4">
+              <ToolSearch />
+            </div>
+
+            <div className="gt2-hero-trust gt4-trust gt4-enter gt4-d4">
+              <span>
+                <LockKeyhole size={14} aria-hidden="true" />
+                {tr ? "Hesap gerekmez" : "No account needed"}
+              </span>
+              <span className="gt4-dot" aria-hidden="true" />
+              <span>
+                <ShieldCheck size={14} aria-hidden="true" />
+                {tr ? "Dosyalar cihazında kalır" : "Files stay on device"}
+              </span>
+            </div>
+
+            <div
+              className="gt4-chips gt4-enter gt4-d5"
+              aria-label={tr ? "Hızlı erişim" : "Quick access"}
+            >
+              {quickLinks.map((item) => (
+                <Link key={item.href} href={item.href} className="gt4-chip">
+                  {item.label}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
 
-          <div className="gt2-hero-trust gt4-trust gt4-enter gt4-d4">
-            <span>
-              <LockKeyhole size={14} aria-hidden="true" />
-              {tr ? "Hesap gerekmez" : "No account needed"}
-            </span>
-            <span className="gt4-dot" aria-hidden="true" />
-            <span>
-              <ShieldCheck size={14} aria-hidden="true" />
-              {tr ? "Dosyalar cihazında kalır" : "Files stay on device"}
-            </span>
-          </div>
-
-          <div
-            className="gt4-chips gt4-enter gt4-d5"
-            aria-label={tr ? "Hızlı erişim" : "Quick access"}
-          >
-            {quickLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="gt4-chip">
-                {item.label}
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </Link>
-            ))}
+          <div className="gt4-hero-emblem gt4-enter gt4-d3" aria-hidden="true">
+            <svg viewBox="0 0 320 320" width="300" height="300" fill="none">
+              <g className="gt4-orbit-rev" opacity="0.52">
+                <circle
+                  cx="160"
+                  cy="160"
+                  r="142"
+                  stroke="#D9B97E"
+                  strokeWidth="0.9"
+                  strokeDasharray="3 9"
+                />
+                <line x1="160" y1="8" x2="160" y2="22" stroke="#D9B97E" strokeWidth="1.2" />
+                <line x1="160" y1="298" x2="160" y2="312" stroke="#D9B97E" strokeWidth="1.2" />
+                <line x1="8" y1="160" x2="22" y2="160" stroke="#D9B97E" strokeWidth="1.2" />
+                <line x1="298" y1="160" x2="312" y2="160" stroke="#D9B97E" strokeWidth="1.2" />
+              </g>
+              <g className="gt4-orbit-slow" opacity="0.78">
+                <circle cx="160" cy="160" r="108" stroke="rgba(217,185,126,0.45)" strokeWidth="1" />
+                <path
+                  d="M160 52 A108 108 0 0 1 268 160"
+                  stroke="#D9B97E"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+                <circle cx="268" cy="160" r="3.5" fill="#D9B97E" />
+              </g>
+              <circle cx="160" cy="160" r="76" stroke="rgba(217,185,126,0.28)" strokeWidth="1" />
+              <line
+                x1="84"
+                y1="176"
+                x2="236"
+                y2="176"
+                stroke="#D9B97E"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="108"
+                y1="189"
+                x2="212"
+                y2="189"
+                stroke="rgba(217,185,126,0.45)"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="132"
+                y1="200"
+                x2="188"
+                y2="200"
+                stroke="rgba(217,185,126,0.28)"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+              <path
+                d="M124 176 A36 36 0 0 1 196 176"
+                fill="rgba(217,185,126,0.18)"
+                stroke="#D9B97E"
+                strokeWidth="2"
+              />
+              <path
+                d="M160 112v14M116 130l10 10M204 130l-10 10M98 158h14M208 158h14"
+                stroke="#D9B97E"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
         </div>
       </section>

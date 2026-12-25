@@ -1355,10 +1355,51 @@
 .gt4-hero-inner {
   position: relative;
   z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.82fr);
+  align-items: center;
+  gap: 44px;
+}
+
+.gt4-hero-copy {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
+.gt4-hero-emblem {
+  display: flex;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+}
+
+.gt4-hero-emblem svg {
+  width: min(300px, 100%);
+  height: auto;
+}
+
+.gt4-orbit-slow {
+  transform-origin: 160px 160px;
+  animation: gt4-spin-slow 46s linear infinite;
+}
+
+.gt4-orbit-rev {
+  transform-origin: 160px 160px;
+  animation: gt4-spin-rev 68s linear infinite;
+}
+
+@keyframes gt4-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gt4-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 .gt4-badge {
@@ -1376,10 +1417,10 @@
 }
 
 .gt4-hero .gt4-title {
-  margin: 20px 0 0;
-  max-width: 780px;
+  margin: 18px 0 0;
+  max-width: 660px;
   color: var(--hero-ink, #f4f2ec);
-  font-size: clamp(2rem, 4.3vw, 3.35rem);
+  font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -1407,16 +1448,16 @@
 }
 
 .gt4-desc {
-  margin: 16px auto 0;
-  max-width: 540px;
+  margin: 16px 0 0;
+  max-width: 520px;
   color: var(--hero-muted, #c7cedb);
   font-size: 16px;
   line-height: 1.6;
 }
 
 .gt4-hero-search.el-hero-search {
-  max-width: 580px;
-  margin-top: 28px;
+  max-width: 540px;
+  margin-top: 26px;
   text-align: left;
 }
 
@@ -1454,7 +1495,7 @@
 
 .gt4-hero-search .search-hint {
   color: var(--hero-muted, #c7cedb);
-  text-align: center;
+  text-align: left;
 }
 
 .gt4-hero-search .search-results {
@@ -1484,7 +1525,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
   margin-top: 16px;
   color: var(--hero-muted, #c7cedb);
@@ -1512,7 +1553,7 @@
 .gt4-chips {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   margin-top: 22px;
 }
@@ -1613,9 +1654,38 @@
   }
 }
 
+@media (max-width: 860px) {
+  .gt4-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .gt4-hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .gt4-hero-search .search-hint {
+    text-align: center;
+  }
+
+  .gt4-trust.gt2-hero-trust,
+  .gt4-chips {
+    justify-content: center;
+  }
+
+  .gt4-hero-emblem svg {
+    width: 220px;
+  }
+}
+
 @media (max-width: 720px) {
   .gt4-hero.gt2-hero {
     padding: 44px 0 48px;
+  }
+
+  .gt4-hero-emblem {
+    display: none;
   }
 
   .gt4-desc {
@@ -1632,7 +1702,9 @@
   .gt4-sheen,
   .gt4-horizon-line,
   .gt4-enter,
-  .gt4-accent-word::after {
+  .gt4-accent-word::after,
+  .gt4-orbit-slow,
+  .gt4-orbit-rev {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
